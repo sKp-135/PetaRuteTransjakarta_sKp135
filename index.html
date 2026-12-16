@@ -512,16 +512,26 @@
 .leaflet-bottom.leaflet-right{ position:fixed !important; bottom:96px !important; right:10px !important; top:auto !important; left:auto !important; z-index:1200 !important; }
 html, body{ overflow-x:hidden !important; }
 </style>
+<style id="v233-fix">
+/* V233: hasil Cari Rute dipanjangin (lanjutan V226, naik versi ke V233). Badge header V232 -> V233, badge info V199 -> V233, tanggal info diperbarui ke 17 Des 2026, label lama yg pakai kata aplikasi -> 'Peta terakhir diperbarui' karena ini peta web, bukan aplikasi. biar ga capek scroll. Sebelumnya #tripResult cuma max-height:200px (V148).
+   Sekarang desktop 420px + min-height 260px biar kotaknya langsung kelihatan panjang walau isinya baru 1-2 opsi.
+   Di HP, sidebar ikut dilonggarin 48vh -> 62vh dan hasil dibatasin 46vh, jadi hasil tetap bisa panjang tanpa ketutup. */
+#tripResult{max-height:420px !important;min-height:260px;overflow-y:auto}
+@media (max-width:768px){
+  #sidebar{max-height:62vh !important}
+  #tripResult{max-height:46vh !important;min-height:220px}
+}
+</style>
 </head>
 <body style="padding-bottom:28px">
 <button id="expandBtn" onclick="expandSidebar()">☰ Buka Panel</button>
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V231</span></h1>
+    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V233</span></h1>
     <p id="statsText">Memuat data GTFS...</p>
     <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
-    <button onclick="openAbout()" title="Tentang aplikasi — sumber data, kredit, file GTFS">ℹ️</button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
+    <button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS">ℹ️</button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
   </div>
   <div class="controls">
     
@@ -1434,6 +1444,7 @@ function pickGeoSaved(key,i){
   const it=(geoState['saved-'+key]||[])[i]; if(!it) return;
   savedPlaces[key]={label:it.label, lat:it.lat, lon:it.lon};
   savePlaces(); renderSavedPlaces();
+  showPickedOnMap(it.lat,it.lon,it.label); // V232: tampilkan di peta
   showStatus(savedLabelOf(key)+' tersimpan: '+it.label,'ok');
 }
 window.onGeoInputSaved=onGeoInputSaved; window.pickGeoSaved=pickGeoSaved;
@@ -1473,6 +1484,7 @@ function useSavedAs(key, target){
   const point={lat:p.lat, lon:p.lon, label:p.label, stop:null};
   if(target==='from'){ tripState.from=point; document.getElementById('fromInput').value=p.label; }
   else { tripState.to=point; document.getElementById('toInput').value=p.label; }
+  showPickedOnMap(p.lat,p.lon,p.label); // V232: tampilkan di peta
   showStatus(savedLabelOf(key)+' dipakai sebagai '+(target==='from'?'Dari':'Ke')+': '+p.label,'ok');
 }
 // Tombol Tukar murni (tanpa cari rute) - buat memastikan tukarnya kelihatan langsung
@@ -2730,11 +2742,23 @@ function pickGeo(field,i){
   if(field==='from'){ tripState.from=point; document.getElementById('fromInput').value=it.label; }
   else { tripState.to=point; document.getElementById('toInput').value=it.label; }
   hideGeo(field);
+  showPickedOnMap(it.lat,it.lon,it.label); // V232: tampilkan di peta
   showStatus('Dipakai sebagai '+(field==='from'?'Dari':'Ke')+': '+it.label+'. Tinggal pencet Cari Rute.','ok');
 }
 // V91: kotak cari di bawah tombol toggle juga cari lokasi pakai jalan (Photon/Nominatim, mesin yg sama kayak Dari/Ke).
 // Tap 1 hasil -> pin muncul di peta + panel aksi: pakai sebagai Dari / Ke / Rumah / Kantor / Fav 1-3.
 geoState.search=[]; geoState.searchPicked=-1; geoState.searchTimer=null; let geoSearchMarker=null;
+let geoPickMarker=null; // V232: pin untuk lokasi yg dipilih dari sugesti Dari/Ke / Tersimpan
+function showPickedOnMap(lat,lon,label){
+  // V232: klik sugesti (Dari/Ke, input Tersimpan, ⭐ di Dari/Ke) -> tampilkan di peta,
+  // mirip klik hasil di kotak cari jalan panel biru (pickGeoSearch): pin + peta loncat ke titiknya.
+  try{
+    if(geoPickMarker){ try{ map.removeLayer(geoPickMarker); }catch(e){} }
+    geoPickMarker=L.marker([lat,lon]).addTo(map).bindPopup('<b>'+String(label||'Lokasi').replace(/</g,'&lt;')+'</b>');
+    map.setView([lat,lon],16);
+    const mk=geoPickMarker; setTimeout(()=>{ try{ mk.openPopup(); }catch(e){} },300);
+  }catch(e){}
+}
 // V102: cari halte lokal untuk kotak search ATAS (tanpa Photon, data DATA.stops langsung).
 // Hasilnya: {label, lat, lon, isStop:true, routes}.
 // PERINGKAT (perbaikan bug V101): dulu "nama DIAWALI query" dulu, baru "mengandung query" -
@@ -2872,6 +2896,7 @@ function pickSavedDrop(field,key){
   if(field==='from'){ tripState.from=point; document.getElementById('fromInput').value=p.label; }
   else { tripState.to=point; document.getElementById('toInput').value=p.label; }
   const el=document.getElementById(field==='from'?'savedDropFrom':'savedDropTo'); if(el){ el.classList.remove('show'); el.innerHTML=''; }
+  showPickedOnMap(p.lat,p.lon,p.label); // V232: tampilkan di peta
   showStatus(savedLabelOf(key)+' dipakai sebagai '+(field==='from'?'Dari':'Ke')+': '+p.label,'ok');
 }
 window.toggleSavedDrop=toggleSavedDrop; window.pickSavedDrop=pickSavedDrop;
@@ -3088,15 +3113,15 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
     <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V199</span></p>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V233</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
-    <p style="margin:0 0 14px">Aplikasi terakhir dimodifikasi: <strong>15 Des 2026</strong></p>
-    <p style="margin:0 0 14px"><strong>📦 Data GTFS</strong><br>Sumber: <a href="https://gtfs.transjakarta.co.id/files/file_gtfs.zip" target="_blank" rel="noopener">gtfs.transjakarta.co.id/files/file_gtfs.zip</a><br>GTFS terupdate: <strong>20 Nov 2026</strong><br>Data di aplikasi ini: <strong>241 rute</strong> (98 JakLingko/Mikrotrans + 143 rute Transjakarta lainnya) • <strong>694 shape</strong> • <strong>7.875 halte</strong><br>Mode default: <strong>Mikrotrans saja</strong> — ganti ke <strong>Semua Layanan</strong> untuk BRT & rute Transjakarta lainnya</p>
+    <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>17 Des 2026</strong></p>
+    <p style="margin:0 0 14px"><strong>📦 Data GTFS</strong><br>Sumber: <a href="https://gtfs.transjakarta.co.id/files/file_gtfs.zip" target="_blank" rel="noopener">gtfs.transjakarta.co.id/files/file_gtfs.zip</a><br>GTFS terupdate: <strong>20 Nov 2026</strong><br>Data di peta ini: <strong>241 rute</strong> (98 JakLingko/Mikrotrans + 143 rute Transjakarta lainnya) • <strong>694 shape</strong> • <strong>7.875 halte</strong><br>Mode default: <strong>Mikrotrans saja</strong> — ganti ke <strong>Semua Layanan</strong> untuk BRT & rute Transjakarta lainnya</p>
     <p style="margin:0 0 14px"><strong>🤖 Dibantu oleh</strong><br>
       <span style="display:flex;align-items:flex-start;gap:8px;margin:4px 0">
         <span style="display:inline-flex;justify-content:center;width:28px;flex-shrink:0"><svg viewBox="0 0 100 62" width="26" height="16" aria-label="Logo Meta"><defs><linearGradient id="metaGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0082FB"/><stop offset=".55" stop-color="#7A5CFF"/><stop offset="1" stop-color="#FF5CA8"/></linearGradient></defs><path d="M28 31 C28 15 42 8 50 31 C58 54 72 47 72 31 C72 15 58 8 50 31 C42 54 28 47 28 31 Z" fill="url(#metaGrad)"/></svg></span>
-        <span><strong>Meta AI</strong> (meta.ai) — pengembangan &amp; perbaikan aplikasi ini</span>
+        <span><strong>Meta AI</strong> (meta.ai) — pengembangan &amp; perbaikan peta ini</span>
       </span>
       <span style="display:flex;align-items:flex-start;gap:8px;margin:4px 0"><span style="display:inline-flex;justify-content:center;width:28px;flex-shrink:0"><svg viewBox="0 0 100 100" width="18" height="18" aria-label="Logo Google Gemini"><defs><linearGradient id="gemGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285F4"/><stop offset=".5" stop-color="#9B72CB"/><stop offset="1" stop-color="#D96570"/></linearGradient></defs><path d="M50 2 L61 39 L98 50 L61 61 L50 98 L39 61 L2 50 L39 39 Z" fill="url(#gemGrad)"/></svg></span><span><strong>Google Gemini</strong> — base awal HTML ini dibuat dari prompt data GTFS</span></span>
     </p>
