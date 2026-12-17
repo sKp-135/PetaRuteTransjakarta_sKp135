@@ -512,8 +512,12 @@
 .leaflet-bottom.leaflet-right{ position:fixed !important; bottom:96px !important; right:10px !important; top:auto !important; left:auto !important; z-index:1200 !important; }
 html, body{ overflow-x:hidden !important; }
 </style>
-<style id="v244-fix">
-/* V244: pas hasil rute kegambar, pin merah/hijau/biru hilang (udah ada bulet D/K). Badge V243 -> V244, tanggal info tetap 17 Des 2026.
+<style id="v248-fix">
+/* V248: baris Cari + ✕ di kotak Mau nomor lain? / Jangan pakai nomor ini diratain (margin:0, bunuh margin-bottom warisan .trip-box input). Badge V247 -> V248, tanggal info tetap 17 Des 2026.
+   V247: tombol ✕ hapus per opsi hasil rute (hasil lama tetap, yg dipilih geser; kalau tinggal 1 & dihapus = Buang Hasil). Badge V246 -> V247, tanggal info tetap 17 Des 2026.
+   V246: exclude jadi nambah opsi 'Jangan lewat X' (hasil lama tetap) + tombol ✕ clear seragam 38x38 di kedua kotak. Badge V245 -> V246, tanggal info tetap 17 Des 2026.
+   V245: kotak exclude nomor (misal 5N, 2B, 3C) di bawah kotak Mau nomor lain? — berlaku ke semua pencarian. Badge V244 -> V245, tanggal info tetap 17 Des 2026.
+   V244: pas hasil rute kegambar, pin merah/hijau/biru hilang (udah ada bulet D/K). Badge V243 -> V244, tanggal info tetap 17 Des 2026.
    V243: aturan pin simetris — pin baru gantiin pin lama (biru ganti biru, biru bersihin merah-hijau, dst); Dipakai-sebagai Dari/Ke ikut munculin pin. Badge V242 -> V243, tanggal info tetap 17 Des 2026.
    V242: set Dari/Ke di Cari Rute bersihkan pin Cari Jalan + pin Tersimpan/Favorit. Badge V241 -> V242, tanggal info tetap 17 Des 2026.
    V241: warna pin — Dari hijau, Ke merah, sisanya biru; popup pin ada tombol Hapus pin. Badge V240 -> V241, tanggal info tetap 17 Des 2026.
@@ -533,12 +537,32 @@ html, body{ overflow-x:hidden !important; }
   #tripResult{max-height:46vh !important;min-height:220px}
 }
 </style>
-<style id="v244-fix">
+<style id="v248-fix">
 /* V241: pin warna sendiri (ikon bawaan Leaflet cuma ada biru).
    Bentuk pin: kotak dibulatin 3 sisi + diputer -45deg, titiknya di bawah. */
 .pin-wrap{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
 .pin-wrap span{width:12px;height:12px;background:#fff;border-radius:50%;display:block}
 .pin-del-btn{margin-top:6px;padding:5px 10px;font-size:12px;font-weight:700;background:#fff;color:#b91c1c;border:1.5px solid #dc2626;border-radius:6px;cursor:pointer}
+</style>
+<style id="v248-fix">
+/* V246: baris kotak "Mau nomor lain?" & "Jangan pakai nomor ini" — polanya SAMA PERSIS dgn
+   baris cari Daftar Rute (.route-search-row): input flex:1 tinggi 38px + tombol tinggi 38px, gap 6px.
+   Tombol ✕ clear 38x38, seragam sama tombol ✕ clear yg lain (Daftar Rute, Dari/Ke).
+   V248: + margin:0 di input & tombol. Biang ga ratanya: .trip-box input ngasih
+   margin-bottom:6px ke input di panel Cari Rute — di baris flex, margin itu kehitung,
+   jadi input kegeser naik & tombol ketinggalan di bawah. Baris cari Daftar Rute ga kena
+   soalnya dia di .route-box, bukan .trip-box — makanya yg itu dari dulu rata. */
+.byroute-row{display:flex;gap:6px;align-items:center;margin-top:6px}
+.byroute-row input{flex:1;min-width:0;height:38px;box-sizing:border-box;padding:0 10px;margin:0;border:1px solid #ccc;border-radius:6px;font-size:13px;outline:none}
+.byroute-row input:focus{border-color:#00609C}
+.byroute-row button{flex:0 0 auto;height:38px;box-sizing:border-box;padding:0 14px;margin:0;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer;font-size:13px}
+.byroute-row button.clear-mini{width:38px;padding:0;display:flex;align-items:center;justify-content:center;font-weight:700}
+</style>
+<style id="v248-fix">
+/* V247: tombol ✕ hapus per opsi hasil rute — 38x38, seragam sama tombol ✕ clear yg lain
+   (Daftar Rute, Dari/Ke, kotak Mau nomor lain? / Jangan pakai nomor ini). Teks merah biar
+   jelas ini tombol hapus, bukan tombol pilih. */
+.trip-opt-del{flex:0 0 auto;width:38px;height:38px;box-sizing:border-box;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer;font-size:13px;font-weight:700;color:#b91c1c}
 </style>
 </head>
 <body style="padding-bottom:28px">
@@ -546,7 +570,7 @@ html, body{ overflow-x:hidden !important; }
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V244</span></h1>
+    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V248</span></h1>
     <p id="statsText">Memuat data GTFS...</p>
     <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
     <button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS">ℹ️</button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
@@ -2516,6 +2540,62 @@ function selectTripOption(i){
   drawTripV2(i);
 }
 window.selectTripOption=selectTripOption;
+// V246: kotak "Jangan pakai nomor ini" (exclude) — modelnya SAMA KAYAK "Mau nomor lain?":
+// hasil lama TETAP, nambah 1 opsi baru "🚌 Jangan lewat X" (BUKAN cari ulang & ganti semua hasil).
+// Tiap baris opsi itu independen: yg di-exclude di baris ini ga ngaruh ke baris lain / ke pencarian berikutnya.
+function parseRouteShorts(raw){
+  // Normalisasi token nomor, persis kayak di searchTripByRoute: "5N"->"5N", "112"->"112", "4"->"JAK.4".
+  const byShort=_routeByShort||{};
+  const norm=(tok)=>{ tok=tok.trim(); if(!tok) return null; if(byShort[tok]) return tok; if(/^\d+[A-Z]?$/.test(tok) && byShort['JAK.'+tok]) return 'JAK.'+tok; return null; };
+  const shorts=[], bad=[];
+  (raw||'').toUpperCase().split(',').forEach(tok=>{ const s=norm(tok); if(s){ if(!shorts.includes(s)) shorts.push(s); } else if(tok.trim()) bad.push(tok.trim()); });
+  return {shorts, bad};
+}
+async function applyExcludeRoutes(){
+  // Tombol Cari di kotak exclude: cari 1 rute yg menghindari nomor-nomor di kotak, lalu
+  // TAMBAHIN sebagai opsi baru "Jangan lewat X" — hasil yg udah ada ga disentuh.
+  if(tripState.byRouteBusy) return; // lagi ada pencarian "Mau nomor lain?" jalan — jangan tabrakan
+  const inputEl=document.getElementById('excludeInput');
+  const raw=((tripState.excludeInput||(inputEl?inputEl.value:''))||'').trim().toUpperCase();
+  const msgEl=document.getElementById('excludeMsg');
+  const say=(x)=>{ if(msgEl) msgEl.innerHTML=x; };
+  if(!raw){ say('Ketik dulu nomornya, misal 5N atau 5N, 2B, 3C.'); return; }
+  if(!tripState.from||!tripState.to){ say('Dari / Ke-nya hilang, cari rute ulang dulu ya.'); return; }
+  const {shorts,bad}=parseRouteShorts(raw);
+  if(!shorts.length){ say('Nomor <b>'+raw+'</b> nggak ketemu di daftar rute. Coba cek lagi penulisannya, misal 5N / 2B / 3C.'); return; }
+  tripState.byRouteBusy=true;
+  if(inputEl) inputEl.disabled=true;
+  try{
+    say('⏳ Mencari rute tanpa nomor <b>'+shorts.join(', ')+'</b>…');
+    const r=await searchRoute(tripState.from,tripState.to,{...filterOpts(),bannedRoutes:new Set(shorts),banStrict:true});
+    if(!r){ say('Udah ga ketemu — nggak ada rute dari <b>'+tripState.from.label+'</b> ke <b>'+tripState.to.label+'</b> yang menghindari nomor <b>'+shorts.join(', ')+'</b>. Coba kurangin nomornya.'); return; }
+    const usesExcluded=(r.legs||[]).some(l=>l.type==='ride'&&shorts.includes(l.route));
+    if(usesExcluded){ say('Udah ga ketemu — rutenya masih kepepet pakai nomor yang di-exclude. Coba kurangin nomornya.'); return; }
+    const sig=routeSig(r);
+    const existing=(tripState.tripOptions||[]).findIndex(o=>routeSig(o.res)===sig);
+    if(existing>=0){
+      tripState.selectedTrip=existing;
+      renderTripResultsV2(tripState.from,tripState.to,tripState.tripOptions,tripState.selectedTrip||0);
+      drawTripV2(tripState.selectedTrip||0);
+      const m2=document.getElementById('excludeMsg'); if(m2) m2.innerHTML='Rute tanpa nomor <b>'+shorts.join(', ')+'</b> udah ada di atas — dipilihkan aja.';
+      return;
+    }
+    tripState.tripOptions.push({res:r,title:'🚌 Jangan lewat '+shorts.join(', '),desc:'Rute yang menghindari nomor yang kamu kecualikan ('+shorts.join(', ')+')'});
+    tripState.results=tripState.tripOptions.map(o=>o.res);
+    tripState.selectedTrip=tripState.tripOptions.length-1;
+    renderTripResultsV2(tripState.from,tripState.to,tripState.tripOptions,tripState.selectedTrip||0);
+    drawTripV2(tripState.selectedTrip||0);
+    const m2=document.getElementById('excludeMsg');
+    if(m2){ let msg='Opsi baru <b>Jangan lewat '+shorts.join(', ')+'</b> ditambahkan di atas.'; if(bad.length) msg+='<br>Nomor <b>'+bad.join(', ')+'</b> nggak ketemu di daftar rute, jadi diabaikan.'; m2.innerHTML=msg; }
+  } finally { tripState.byRouteBusy=false; if(inputEl) inputEl.disabled=false; }
+}
+window.applyExcludeRoutes=applyExcludeRoutes;
+// V246: tombol ✕ clear di kedua kotak — cuma ngosongin tulisannya. Hasil rute yg udah
+// ditambahin (kayak "Lewat 4" / "Jangan lewat 6N") TETAP, soalnya itu udah jadi opsi sendiri.
+function clearByRouteInput(){ tripState.byRouteInput=''; const el=document.getElementById('byRouteInput'); if(el) el.value=''; const m=document.getElementById('byRouteMsg'); if(m) m.innerHTML=''; }
+function clearExcludeInput(){ tripState.excludeInput=''; const el=document.getElementById('excludeInput'); if(el) el.value=''; const m=document.getElementById('excludeMsg'); if(m) m.innerHTML=''; }
+window.clearByRouteInput=clearByRouteInput;
+window.clearExcludeInput=clearExcludeInput;
 async function searchTripByRoute(){
   // "Mau nomor lain?" — terima 1 nomor ATAU beberapa nomor pisah koma (112, 4, 6).
   // Tiap nomor dicariin rutenya sendiri-sendiri (mesin + mustUseRoutes): yang ketemu jadi
@@ -2614,6 +2694,24 @@ function tripTotalKm(res){
   if(!res||!res.legs) return 0;
   return res.legs.reduce((s,l)=>s+(l.type==='walk'?(l.dist||0):l.type==='ride'?tripLegRideKm(l):0),0);
 }
+function removeTripOption(i){
+  // V247: hapus 1 opsi hasil rute (tombol ✕ di kanan judul tiap opsi).
+  // Kalau yg kehapus itu opsi yg lagi dipilih, pilihan geser ke opsi yg ngisi posisinya
+  // (atau ke opsi terakhir kalau yg kehapus opsi paling bawah) + peta ikut ganti.
+  // Kalau ini opsi terakhir yg tersisa, sama aja kayak "Buang Hasil": bersihin semuanya.
+  const list=tripState.tripOptions||[];
+  if(!list[i]) return;
+  list.splice(i,1);
+  tripState.results=list.map(o=>o.res);
+  if(!list.length){ clearTrip(); return; }
+  let sel=tripState.selectedTrip||0;
+  if(i<sel) sel--;
+  else if(i===sel) sel=Math.min(sel, list.length-1);
+  tripState.selectedTrip=sel;
+  renderTripResultsV2(tripState.from,tripState.to,list,sel);
+  drawTripV2(sel);
+}
+window.removeTripOption=removeTripOption;
 function renderTripResultsV2(from,to,list,selectedIdx){
   const el=document.getElementById('tripResult'); el.style.display='block';
   if(!Array.isArray(list)) list=[{res:list,title:filterTitle(),desc:filterDesc()}]; // V159: judul ikut filter
@@ -2626,7 +2724,7 @@ function renderTripResultsV2(from,to,list,selectedIdx){
     const isSel=i===sel;
     let dispTitle=opt.title;
     if(/Rute lain/.test(dispTitle)){ lainNo++; dispTitle='🚌 Rute lain '+lainNo; }
-    html+='<div class="trip-opt'+(isSel?' sel':'')+'" onclick="selectTripOption('+i+')" style="cursor:pointer"><b>'+dispTitle+(isSel?' ✓':'')+'</b> <span style="color:#666;font-weight:400"> • '+(res.transfers===0?'Langsung, tanpa transit':tripRideCount(res)+'x naik • '+res.transfers+'x transit')+' • Jalan kaki '+fmtWalk(res.totalWalk)+' • 📏 Total '+fmtWalk(tripTotalKm(res))+' • 💰 '+tripFare(res)+'</span><br><span style="color:#666;font-size:11px">'+(opt.desc||'')+'</span><br>';
+    html+='<div class="trip-opt'+(isSel?' sel':'')+'" onclick="selectTripOption('+i+')" style="cursor:pointer"><div style="display:flex;gap:6px;align-items:flex-start"><div style="flex:1;min-width:0"><b>'+dispTitle+(isSel?' ✓':'')+'</b> <span style="color:#666;font-weight:400"> • '+(res.transfers===0?'Langsung, tanpa transit':tripRideCount(res)+'x naik • '+res.transfers+'x transit')+' • Jalan kaki '+fmtWalk(res.totalWalk)+' • 📏 Total '+fmtWalk(tripTotalKm(res))+' • 💰 '+tripFare(res)+'</span></div><button class="trip-opt-del" onclick="event.stopPropagation();removeTripOption('+i+')" title="Hapus opsi ini">✕</button></div><span style="color:#666;font-size:11px">'+(opt.desc||'')+'</span><br>';
     res.legs.forEach((leg)=>{
       if(leg.type==='walk'){
         const fromName=leg.fromLabel||(DATA.stops[leg.fromStopId]?DATA.stops[leg.fromStopId].name:'-');
@@ -2644,7 +2742,8 @@ function renderTripResultsV2(from,to,list,selectedIdx){
   html+='<div style="font-size:11px;color:#888;margin:2px 0 8px">Tarif: Mikrotrans &mdash; gratis; Bis Wisata &mdash; gratis; Transjakarta &mdash; 1x tap Rp 3.500 berlaku untuk transit &le; 3 jam di layanan berbayar; Royaltrans &mdash; dihitung sendiri.</div>';
   if(!tripState.noMoreOptions){ const st=tripState.optionStage||0; html+='<div style="text-align:center;margin:4px 0 8px"><button id="loadMoreBtn" onclick="loadMoreOptions()" style="padding:8px 14px;font-size:13px">'+(st===0?'➕ Tampilkan rute lain (ganti 1 '+altWord()+')':'➕ Tampilkan rute lain lagi (beda dari rute-rute di atas)')+'</button></div>'; }
   else if(tripState.noMoreOptions){ html+='<div style="text-align:center;color:#888;font-size:12px;margin:4px 0 8px">Tidak ada rute lain lagi yang beda dari rute di atas.</div>'; }
-  html+='<div style="background:#f0f7fc;border:1px solid #dceeff;border-radius:6px;padding:8px;margin:4px 0 8px"><b>🔢 Mau nomor lain?</b> <span style="color:#666;font-weight:400">Ketik 1 nomor, atau beberapa nomor pisah koma (misal 112, 4, 6) — nanti dicariin rute yang lewat tiap nomor itu. Kalau nomornya udah ada di atas / udah ga ketemu lagi, nanti dibilangin kok.</span><div style="display:flex;gap:6px;margin-top:6px"><input id="byRouteInput" value="'+(tripState.byRouteInput||'').replace(/"/g,'')+'" oninput="tripState.byRouteInput=this.value" placeholder="Misal: 112, 4, 6" style="flex:1;min-width:0;padding:8px 10px;border:1px solid #ccc;border-radius:6px;font-size:13px"><button onclick="searchTripByRoute()" style="padding:8px 14px;font-size:13px">Cari</button></div><div id="byRouteMsg" style="font-size:12px;color:#991b1b;margin-top:4px"></div></div>';
+  html+='<div style="background:#f0f7fc;border:1px solid #dceeff;border-radius:6px;padding:8px;margin:4px 0 8px"><b>🔢 Mau nomor lain?</b> <span style="color:#666;font-weight:400">Ketik 1 nomor, atau beberapa nomor pisah koma (misal 112, 4, 6) — nanti dicariin rute yang lewat tiap nomor itu. Kalau nomornya udah ada di atas / udah ga ketemu lagi, nanti dibilangin kok.</span><div class="byroute-row"><input id="byRouteInput" value="'+(tripState.byRouteInput||'').replace(/"/g,'')+'" oninput="tripState.byRouteInput=this.value" placeholder="Misal: 112, 4, 6"><button onclick="searchTripByRoute()">Cari</button><button class="clear-mini" onclick="clearByRouteInput()" title="Hapus isi kotak">✕</button></div><div id="byRouteMsg" style="font-size:12px;color:#991b1b;margin-top:4px"></div></div>';
+  html+='<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:8px;margin:4px 0 8px"><b>🚫 Jangan pakai nomor ini</b> <span style="color:#666;font-weight:400">Ketik nomor yang ga mau dipakai, pisah koma (misal 5N, 2B, 3C) — nanti ditambahin 1 opsi baru di atas yang menghindari nomor itu, kayak "Lewat 4" tapi "Jangan lewat 6N". Hasil yang udah ada tetap.</span><div class="byroute-row"><input id="excludeInput" value="'+(tripState.excludeInput||'').replace(/"/g,'')+'" oninput="tripState.excludeInput=this.value" placeholder="Misal: 5N, 2B, 3C"><button onclick="applyExcludeRoutes()">Cari</button><button class="clear-mini" onclick="clearExcludeInput()" title="Hapus isi kotak">✕</button></div><div id="excludeMsg" style="font-size:12px;color:#991b1b;margin-top:4px"></div></div>';
   html+='<button class="btn-clear-mini" onclick="clearTrip()">✕ Buang Hasil & Tampilkan Semua Rute Lagi</button>';
   el.innerHTML=html;
 }
@@ -3269,7 +3368,7 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
     <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V244</span></p>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V248</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
     <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>17 Des 2026</strong></p>
