@@ -512,8 +512,12 @@
 .leaflet-bottom.leaflet-right{ position:fixed !important; bottom:96px !important; right:10px !important; top:auto !important; left:auto !important; z-index:1200 !important; }
 html, body{ overflow-x:hidden !important; }
 </style>
-<style id="v239-fix">
-/* V239: pin Cari Jalan dikasih kotak info popup; clear Dari/Ke/Tersimpan/Cari Jalan hapus pin; Bersihkan Peta hapus semua pin. Badge V238 -> V239, tanggal info tetap 17 Des 2026.
+<style id="v243-fix">
+/* V243: aturan pin simetris — pin baru gantiin pin lama (biru ganti biru, biru bersihin merah-hijau, dst); Dipakai-sebagai Dari/Ke ikut munculin pin. Badge V242 -> V243, tanggal info tetap 17 Des 2026.
+   V242: set Dari/Ke di Cari Rute bersihkan pin Cari Jalan + pin Tersimpan/Favorit. Badge V241 -> V242, tanggal info tetap 17 Des 2026.
+   V241: warna pin — Dari hijau, Ke merah, sisanya biru; popup pin ada tombol Hapus pin. Badge V240 -> V241, tanggal info tetap 17 Des 2026.
+   V240: pin Tersimpan lama ga bangkit lagi — blur tanpa perubahan ga geocoding ulang; hasil geocoding basi ga nampilin pin. Badge V239 -> V240, tanggal info tetap 17 Des 2026.
+   V239: pin Cari Jalan dikasih kotak info popup; clear Dari/Ke/Tersimpan/Cari Jalan hapus pin; Bersihkan Peta hapus semua pin. Badge V238 -> V239, tanggal info tetap 17 Des 2026.
    V238: ketik nama halte persis di Cari Rute / Tersimpan langsung muncul pin (dulu ke-set tanpa pin). Badge V237 -> V238, tanggal info tetap 17 Des 2026.
    V237: klik saran di laptop dibenerin (onmousedown+preventDefault lawan datalist; ketik langsung di Tersimpan ikut pindah ke pin). Badge V236 -> V237, tanggal info tetap 17 Des 2026.
    V236: pin Dari & Ke dipisah (dulu 1 pin, pin lama ketimpa pin baru). Badge V235 -> V236, tanggal info tetap 17 Des 2026.
@@ -528,13 +532,20 @@ html, body{ overflow-x:hidden !important; }
   #tripResult{max-height:46vh !important;min-height:220px}
 }
 </style>
+<style id="v243-fix">
+/* V241: pin warna sendiri (ikon bawaan Leaflet cuma ada biru).
+   Bentuk pin: kotak dibulatin 3 sisi + diputer -45deg, titiknya di bawah. */
+.pin-wrap{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.pin-wrap span{width:12px;height:12px;background:#fff;border-radius:50%;display:block}
+.pin-del-btn{margin-top:6px;padding:5px 10px;font-size:12px;font-weight:700;background:#fff;color:#b91c1c;border:1.5px solid #dc2626;border-radius:6px;cursor:pointer}
+</style>
 </head>
 <body style="padding-bottom:28px">
 <button id="expandBtn" onclick="expandSidebar()">☰ Buka Panel</button>
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V239</span></h1>
+    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V243</span></h1>
     <p id="statsText">Memuat data GTFS...</p>
     <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
     <button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS">ℹ️</button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
@@ -1408,14 +1419,23 @@ function renderSavedPlaces(){
 async function saveSavedFromInput(key){
   const el=document.getElementById('savedInput-'+key);
   const raw=(el.value||'').trim();
+  // V240: (a) blur tanpa perubahan isi -> DIAM. Sebelumnya tiap blur (misal klik ke kotak Fav 2)
+  // selalu geocoding ulang + nampilin pin lagi, jadi pin Fav 1 yg udah ketimpa pin Fav 2
+  // bangkit lagi begitu hasil geocoding lamanya kelar. Ini biang "pin Fav 1 ga hilang".
+  if(raw && savedPlaces[key] && raw===savedPlaces[key].label) return;
   if(!raw){ savedPlaces[key]=null; savePlaces(); renderSavedPlaces(); removePickedPin('other'); showStatus(savedLabelOf(key)+' dikosongkan.','ok'); return; }
   const parsed=(typeof parseStopInput==='function') ? parseStopInput(raw) : null;
   if(!parsed){
     // V86: bukan halte? Coba cari sebagai nama jalan (sama kayak kolom Dari/Ke), simpan hasil pertamanya
+    const _seqBefore=window._geoPickSeq||0; // V240: cap sebelum nunggu jaringan
     const geoItems=await fetchGeo(raw);
     if(geoItems.length){
       savedPlaces[key]={label:geoItems[0].label, lat:geoItems[0].lat, lon:geoItems[0].lon};
       savePlaces(); renderSavedPlaces();
+      // V240: (b) kalau selama nunggu jaringan user udah pilih pin lain (seq berubah) -> nilainya
+      // tetap disimpan, tapi pin-nya JANGAN ditampilkan lagi. Kalau ditampilkan, pin lama yg
+      // udah ketimpa bakal bangkit & nimpa pin baru yg baru aja dipilih.
+      if((window._geoPickSeq||0)!==_seqBefore){ showStatus(savedLabelOf(key)+' tersimpan: '+geoItems[0].label,'ok'); return; }
       showPickedOnMap(geoItems[0].lat,geoItems[0].lon,geoItems[0].label,'other'); // V237: ketik langsung + Enter juga pindah ke pin
       showStatus(savedLabelOf(key)+' tersimpan: '+geoItems[0].label,'ok');
       return;
@@ -2805,6 +2825,11 @@ function pickGeo(field,i){
 // Tap 1 hasil -> pin muncul di peta + panel aksi: pakai sebagai Dari / Ke / Rumah / Kantor / Fav 1-3.
 geoState.search=[]; geoState.searchPicked=-1; geoState.searchTimer=null; let geoSearchMarker=null;
 let geoPickMarker=null; // V232: pin untuk lokasi yg dipilih dari sugesti Dari/Ke / Tersimpan
+// V241: ikon pin warna. Dari=hijau, Ke=merah, sisanya (Tersimpan/Favorit/Cari Jalan)=biru.
+// Tombol hapus di popup manggil removePickedPin(slot) yg udah ada dari V239.
+function pinIcon(color){
+  return L.divIcon({className:'', html:'<div class="pin-wrap" style="background:'+color+'"><span></span></div>', iconSize:[30,30], iconAnchor:[15,28], popupAnchor:[0,-28]});
+}
 function showPickedOnMap(lat,lon,label,slot){
   // V232: klik sugesti (Dari/Ke, input Tersimpan, ⭐ di Dari/Ke) -> tampilkan di peta,
   // mirip klik hasil di kotak cari jalan panel biru (pickGeoSearch): pin + peta loncat ke titiknya.
@@ -2819,11 +2844,24 @@ function showPickedOnMap(lat,lon,label,slot){
   // padahal pin lama ketimpa. Sekarang tiap slot punya pin sendiri: Dari, Ke, dan lainnya.
   try{
     const key=(slot==='from'||slot==='to')?slot:'other';
+    // V243: aturan pin SIMETRIS — yg baru di-set menang, yg lain dibersihkan:
+    // - Set Dari -> pin Ke tetap, pin biru (Cari Jalan + Tersimpan/Favorit) hilang.
+    // - Set Ke -> pin Dari tetap, pin biru hilang.
+    // - Set Tersimpan/Favorit (slot 'other') -> pin Dari + pin Ke + pin Cari Jalan hilang,
+    //   tinggal pin biru yg baru ini. Sebelumnya 'other' ga bersihin apa-apa, jadi pin merah-hijau
+    //   nyangkut + 2 pin biru bisa numpuk.
+    if(typeof removePickedPin==='function'){
+      if(key==='from'||key==='to'){ removePickedPin('other'); removePickedPin('search'); }
+      else { removePickedPin('from'); removePickedPin('to'); removePickedPin('search'); }
+    }
     if(!window._geoPickMarkers) window._geoPickMarkers={};
     const oldMk=window._geoPickMarkers[key];
     if(oldMk){ try{ map.removeLayer(oldMk); }catch(e){} }
-    const mk=L.marker([lat,lon]).addTo(map).bindPopup('<b>'+String(label||'Lokasi').replace(/</g,'&lt;')+'</b>');
+    const _pinColor = key==='from' ? '#16a34a' : key==='to' ? '#dc2626' : '#2563eb'; // V241: Dari hijau, Ke merah, sisanya biru
+    const _popHtml = '<b>'+String(label||'Lokasi').replace(/</g,'&lt;')+'</b><br><button class="pin-del-btn" onclick="removePickedPin(\''+key+'\')">\uD83D\uDDD1\uFE0F Hapus pin</button>'; // V241: tombol hapus pin di popup
+    const mk=L.marker([lat,lon],{icon:pinIcon(_pinColor)}).addTo(map).bindPopup(_popHtml);
     window._geoPickMarkers[key]=mk;
+    window._geoPickSeq=(window._geoPickSeq||0)+1; // V240: cap waktu pin, buat ngenalin panggilan basi
     geoPickMarker=mk; // kompat: kode lama yg baca variabel ini tetap nemu pin terakhir
     const go=()=>{ try{ map.invalidateSize(); map.setView([lat,lon],16,{animate:false}); }catch(e){} };
     go();
@@ -2899,7 +2937,11 @@ function pickGeoSearch(i){
   // Sebelumnya marker ini tanpa bindPopup, jadi pin muncul tapi kotak info di atasnya ga ada.
   // Isi popup: label + kalau halte, daftar rute yg lewat (teks aja, tanpa tombol).
   const _popHtml='<b>'+it.label.replace(/</g,'&lt;')+'</b>'+(it.isStop && (it.routes||[]).length ? '<br><small>Rute: '+(it.routes||[]).join(', ')+'</small>' : '');
-  geoSearchMarker=L.marker([it.lat,it.lon]).addTo(map).bindPopup(_popHtml);
+  // V243: pin biru Cari Jalan gantiin pin biru Favorit + bersihin pin Dari/Ke.
+  // Sebelumnya geoSearchMarker & pin 'other' hidup sendiri-sendiri, jadi 2 pin biru numpuk
+  // dan pin merah-hijau ga hilang pas cari jalan di Cari Jalan.
+  if(typeof removePickedPin==='function'){ removePickedPin('from'); removePickedPin('to'); removePickedPin('other'); }
+  geoSearchMarker=L.marker([it.lat,it.lon],{icon:pinIcon('#2563eb')}).addTo(map).bindPopup(_popHtml+'<br><button class="pin-del-btn" onclick="removePickedPin(\'search\')">\uD83D\uDDD1\uFE0F Hapus pin</button>'); // V241: pin Cari Jalan biru + tombol hapus di popup
   setTimeout(()=>{ try{ if(geoSearchMarker) geoSearchMarker.openPopup(); }catch(e){} },400);
   try{ map.invalidateSize(); }catch(e){}
   map.setView([it.lat,it.lon],16,{animate:false});
@@ -2924,8 +2966,12 @@ function pickGeoSearch(i){
 // oleh hasil geocode (kotak cari) & popup klik peta.
 function applyPointAs(point, target){
   if(target==='from'||target==='to'){
+    // V243: jalur ini (Dipakai sebagai Dari/Ke dari Cari Jalan, tombol Dari/Ke di popup halte,
+    // klik titik peta) sekarang pin Dari/Ke-nya IKUT muncul lewat showPickedOnMap — yg sekalian
+    // bersihin pin biru (aturan V242/V243). Sebelumnya kotak keisi tapi pin ga muncul.
     if(target==='from'){ tripState.from=point; document.getElementById('fromInput').value=point.label; }
     else { tripState.to=point; document.getElementById('toInput').value=point.label; }
+    if(typeof showPickedOnMap==='function') showPickedOnMap(point.lat,point.lon,point.label,target);
     const tb=document.getElementById('tripBox');
     if(tb&&tb.classList.contains('collapsed')){ tb.classList.remove('collapsed'); const b=document.getElementById('tripMinBtn'); if(b) b.textContent='—'; }
     showStatus('Dipakai sebagai '+(target==='from'?'Dari':'Ke')+': '+point.label+'. Tinggal pencet Cari Rute.','ok');
@@ -3216,7 +3262,7 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
     <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V239</span></p>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V243</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
     <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>17 Des 2026</strong></p>
