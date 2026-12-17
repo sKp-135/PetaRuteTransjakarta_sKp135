@@ -512,8 +512,10 @@
 .leaflet-bottom.leaflet-right{ position:fixed !important; bottom:96px !important; right:10px !important; top:auto !important; left:auto !important; z-index:1200 !important; }
 html, body{ overflow-x:hidden !important; }
 </style>
-<style id="v234-fix">
-/* V234: hasil Cari Rute ditambah jarak — total per opsi + jarak tiap naik (dari potongan shape). Badge V233 -> V234, tanggal info tetap 17 Des 2026.
+<style id="v236-fix">
+/* V236: pin Dari & Ke dipisah (dulu 1 pin, pin lama ketimpa pin baru). Badge V235 -> V236, tanggal info tetap 17 Des 2026.
+   V235: fix pin sugesti di laptop (invalidateSize + setView tanpa animasi + ditegesin ulang). Badge V234 -> V235, tanggal info tetap 17 Des 2026.
+   V234: hasil Cari Rute ditambah jarak — total per opsi + jarak tiap naik (dari potongan shape). Badge V233 -> V234, tanggal info tetap 17 Des 2026.
    V233: hasil Cari Rute dipanjangin (lanjutan V226, naik versi ke V233). Badge header V232 -> V233, badge info V199 -> V233, tanggal info diperbarui ke 17 Des 2026, label lama yg pakai kata aplikasi -> 'Peta terakhir diperbarui' karena ini peta web, bukan aplikasi. biar ga capek scroll. Sebelumnya #tripResult cuma max-height:200px (V148).
    Sekarang desktop 420px + min-height 260px biar kotaknya langsung kelihatan panjang walau isinya baru 1-2 opsi.
    Di HP, sidebar ikut dilonggarin 48vh -> 62vh dan hasil dibatasin 46vh, jadi hasil tetap bisa panjang tanpa ketutup. */
@@ -529,7 +531,7 @@ html, body{ overflow-x:hidden !important; }
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V234</span></h1>
+    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V236</span></h1>
     <p id="statsText">Memuat data GTFS...</p>
     <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
     <button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS">ℹ️</button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
@@ -1445,7 +1447,8 @@ function pickGeoSaved(key,i){
   const it=(geoState['saved-'+key]||[])[i]; if(!it) return;
   savedPlaces[key]={label:it.label, lat:it.lat, lon:it.lon};
   savePlaces(); renderSavedPlaces();
-  showPickedOnMap(it.lat,it.lon,it.label); // V232: tampilkan di peta
+  const _el=document.getElementById('geoSaved-'+key); if(_el){ _el.classList.remove('show'); _el.innerHTML=''; }
+  showPickedOnMap(it.lat,it.lon,it.label,'other'); // V236: pin Tersimpan pisah dari pin Dari/Ke
   showStatus(savedLabelOf(key)+' tersimpan: '+it.label,'ok');
 }
 window.onGeoInputSaved=onGeoInputSaved; window.pickGeoSaved=pickGeoSaved;
@@ -1485,7 +1488,7 @@ function useSavedAs(key, target){
   const point={lat:p.lat, lon:p.lon, label:p.label, stop:null};
   if(target==='from'){ tripState.from=point; document.getElementById('fromInput').value=p.label; }
   else { tripState.to=point; document.getElementById('toInput').value=p.label; }
-  showPickedOnMap(p.lat,p.lon,p.label); // V232: tampilkan di peta
+  showPickedOnMap(p.lat,p.lon,p.label,target); // V236: pin Dari/Ke pisah
   showStatus(savedLabelOf(key)+' dipakai sebagai '+(target==='from'?'Dari':'Ke')+': '+p.label,'ok');
 }
 // Tombol Tukar murni (tanpa cari rute) - buat memastikan tukarnya kelihatan langsung
@@ -2766,21 +2769,38 @@ function pickGeo(field,i){
   if(field==='from'){ tripState.from=point; document.getElementById('fromInput').value=it.label; }
   else { tripState.to=point; document.getElementById('toInput').value=it.label; }
   hideGeo(field);
-  showPickedOnMap(it.lat,it.lon,it.label); // V232: tampilkan di peta
+  showPickedOnMap(it.lat,it.lon,it.label,field); // V236: pin Dari/Ke pisah
   showStatus('Dipakai sebagai '+(field==='from'?'Dari':'Ke')+': '+it.label+'. Tinggal pencet Cari Rute.','ok');
 }
 // V91: kotak cari di bawah tombol toggle juga cari lokasi pakai jalan (Photon/Nominatim, mesin yg sama kayak Dari/Ke).
 // Tap 1 hasil -> pin muncul di peta + panel aksi: pakai sebagai Dari / Ke / Rumah / Kantor / Fav 1-3.
 geoState.search=[]; geoState.searchPicked=-1; geoState.searchTimer=null; let geoSearchMarker=null;
 let geoPickMarker=null; // V232: pin untuk lokasi yg dipilih dari sugesti Dari/Ke / Tersimpan
-function showPickedOnMap(lat,lon,label){
+function showPickedOnMap(lat,lon,label,slot){
   // V232: klik sugesti (Dari/Ke, input Tersimpan, ⭐ di Dari/Ke) -> tampilkan di peta,
   // mirip klik hasil di kotak cari jalan panel biru (pickGeoSearch): pin + peta loncat ke titiknya.
+  // V235 FIX LAPTOP: di laptop ukuran #map di memori Leaflet bisa basi (stale) habis panel digeser
+  // splitter / transisi sidebar, padahal ukuran aslinya udah berubah. Kalau setView (animasi)
+  // jalan pakai ukuran basi, tengah peta kehitung salah -> keliatan "peta ga kearah pin".
+  // Di HP selalu bener karena tiap resize/orientasi ada invalidateSize. Makanya sekarang:
+  // (1) invalidateSize dulu, (2) pindah TANPA animasi biar ga kehitung dari ukuran lama,
+  // (3) ditegesin lagi di frame berikutnya + 350ms setelah layout kelar.
+  // V236 FIX PIN HILANG: pin-nya dulu CUMA 1 (geoPickMarker). Pilih saran Dari -> pin muncul,
+  // pilih saran Ke -> pin Dari KEHAPUS diganti pin Ke. Jadi di Cari Rute keliatan "ga ada pin"
+  // padahal pin lama ketimpa. Sekarang tiap slot punya pin sendiri: Dari, Ke, dan lainnya.
   try{
-    if(geoPickMarker){ try{ map.removeLayer(geoPickMarker); }catch(e){} }
-    geoPickMarker=L.marker([lat,lon]).addTo(map).bindPopup('<b>'+String(label||'Lokasi').replace(/</g,'&lt;')+'</b>');
-    map.setView([lat,lon],16);
-    const mk=geoPickMarker; setTimeout(()=>{ try{ mk.openPopup(); }catch(e){} },300);
+    const key=(slot==='from'||slot==='to')?slot:'other';
+    if(!window._geoPickMarkers) window._geoPickMarkers={};
+    const oldMk=window._geoPickMarkers[key];
+    if(oldMk){ try{ map.removeLayer(oldMk); }catch(e){} }
+    const mk=L.marker([lat,lon]).addTo(map).bindPopup('<b>'+String(label||'Lokasi').replace(/</g,'&lt;')+'</b>');
+    window._geoPickMarkers[key]=mk;
+    geoPickMarker=mk; // kompat: kode lama yg baca variabel ini tetap nemu pin terakhir
+    const go=()=>{ try{ map.invalidateSize(); map.setView([lat,lon],16,{animate:false}); }catch(e){} };
+    go();
+    requestAnimationFrame(go);
+    setTimeout(go,350);
+    setTimeout(()=>{ try{ mk.openPopup(); }catch(e){} },400);
   }catch(e){}
 }
 // V102: cari halte lokal untuk kotak search ATAS (tanpa Photon, data DATA.stops langsung).
@@ -2829,7 +2849,9 @@ function pickGeoSearch(i){
   geoState.searchPicked=i;
   if(geoSearchMarker){ try{ map.removeLayer(geoSearchMarker); }catch(e){} }
   geoSearchMarker=L.marker([it.lat,it.lon]).addTo(map);
-  map.setView([it.lat,it.lon],16);
+  try{ map.invalidateSize(); }catch(e){}
+  map.setView([it.lat,it.lon],16,{animate:false});
+  setTimeout(()=>{ try{ map.invalidateSize(); map.setView([it.lat,it.lon],16,{animate:false}); }catch(e){} },350);
   const el=document.getElementById('geoSearch'); if(!el) return;
   const lab=it.label.replace(/</g,'&lt;');
   // V101: kalau yg dipilih HALTE, tampilkan chip rute yg lewat halte itu - tap chip langsung gambar rutenya.
@@ -2920,7 +2942,7 @@ function pickSavedDrop(field,key){
   if(field==='from'){ tripState.from=point; document.getElementById('fromInput').value=p.label; }
   else { tripState.to=point; document.getElementById('toInput').value=p.label; }
   const el=document.getElementById(field==='from'?'savedDropFrom':'savedDropTo'); if(el){ el.classList.remove('show'); el.innerHTML=''; }
-  showPickedOnMap(p.lat,p.lon,p.label); // V232: tampilkan di peta
+  showPickedOnMap(p.lat,p.lon,p.label,field); // V236: pin Dari/Ke pisah
   showStatus(savedLabelOf(key)+' dipakai sebagai '+(field==='from'?'Dari':'Ke')+': '+p.label,'ok');
 }
 window.toggleSavedDrop=toggleSavedDrop; window.pickSavedDrop=pickSavedDrop;
@@ -3137,7 +3159,7 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
     <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V234</span></p>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V236</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
     <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>17 Des 2026</strong></p>
