@@ -512,8 +512,10 @@
 .leaflet-bottom.leaflet-right{ position:fixed !important; bottom:96px !important; right:10px !important; top:auto !important; left:auto !important; z-index:1200 !important; }
 html, body{ overflow-x:hidden !important; }
 </style>
-<style id="v237-fix">
-/* V237: klik saran di laptop dibenerin (onmousedown+preventDefault lawan datalist; ketik langsung di Tersimpan ikut pindah ke pin). Badge V236 -> V237, tanggal info tetap 17 Des 2026.
+<style id="v239-fix">
+/* V239: pin Cari Jalan dikasih kotak info popup; clear Dari/Ke/Tersimpan/Cari Jalan hapus pin; Bersihkan Peta hapus semua pin. Badge V238 -> V239, tanggal info tetap 17 Des 2026.
+   V238: ketik nama halte persis di Cari Rute / Tersimpan langsung muncul pin (dulu ke-set tanpa pin). Badge V237 -> V238, tanggal info tetap 17 Des 2026.
+   V237: klik saran di laptop dibenerin (onmousedown+preventDefault lawan datalist; ketik langsung di Tersimpan ikut pindah ke pin). Badge V236 -> V237, tanggal info tetap 17 Des 2026.
    V236: pin Dari & Ke dipisah (dulu 1 pin, pin lama ketimpa pin baru). Badge V235 -> V236, tanggal info tetap 17 Des 2026.
    V235: fix pin sugesti di laptop (invalidateSize + setView tanpa animasi + ditegesin ulang). Badge V234 -> V235, tanggal info tetap 17 Des 2026.
    V234: hasil Cari Rute ditambah jarak — total per opsi + jarak tiap naik (dari potongan shape). Badge V233 -> V234, tanggal info tetap 17 Des 2026.
@@ -532,7 +534,7 @@ html, body{ overflow-x:hidden !important; }
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V237</span></h1>
+    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V239</span></h1>
     <p id="statsText">Memuat data GTFS...</p>
     <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
     <button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS">ℹ️</button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
@@ -1406,7 +1408,7 @@ function renderSavedPlaces(){
 async function saveSavedFromInput(key){
   const el=document.getElementById('savedInput-'+key);
   const raw=(el.value||'').trim();
-  if(!raw){ savedPlaces[key]=null; savePlaces(); renderSavedPlaces(); showStatus(savedLabelOf(key)+' dikosongkan.','ok'); return; }
+  if(!raw){ savedPlaces[key]=null; savePlaces(); renderSavedPlaces(); removePickedPin('other'); showStatus(savedLabelOf(key)+' dikosongkan.','ok'); return; }
   const parsed=(typeof parseStopInput==='function') ? parseStopInput(raw) : null;
   if(!parsed){
     // V86: bukan halte? Coba cari sebagai nama jalan (sama kayak kolom Dari/Ke), simpan hasil pertamanya
@@ -1435,7 +1437,10 @@ function onGeoInputSaved(key){
   const q=(input.value||'').trim();
   const el=document.getElementById('geoSaved-'+key);
   if(!el) return;
-  if(q.length<4 || parseStopInput(q)){ el.classList.remove('show'); el.innerHTML=''; return; }
+  if(q.length<4){ el.classList.remove('show'); el.innerHTML=''; return; }
+  const _exactS=parseStopExact(q); // V238: ketik halte persis di Tersimpan -> pin langsung muncul
+  if(_exactS){ el.classList.remove('show'); el.innerHTML=''; showPickedOnMap(_exactS.lat,_exactS.lon,_exactS.name+' ('+_exactS.id+')','other'); return; }
+  if(parseStopInput(q)){ el.classList.remove('show'); el.innerHTML=''; return; }
   el.innerHTML='<div class="geo-loading">Mencari nama jalan...</div>'; el.classList.add('show');
   clearTimeout(geoState.timer);
   geoState.timer=setTimeout(async()=>{
@@ -1483,7 +1488,7 @@ function armSetSaved(key){
   showStatus('Mode set '+savedLabelOf(key)+' AKTIF: sekarang klik 1 titik di peta. Titik itu langsung jadi '+savedLabelOf(key)+'.','warn');
 }
 function clearSaved(key){
-  savedPlaces[key]=null; savePlaces(); renderSavedPlaces();
+  savedPlaces[key]=null; savePlaces(); renderSavedPlaces(); removePickedPin('other'); // V239: clear Tersimpan hapus pin-nya
   showStatus(savedLabelOf(key)+' dihapus.','ok');
 }
 function useSavedAs(key, target){
@@ -1616,6 +1621,17 @@ function parseStopInput(val){
   const q=val.toLowerCase().trim();
   for(const [id,st] of Object.entries(DATA.stops)){ if(st.name.toLowerCase()===q) return {id,...st}; }
   for(const [id,st] of Object.entries(DATA.stops)){ if(st.name.toLowerCase().includes(q)) return {id,...st}; }
+  return null;
+}
+// V238: pin dari ketikan halte HANYA kalau ketikannya persis: "Nama (ID)" dari datalist, atau nama halte persis.
+// parseStopInput() punya fallback "mengandung" (ketik "Tebet" -> ke-match halte Tebet pertama) —
+// itu buat Cari Rute boleh, tapi buat pin jangan, nanti pin-nya nunjuk halte yg salah.
+function parseStopExact(val){
+  if(!val) return null;
+  const m=val.match(/\(([^)]+)\)\s*$/);
+  if(m && DATA.stops[m[1]]) return {id:m[1], ...DATA.stops[m[1]]};
+  const q=val.toLowerCase().trim();
+  for(const [id,st] of Object.entries(DATA.stops)){ if(st.name.toLowerCase()===q) return {id,...st}; }
   return null;
 }
 function nearestStops(lat,lon,n=5){
@@ -2616,6 +2632,10 @@ function clearTrip(){
   // V94: tutup SEMUA popup yg lagi kebuka (popup halte, popup klik peta, popup rute) + panel saran geocode.
   try{ map.closePopup(); }catch(e){}
   if(typeof hideGeoSearch==='function') hideGeoSearch();
+  // V239: Bersihkan Peta hapus semua pin (Dari, Ke, Tersimpan/Favorit, Cari Jalan) + tutup saran yg kebuka
+  if(typeof removeAllPickedPins==='function') removeAllPickedPins();
+  if(typeof hideGeo==='function'){ hideGeo('from'); hideGeo('to'); }
+  try{ document.querySelectorAll('#savedPlaces .geo-suggest').forEach(el=>{ el.classList.remove('show'); el.innerHTML=''; }); }catch(e){}
   tripState.tripLayers.clearLayers();
   tripState.results=[]; tripState.tripOptions=[]; tripState.selectedTrip=0; tripState.allOptionsLoaded=false; tripState.optionStage=0; tripState.noMoreOptions=false;
   selectedShapeIdx = null;
@@ -2812,6 +2832,24 @@ function showPickedOnMap(lat,lon,label,slot){
     setTimeout(()=>{ try{ mk.openPopup(); }catch(e){} },400);
   }catch(e){}
 }
+// V239: 1 pintu hapus pin biar seragam di semua tempat.
+// Sebelumnya: clear Dari/Ke, clear Tersimpan, & Bersihkan Peta GA PERNAH nyentuh pin-pin ini,
+// jadi pin nyangkut di peta walau kotaknya udah kosong. Sekarang semua clear lewat sini.
+function removePickedPin(slot){
+  try{
+    if(slot==='search'){ if(geoSearchMarker){ map.removeLayer(geoSearchMarker); geoSearchMarker=null; } return; }
+    const key=(slot==='from'||slot==='to')?slot:'other';
+    if(window._geoPickMarkers && window._geoPickMarkers[key]){ try{ map.removeLayer(window._geoPickMarkers[key]); }catch(e){} window._geoPickMarkers[key]=null; }
+    if(geoPickMarker && window._geoPickMarkers && geoPickMarker===window._geoPickMarkers[key]) geoPickMarker=null;
+  }catch(e){}
+}
+function removeAllPickedPins(){
+  try{
+    if(window._geoPickMarkers){ Object.keys(window._geoPickMarkers).forEach(k=>{ try{ if(window._geoPickMarkers[k]) map.removeLayer(window._geoPickMarkers[k]); }catch(e){} window._geoPickMarkers[k]=null; }); }
+    if(geoSearchMarker){ try{ map.removeLayer(geoSearchMarker); }catch(e){} geoSearchMarker=null; }
+    geoPickMarker=null;
+  }catch(e){}
+}
 // V102: cari halte lokal untuk kotak search ATAS (tanpa Photon, data DATA.stops langsung).
 // Hasilnya: {label, lat, lon, isStop:true, routes}.
 // PERINGKAT (perbaikan bug V101): dulu "nama DIAWALI query" dulu, baru "mengandung query" -
@@ -2857,7 +2895,12 @@ function pickGeoSearch(i){
   const it=geoState.search[i]; if(!it) return;
   geoState.searchPicked=i;
   if(geoSearchMarker){ try{ map.removeLayer(geoSearchMarker); }catch(e){} }
-  geoSearchMarker=L.marker([it.lat,it.lon]).addTo(map);
+  // V239: pin Cari Jalan dikasih kotak info (popup) kayak pin Tersimpan/Favorit.
+  // Sebelumnya marker ini tanpa bindPopup, jadi pin muncul tapi kotak info di atasnya ga ada.
+  // Isi popup: label + kalau halte, daftar rute yg lewat (teks aja, tanpa tombol).
+  const _popHtml='<b>'+it.label.replace(/</g,'&lt;')+'</b>'+(it.isStop && (it.routes||[]).length ? '<br><small>Rute: '+(it.routes||[]).join(', ')+'</small>' : '');
+  geoSearchMarker=L.marker([it.lat,it.lon]).addTo(map).bindPopup(_popHtml);
+  setTimeout(()=>{ try{ if(geoSearchMarker) geoSearchMarker.openPopup(); }catch(e){} },400);
   try{ map.invalidateSize(); }catch(e){}
   map.setView([it.lat,it.lon],16,{animate:false});
   setTimeout(()=>{ try{ map.invalidateSize(); map.setView([it.lat,it.lon],16,{animate:false}); }catch(e){} },350);
@@ -2961,8 +3004,13 @@ function onGeoInput(field){
   const sd=document.getElementById(field==='from'?'savedDropFrom':'savedDropTo'); if(sd){ sd.classList.remove('show'); sd.innerHTML=''; }
   // Kalau yang diketik sudah persis nama halte, jangan ganggu: biar jalur halte yang jalan
   if(q.length<4){ hideGeo(field); return; }
-  if(resolveSavedKeyword(q)){ hideGeo(field); return; }
-  if(parseStopInput(q)){ hideGeo(field); return; }
+  // V238: ketik halte persis / "Rumah" / "Kantor" / "Fav 1" di Cari Rute -> pin langsung muncul,
+  // kayak ketik jalan yg klik saran. Sebelumnya cuma hideGeo + balik, jadi ke-set tapi tanpa pin.
+  const _savedKw=resolveSavedKeyword(q);
+  if(_savedKw){ hideGeo(field); showPickedOnMap(_savedKw.lat,_savedKw.lon,_savedKw.label,field); return; }
+  const _exact=parseStopExact(q);
+  if(_exact){ hideGeo(field); showPickedOnMap(_exact.lat,_exact.lon,_exact.name+' ('+_exact.id+')',field); return; }
+  if(parseStopInput(q)){ hideGeo(field); return; } // baru sebagian / mengandung: jangan tebak pin
   const el=document.getElementById(field==='from'?'geoFrom':'geoTo');
   if(el){ el.innerHTML='<div class="geo-loading">Mencari nama jalan...</div>'; el.classList.add('show'); }
   clearTimeout(geoState.timer);
@@ -2975,8 +3023,8 @@ function onGeoInput(field){
     renderGeo(field,items,q);
   },500);
 }
-function clearFrom(){ tripState.from=null; const e=document.getElementById('fromInput'); if(e) e.value=''; hideGeo('from'); }
-function clearTo(){ tripState.to=null; const e=document.getElementById('toInput'); if(e) e.value=''; hideGeo('to'); }
+function clearFrom(){ tripState.from=null; const e=document.getElementById('fromInput'); if(e) e.value=''; hideGeo('from'); removePickedPin('from'); } // V239: clear Dari hapus pin Dari
+function clearTo(){ tripState.to=null; const e=document.getElementById('toInput'); if(e) e.value=''; hideGeo('to'); removePickedPin('to'); } // V239: clear Ke hapus pin Ke
 // Wrapper Cari Rute: kalau ketikan bukan halte & belum pernah dipick, ambil hasil geocoding pertama lalu cari rute
 /* V155 Opsi D: timer jalan + tombol Batal buat Cari Rute.
    Masalah sebelumnya: pas dipencet, kotak hasil cuma diam tanpa tulisan apa-apa,
@@ -3168,7 +3216,7 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
     <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V237</span></p>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V239</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
     <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>17 Des 2026</strong></p>
