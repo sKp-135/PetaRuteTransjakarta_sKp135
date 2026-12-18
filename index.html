@@ -53,6 +53,7 @@
   }
   .route-name { font-size: 13px; color: #222; line-height: 1.3; }
   #map { flex: 1 1 auto; height: 100%; min-height: 300px; }
+  .info-panel.collapsed .info-panel-body{display:none}
   .info-panel {
     padding: 10px 14px; background: #fffbe6; border-top: 1px solid #ffe58f;
     font-size: 12px; color: #594300; display: none;
@@ -512,8 +513,9 @@
 .leaflet-bottom.leaflet-right{ position:fixed !important; bottom:96px !important; right:10px !important; top:auto !important; left:auto !important; z-index:1200 !important; }
 html, body{ overflow-x:hidden !important; }
 </style>
-<style id="v253-fix">
-/* V253: kotak kuning (detail rute) ditambah kotak cari halte + tombol clear ✕ 38x38 di atas droplist Urutkan daftar halte, rata kanan dengan droplistnya. Cari berdasarkan nama halte / nomor lain yang juga lewat / ID halte; arah yang tidak ada hasil disembunyikan, nomor urut asli halte dipertahankan, dan kata cari reset tiap ganti rute. Badge V252 -> V253, tanggal info tetap 18 Des 2026.
+<style id="v254-fix">
+/* V254: (1) Ganti nomor di hasil Cari Rute diperbaiki sesudah audit semua 7.875 halte: 536 halte namanya dobel beda ID (jalur terminal dll) dan 537 pasangan halte-nomor ada di daftar Dilalui Rute tapi tidak di urutan arah gtfs. Sekarang halte dianggap sama walau beda ID/jalur (nama sama, jarak <=300m), dan nomor lain dari halte NAIK yang searah tetap ditampilkan walau tidak sampai halte turun leg itu (misal 4/4D/B25 di Pasar Rumput untuk leg 6M ke Blok M) — kalau dipilih, sisa perjalanan dicari ulang wajib lewat nomor itu. (2) Kotak kuning detail rute dari Daftar Rute dapat tombol minimize/maximize 38x38 di kanan judul Aktif, reset terbuka tiap ganti rute. Badge V253 -> V254, tanggal info tetap 18 Des 2026.
+   V253: kotak kuning (detail rute) ditambah kotak cari halte + tombol clear ✕ 38x38 di atas droplist Urutkan daftar halte, rata kanan dengan droplistnya. Cari berdasarkan nama halte / nomor lain yang juga lewat / ID halte; arah yang tidak ada hasil disembunyikan, nomor urut asli halte dipertahankan, dan kata cari reset tiap ganti rute. Badge V252 -> V253, tanggal info tetap 18 Des 2026.
    V252: badge nomor di hasil Cari Rute bisa ditap (ada tanda ▾) untuk ganti nomor lain yang berhenti di halte naik DAN halte turun yang sama dengan arah yang benar; pilihan menampilkan jumlah halte + jarak, dan sesudah diganti arah/jumlah halte/jarak total/tarif/garis peta dihitung ulang. Kalau jadi nyambung dengan leg sebelahnya, digabung jadi 1x naik. Badge V251 -> V252, tanggal info tetap 18 Des 2026.
    V251: droplist Mode & Urutkan di Daftar Rute diratain sisi kanannya dengan tombol ✕ clear kotak cari nomor (padding kanan 8px dibuang; baris cari nomor memang tanpa padding samping). Badge V250 -> V251, tanggal info tetap 18 Des 2026.
    V250: badge nomor lain warnanya mengikuti warna trayek (r.color), termasuk badge di popup halte; Daftar Rute dikasih droplist Mode (Mikrotrans saja / Semua Layanan) yang nyambung ke setAppMode yang sama dengan Cari Rute & Pengaturan peta, jadi ketiganya selalu sinkron. Badge V249 -> V250, tanggal info 17 -> 18 Des 2026.
@@ -542,14 +544,14 @@ html, body{ overflow-x:hidden !important; }
   #tripResult{max-height:46vh !important;min-height:220px}
 }
 </style>
-<style id="v253-fix">
+<style id="v254-fix">
 /* V241: pin warna sendiri (ikon bawaan Leaflet cuma ada biru).
    Bentuk pin: kotak dibulatin 3 sisi + diputer -45deg, titiknya di bawah. */
 .pin-wrap{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
 .pin-wrap span{width:12px;height:12px;background:#fff;border-radius:50%;display:block}
 .pin-del-btn{margin-top:6px;padding:5px 10px;font-size:12px;font-weight:700;background:#fff;color:#b91c1c;border:1.5px solid #dc2626;border-radius:6px;cursor:pointer}
 </style>
-<style id="v253-fix">
+<style id="v254-fix">
 /* V246: baris kotak "Mau nomor lain?" & "Jangan pakai nomor ini" — polanya SAMA PERSIS dgn
    baris cari Daftar Rute (.route-search-row): input flex:1 tinggi 38px + tombol tinggi 38px, gap 6px.
    Tombol ✕ clear 38x38, seragam sama tombol ✕ clear yg lain (Daftar Rute, Dari/Ke).
@@ -563,13 +565,13 @@ html, body{ overflow-x:hidden !important; }
 .byroute-row button{flex:0 0 auto;height:38px;box-sizing:border-box;padding:0 14px;margin:0;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer;font-size:13px}
 .byroute-row button.clear-mini{width:38px;padding:0;display:flex;align-items:center;justify-content:center;font-weight:700}
 </style>
-<style id="v253-fix">
+<style id="v254-fix">
 /* V247: tombol ✕ hapus per opsi hasil rute — 38x38, seragam sama tombol ✕ clear yg lain
    (Daftar Rute, Dari/Ke, kotak Mau nomor lain? / Jangan pakai nomor ini). Teks merah biar
    jelas ini tombol hapus, bukan tombol pilih. */
 .trip-opt-del{flex:0 0 auto;width:38px;height:38px;box-sizing:border-box;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer;font-size:13px;font-weight:700;color:#b91c1c}
 </style>
-<style id="v253-fix">
+<style id="v254-fix">
 /* V249: nomor lain di tiap halte pada daftar rute terpilih. */
 .info-stop-main{flex:1;min-width:0}
 .info-stop-others{display:block;margin-top:2px;line-height:1.7}
@@ -581,7 +583,7 @@ html, body{ overflow-x:hidden !important; }
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V253</span></h1>
+    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V254</span></h1>
     <p id="statsText">Memuat data GTFS...</p>
     <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
     <button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS">ℹ️</button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
@@ -1219,6 +1221,15 @@ function unfocusInfoPanel(){ try{ const sb=document.getElementById('sidebar'); i
   if(infoPanelFocused && preFocusBoxState){ setBoxState('savedBox','savedMinBtn',preFocusBoxState.saved);
     setBoxState('tripBox','tripMinBtn',preFocusBoxState.trip); setBoxState('routeBox','routeMinBtn',preFocusBoxState.route); }
   infoPanelFocused=false; preFocusBoxState=null; }catch(e){} }
+window.infoPanelMinimized=false;
+function toggleInfoPanel(){
+  window.infoPanelMinimized=!window.infoPanelMinimized;
+  const info=document.getElementById('infoPanel');
+  if(info) info.classList.toggle('collapsed',window.infoPanelMinimized);
+  const btn=document.getElementById('infoMinBtn'); if(btn) btn.textContent=window.infoPanelMinimized?'+':'—';
+  setTimeout(()=>{ if(window.map) map.invalidateSize(); },80);
+}
+window.toggleInfoPanel=toggleInfoPanel;
 function selectRoute(routeId, zoom = true) {
   // V105 FIX BUG "JAK.112 ngaco": arah yg dipilih di rute lama BOCOR ke rute baru.
   // Dulu: pilih arah di rute A (misal tap label arah di popup halte -> selectedShapeIdx=1),
@@ -1227,7 +1238,7 @@ function selectRoute(routeId, zoom = true) {
   // + list cuma 52 dari 63 halte (11 halte hilang). Sekarang: ganti rute -> reset arah,
   // selalu tampil SEMUA arah + daftar halte lengkap. Arah yg dipilih tetap dipertahankan
   // kalau yg di-render ulang adalah rute yg SAMA (jalur selectDirectionFromPopup).
-  if(routeId !== selectedRouteId) selectedShapeIdx = null;
+  if(routeId !== selectedRouteId){ selectedShapeIdx = null; window.infoPanelMinimized=false; }
   // TOGGLE: klik rute yang sudah aktif = batal pilih (clear)
   if(selectedRouteId === routeId && selectedShapeIdx === null){
     clearSelectedRoute();
@@ -1253,7 +1264,8 @@ function selectRoute(routeId, zoom = true) {
     // Dibungkus #infoStopListWrap supaya setStopSort() bisa gambar ulang list-nya saja.
     const stopListHtml = `<div id="infoStopListWrap">${routeStopListsHtml(r)}</div>`;
     const meta=routeMeta(r);
-    info.innerHTML = `<strong>Aktif: ${r.short}</strong> <span style="background:#00609C;color:#fff;font-size:10px;padding:2px 7px;border-radius:999px;vertical-align:middle">${meta.cat}</span> (${r.long}) — ${r.stop_ids.length} titik pemberhentian.<div style="margin-top:4px;font-size:12px">${meta.fare} • ${meta.transit}</div><div style="margin-top:4px;font-size:12px">📅 ${todayServiceHtml()}</div><div style="margin-top:6px"><strong>Pilih arah:</strong>${arahHtml}</div><div style="font-size:11px;color:#666;margin-top:4px">Garis warna-warni di peta = beda arah / varian. Tap 1 baris arah di atas = tampilkan warna itu saja di peta, tap lagi = tampilkan semua. Klik halte untuk lihat halte sebelum & sesudahnya di tiap arah.</div>${stopListHtml}<button class="btn-clear-route" onclick="clearSelectedRoute()">✕ — Balik ke Semua Rute</button><div style="font-size:11px;color:#888;margin-top:4px">Clear-nya di sini ya, klik peta / geser peta tidak akan nge-reset rute.</div>`;
+    info.classList.toggle('collapsed', !!window.infoPanelMinimized);
+    info.innerHTML = `<div style="display:flex;gap:6px;align-items:flex-start"><div style="flex:1;min-width:0"><strong>Aktif: ${r.short}</strong> <span style="background:#00609C;color:#fff;font-size:10px;padding:2px 7px;border-radius:999px;vertical-align:middle">${meta.cat}</span> (${r.long}) — ${r.stop_ids.length} titik pemberhentian.</div><button id="infoMinBtn" onclick="event.stopPropagation();toggleInfoPanel()" title="Minimize / maximize kotak kuning" style="flex:0 0 auto;width:38px;height:38px;min-width:38px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer;font-weight:700">${window.infoPanelMinimized?'+':'—'}</button></div><div class="info-panel-body"><div style="margin-top:4px;font-size:12px">${meta.fare} • ${meta.transit}</div><div style="margin-top:4px;font-size:12px">📅 ${todayServiceHtml()}</div><div style="margin-top:6px"><strong>Pilih arah:</strong>${arahHtml}</div><div style="font-size:11px;color:#666;margin-top:4px">Garis warna-warni di peta = beda arah / varian. Tap 1 baris arah di atas = tampilkan warna itu saja di peta, tap lagi = tampilkan semua. Klik halte untuk lihat halte sebelum & sesudahnya di tiap arah.</div>${stopListHtml}<button class="btn-clear-route" onclick="clearSelectedRoute()">✕ — Balik ke Semua Rute</button><div style="font-size:11px;color:#888;margin-top:4px">Clear-nya di sini ya, klik peta / geser peta tidak akan nge-reset rute.</div></div>`;
   }
   
   hideGeoSearch(); // V187: tutup dropdown saran halte/jalan, biar tidak numpuk di bawah kotak kuning
@@ -2760,39 +2772,101 @@ function removeTripOption(i){
   drawTripV2(sel);
 }
 window.removeTripOption=removeTripOption;
+function stopGroupIds(stopId){
+  // V254: 1 halte fisik sering punya banyak ID (Blok M Jalur 2/3/4, Pasar Rumput dobel, dst).
+  // Audit 7.875 halte: 536 halte namanya dobel beda ID. Jadi halte dianggap sama kalau
+  // namanya sama / sama tanpa embel-embel "Jalur N" / angka belakang DAN jaraknya <=300m.
+  const base=DATA.stops[stopId]; if(!base) return [stopId];
+  const norm=s=>(s||'').toLowerCase().replace(/\s+jalur\s+\d+$/,'').replace(/\s+\d+$/,'').trim();
+  const bn=norm(base.name), out=[];
+  Object.entries(DATA.stops).forEach(([id,st])=>{
+    if(id===stopId || (norm(st.name)===bn && haversine(base.lat,base.lon,st.lat,st.lon)<=0.3)) out.push(id);
+  });
+  return out;
+}
+function legCandidateRoutes(leg){
+  const set=new Set();
+  stopGroupIds(leg.fromStopId).forEach(id=>visibleStopRoutes(DATA.stops[id]).forEach(rt=>set.add(rt)));
+  return sortRoutesAsc([...set]).filter(rt=>rt!==leg.route);
+}
 function legRouteAlternatives(leg){
-  // V252: nomor lain yang bisa menggantikan 1 leg hasil Cari Rute.
-  // Syaratnya ketat: berhenti di halte NAIK yang sama DAN halte TURUN yang sama,
-  // dalam 1 arah/varian yang urutannya benar (naik dulu, baru turun).
-  const fs=DATA.stops[leg.fromStopId], ts=DATA.stops[leg.toStopId];
-  if(!fs||!ts) return [];
-  const atTo=new Set(visibleStopRoutes(ts));
-  const candidates=sortRoutesAsc(visibleStopRoutes(fs)).filter(rt=>rt!==leg.route && atTo.has(rt));
+  // Nomor yang bisa menggantikan leg ini LANGSUNG: naik di halte yang sama (boleh beda ID/jalur)
+  // dan turun di halte yang sama (boleh beda ID/jalur), urutan arahnya benar.
+  const fromIds=new Set(stopGroupIds(leg.fromStopId)), toIds=new Set(stopGroupIds(leg.toStopId));
   const out=[];
-  candidates.forEach(rt=>{
+  legCandidateRoutes(leg).forEach(rt=>{
     let best=null;
     dirShapesFor(rt).forEach(sh=>{
-      const a=sh.stopIndex[leg.fromStopId], b=sh.stopIndex[leg.toStopId];
-      if(a===undefined||b===undefined||b<=a) return;
-      const halteCount=b-a;
-      const km=tripLegRideKm({type:'ride',route:rt,fromStopId:leg.fromStopId,toStopId:leg.toStopId});
-      if(!best||halteCount<best.halteCount||(halteCount===best.halteCount&&km<best.km))
-        best={route:rt,shapeIdx:sh.shapeIdx,headsign:sh.headsign,halteCount,km};
+      fromIds.forEach(fid=>{ const a=sh.stopIndex[fid]; if(a===undefined) return;
+        toIds.forEach(tid=>{ const b=sh.stopIndex[tid]; if(b===undefined||b<=a) return;
+          const halteCount=b-a, km=tripLegRideKm({type:'ride',route:rt,fromStopId:fid,toStopId:tid});
+          if(!best||halteCount<best.halteCount||(halteCount===best.halteCount&&km<best.km))
+            best={route:rt,shapeIdx:sh.shapeIdx,headsign:sh.headsign,halteCount,km,fromStopId:fid,toStopId:tid};
+        });
+      });
     });
+    if(best) out.push(best);
+  });
+  return out;
+}
+function legDepartureAlternatives(leg){
+  // Nomor lain dari halte NAIK yang arahnya sejalan (masih lewat halte-halte berikutnya di leg ini),
+  // walaupun tidak sampai halte turun leg ini. Contoh 6M Pasar Rumput->Blok M: 4/4D/B25 memang
+  // tidak ke Blok M, tapi sama-sama berangkat ke Halimun dst — jadi tetap ditampilkan, dan kalau
+  // dipilih sisa perjalanannya dicari ulang (swapLegRouteVia).
+  const direct=new Set(legRouteAlternatives(leg).map(a=>a.route));
+  const fromIds=new Set(stopGroupIds(leg.fromStopId));
+  const origShapes=dirShapesFor(leg.route);
+  const orig=origShapes.find(x=>x.shapeIdx===leg.shapeIdx)||origShapes[0];
+  const origAfter=[]; // id halte sesudah halte naik di leg ini, urut
+  if(orig){ const a=orig.stopIndex[leg.fromStopId], b=orig.stopIndex[leg.toStopId];
+    if(a!==undefined&&b!==undefined&&b>a) for(let i=a+1;i<=b;i++) origAfter.push(orig.stops[i].id); }
+  const origPos={}; origAfter.forEach((id,i)=>{ if(origPos[id]===undefined) origPos[id]=i; });
+  const out=[];
+  legCandidateRoutes(leg).forEach(rt=>{
+    if(direct.has(rt)) return;
+    let best=null;
+    dirShapesFor(rt).forEach(sh=>{
+      fromIds.forEach(fid=>{ const a=sh.stopIndex[fid]; if(a===undefined||a>=sh.stops.length-1) return;
+        let common=null, commonPos=-1, hits=0;
+        for(let i=a+1;i<sh.stops.length;i++){ const id=sh.stops[i].id;
+          if(origPos[id]!==undefined){ hits++; if(origPos[id]>commonPos){ commonPos=origPos[id]; common=id; } } }
+        if(!common) return;
+        if(!best||commonPos>best.commonPos||(commonPos===best.commonPos&&hits>best.hits))
+          best={route:rt,headsign:sh.headsign,commonStopId:common,commonPos,hits};
+      });
+    });
+    if(!best){
+      // Cadangan audit: 537 pasangan halte-nomor ada di daftar "Dilalui Rute" + stop_ids,
+      // tapi tidak ada di urutan arah (gtfs) mana pun. Nomornya tetap ditampilkan kalau
+      // urutan stop_ids-nya sejalan, biar tidak hilang seperti yang terlihat di popup halte.
+      const r=_routeByShort[rt], ids=(r&&r.stop_ids)||[];
+      fromIds.forEach(fid=>{ const a=ids.indexOf(fid); if(a<0) return;
+        for(let i=a+1;i<ids.length;i++){ if(origPos[ids[i]]!==undefined){
+          if(!best||origPos[ids[i]]>best.commonPos) best={route:rt,headsign:r.long,commonStopId:ids[i],commonPos:origPos[ids[i]],hits:1};
+        } }
+      });
+    }
     if(best) out.push(best);
   });
   return out;
 }
 function legSwapChoicesHtml(optIdx,legIdx,leg){
   const fs=DATA.stops[leg.fromStopId], ts=DATA.stops[leg.toStopId];
-  const alts=legRouteAlternatives(leg);
+  const alts=legRouteAlternatives(leg), deps=legDepartureAlternatives(leg);
   let h='<div style="background:#fff;border:1px solid #bcd9ee;border-radius:6px;padding:7px 8px;margin:4px 0 7px;line-height:1.9">';
   h+='<b>Ganti '+leg.route+'</b> <span style="color:#666">dari '+(fs?fs.name:'-')+' ke '+(ts?ts.name:'-')+':</span><br>';
-  if(!alts.length){
-    h+='<span style="color:#666">Tidak ada nomor lain yang berhenti di kedua halte ini dengan arah yang sama.</span>';
-  }else{
-    h+=alts.map(a=>'<span class="popup-tag" style="'+routeBadgeStyle(a.route)+'" title="Ganti jadi '+a.route+' arah '+(a.headsign||'')+' • '+a.halteCount+' halte • '+fmtWalk(a.km)+'" onclick="event.stopPropagation();swapLegRoute('+optIdx+','+legIdx+',\''+a.route+'\')">'+a.route+' ↗</span> <span style="color:#666;font-size:11px">'+a.halteCount+' halte • '+fmtWalk(a.km)+'</span>').join('<br>');
+  if(alts.length){
+    h+='<span style="color:#666;font-size:11px">Bisa langsung sampai '+(ts?ts.name:'-')+':</span><br>';
+    h+=alts.map(a=>'<span class="popup-tag" style="'+routeBadgeStyle(a.route)+'" title="Ganti jadi '+a.route+' arah '+(a.headsign||'')+' • '+a.halteCount+' halte • '+fmtWalk(a.km)+'" onclick="event.stopPropagation();swapLegRoute('+optIdx+','+legIdx+',\''+a.route+'\')">'+a.route+' ↗</span> <span style="color:#666;font-size:11px">arah '+(a.headsign||'')+' • '+a.halteCount+' halte • '+fmtWalk(a.km)+'</span>').join('<br>');
   }
+  if(deps.length){
+    if(alts.length) h+='<br>';
+    h+='<span style="color:#666;font-size:11px">Nomor lain dari '+(fs?fs.name:'-')+' yang searah (tidak sampai '+(ts?ts.name:'-')+', sisa rute dicari ulang):</span><br>';
+    h+=deps.map(a=>'<span class="popup-tag" style="'+routeBadgeStyle(a.route)+'" title="Naik '+a.route+' arah '+(a.headsign||'')+', sisa perjalanan dicari ulang" onclick="event.stopPropagation();swapLegRouteVia('+optIdx+','+legIdx+',\''+a.route+'\')">'+a.route+' ↗</span> <span style="color:#666;font-size:11px">arah '+(a.headsign||'')+' • sejalan sampai '+((DATA.stops[a.commonStopId]||{}).name||'-')+'</span>').join('<br>');
+  }
+  if(!alts.length&&!deps.length)
+    h+='<span style="color:#666">Tidak ada nomor lain dari halte ini yang searah.</span>';
   return h+'</div>';
 }
 function toggleLegRouteChoices(optIdx,legIdx){
@@ -2809,7 +2883,16 @@ function swapLegRoute(optIdx,legIdx,newRoute){
   const list=tripState.tripOptions||[]; const opt=list[optIdx]; if(!opt) return;
   const res=opt.res, leg=res.legs[legIdx]; if(!leg||leg.type!=='ride') return;
   const alt=legRouteAlternatives(leg).find(a=>a.route===newRoute); if(!alt) return;
+  const oldFrom=leg.fromStopId, oldTo=leg.toStopId;
   leg.route=alt.route; leg.shapeIdx=alt.shapeIdx; leg.headsign=alt.headsign; leg.halteCount=alt.halteCount;
+  leg.fromStopId=alt.fromStopId||oldFrom; leg.toStopId=alt.toStopId||oldTo;
+  const prev=res.legs[legIdx-1], next=res.legs[legIdx+1];
+  if(prev&&prev.type==='walk'&&prev.toStopId===oldFrom){ prev.toStopId=leg.fromStopId;
+    const a=prev.fromStopId?DATA.stops[prev.fromStopId]:tripState.from, b=DATA.stops[leg.fromStopId];
+    if(a&&b) prev.dist=haversine(a.lat,a.lon,b.lat,b.lon); }
+  if(next&&next.type==='walk'&&next.fromStopId===oldTo){ next.fromStopId=leg.toStopId;
+    const a=DATA.stops[leg.toStopId], b=next.toStopId?DATA.stops[next.toStopId]:tripState.to;
+    if(a&&b) next.dist=haversine(a.lat,a.lon,b.lat,b.lon); }
   // Kalau hasil ganti jadi nyambung persis dengan leg sebelahnya (nomor, arah & halte transit sama),
   // gabung jadi 1x naik — jangan tetap dihitung transit padahal bisa tetap duduk di bus yang sama.
   for(let i=0;i<res.legs.length-1;i++){
@@ -2830,6 +2913,42 @@ function swapLegRoute(optIdx,legIdx,newRoute){
   showStatus('Nomornya diganti jadi '+newRoute+' — arah, jumlah halte, jarak, tarif & garis di peta sudah dihitung ulang.','ok');
 }
 window.swapLegRoute=swapLegRoute;
+async function swapLegRouteVia(optIdx,legIdx,newRoute){
+  // V254: nomor pengganti dari halte naik yang tidak sampai halte turun leg ini.
+  // Sisa perjalanan (dari halte naik ini sampai tujuan akhir) dicari ulang wajib lewat nomor itu,
+  // leg-leg sebelum halte naik ini dipertahankan apa adanya.
+  const list=tripState.tripOptions||[]; const opt=list[optIdx]; if(!opt||tripState.byRouteBusy) return;
+  const res=opt.res, leg=res.legs[legIdx]; if(!leg||leg.type!=='ride') return;
+  const fs=DATA.stops[leg.fromStopId]; if(!fs||!tripState.to) return;
+  tripState.byRouteBusy=true;
+  showStatus('Mencari sisa rute naik '+newRoute+' dari '+fs.name+'…','warn');
+  try{
+    const r=await searchRoute({lat:fs.lat,lon:fs.lon,label:fs.name},tripState.to,{...filterOpts(),mustUseRoutes:new Set([newRoute])});
+    const firstRide=r&&(r.legs||[]).find(l=>l.type==='ride');
+    const boardStop=firstRide&&DATA.stops[firstRide.fromStopId];
+    if(!r||!firstRide||firstRide.route!==newRoute||!boardStop||haversine(fs.lat,fs.lon,boardStop.lat,boardStop.lon)>0.25){
+      showStatus('Belum ketemu sisa rute naik '+newRoute+' dari '+fs.name+' ke tujuan. Nomornya tetap bisa dilihat dari popup halte ya.','warn');
+      return;
+    }
+    let newLegs=r.legs.slice();
+    if(newLegs[0]&&newLegs[0].type==='walk'){
+      if((newLegs[0].dist||0)<0.02) newLegs.shift();
+      else if(newLegs[0].fromLabel) newLegs[0]={...newLegs[0],fromLabel:fs.name};
+    }
+    res.legs=res.legs.slice(0,legIdx).concat(newLegs);
+    res.rides=res.legs.filter(l=>l.type==='ride');
+    res.transfers=Math.max(0,res.rides.length-1);
+    res.totalWalk=res.legs.filter(l=>l.type==='walk').reduce((s,l)=>s+(l.dist||0),0);
+    tripState.results=list.map(o=>o.res);
+    tripState.legSwapOpen=null; tripState.selectedTrip=optIdx;
+    const el=document.getElementById('tripResult'); const st=el?el.scrollTop:0;
+    renderTripResultsV2(tripState.from,tripState.to,list,optIdx);
+    drawTripV2(optIdx);
+    const el2=document.getElementById('tripResult'); if(el2) el2.scrollTop=st;
+    showStatus('Diganti naik '+newRoute+' dari '+fs.name+' — sisa rutenya sudah dicari ulang sampai tujuan.','ok');
+  }finally{ tripState.byRouteBusy=false; }
+}
+window.swapLegRouteVia=swapLegRouteVia;
 function renderTripResultsV2(from,to,list,selectedIdx){
   const el=document.getElementById('tripResult'); el.style.display='block';
   if(!Array.isArray(list)) list=[{res:list,title:filterTitle(),desc:filterDesc()}]; // V159: judul ikut filter
@@ -3487,7 +3606,7 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
     <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V253</span></p>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V254</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
     <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>18 Des 2026</strong></p>
