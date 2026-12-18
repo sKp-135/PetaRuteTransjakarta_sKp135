@@ -59,7 +59,7 @@
     font-size: 12px; color: #594300; display: none;
   }
   .popup-title { font-weight: 700; font-size: 14px; color: #00609C; margin-bottom: 4px; }
-  #mapStatus{position:fixed;left:var(--pil-left,370px);bottom:38px;top:auto;max-width:calc(100% - 70px);white-space:normal;z-index:3000;background:rgba(255,255,255,.95);padding:6px 10px;border-radius:20px;font-size:11px;font-weight:600;box-shadow:0 1px 6px rgba(0,0,0,.2);display:none}
+  #mapStatus{position:fixed;left:var(--pil-left,370px);bottom:38px;top:auto;max-width:calc(100vw - var(--pil-left,10px) - 58px);box-sizing:border-box;white-space:normal;z-index:3000;background:rgba(255,255,255,.95);padding:6px 10px;border-radius:20px;font-size:11px;font-weight:600;box-shadow:0 1px 6px rgba(0,0,0,.2);display:none}
   #sidebar.minimized ~ #map #mapStatus{left:10px !important}
   #mapStatus.ok{color:#137333} #mapStatus.warn{color:#b45309}
   #map{position:relative}
@@ -213,7 +213,7 @@
     #sidebar { width: 100vw; max-width: 100vw !important; height: auto; max-height: 48vh; overflow-y: auto; overflow-x: hidden; border-right: none; border-bottom: 1px solid #ddd; flex-shrink: 0; /* V149: panel HP dikecilin lagi biar peta makin lega */ }
     #routeList { flex: none; min-height: 180px; max-height: 260px; }
     #map { height: auto; min-height: 48vh; max-height: 50vh; /* V148: peta HP digedein lagi */ flex: 1 1 auto; width: 100vw; max-width: 100vw; overflow: hidden; }
-    #mapStatus{position:fixed;left:10px;bottom:72px;top:auto;max-width:calc(100% - 70px);white-space:normal;z-index:3000;background:rgba(255,255,255,.95);padding:6px 10px;border-radius:20px;font-size:11px;font-weight:600;box-shadow:0 1px 6px rgba(0,0,0,.2);display:none}
+    #mapStatus{position:fixed;left:10px;bottom:72px;top:auto;max-width:calc(100vw - var(--pil-left,10px) - 58px);box-sizing:border-box;white-space:normal;z-index:3000;background:rgba(255,255,255,.95);padding:6px 10px;border-radius:20px;font-size:11px;font-weight:600;box-shadow:0 1px 6px rgba(0,0,0,.2);display:none}
   #mapStatus.ok{color:#137333} #mapStatus.warn{color:#b45309}
   #map{position:relative}
     #sidebar.minimized{display:none !important}
@@ -252,7 +252,8 @@
 .leaflet-bottom.leaflet-right{position:fixed !important;bottom:82px !important;right:10px !important;z-index:1000 !important}
 .leaflet-control-zoom a{width:38px !important;height:38px !important;line-height:38px !important;font-size:22px !important}
 #btnMyLocMap{position:fixed !important;right:10px !important;bottom:38px !important;left:auto !important;top:auto !important;z-index:2000 !important}
-  /* V306: V305 bikin pil hijau mendelep ke bawah di portrait HP (absolute di dalam #map, bawah peta molor ke bawah layar ketutup bar biru). Sekarang pil balik fixed bottom nempel layar (aman portrait, bottom 56 di atas bar biru), tapi left-nya pakai var --pil-left yang disinkron dari tepi kiri peta pas pil muncul + pas panel digeser/resize/reset, jadi di landscape tetap ikut geser kayak Pengaturan. Badge V305 -> V306.
+  /* V307: panel digeser mentok kanan, pil hijau nutupin zoom karena max-width-nya masih calc(100% - 70px) dari lebar layar padahal kirinya udah kegeser. Sekarang max-width = 100vw - --pil-left - 58px (10 jarak + 38 zoom + 10 tepi), jadi teksnya membungkus ke bawah sebelum nyentuh kolom zoom/lokasi. Badge V306 -> V307.
+   V306: V305 bikin pil hijau mendelep ke bawah di portrait HP (absolute di dalam #map, bawah peta molor ke bawah layar ketutup bar biru). Sekarang pil balik fixed bottom nempel layar (aman portrait, bottom 56 di atas bar biru), tapi left-nya pakai var --pil-left yang disinkron dari tepi kiri peta pas pil muncul + pas panel digeser/resize/reset, jadi di landscape tetap ikut geser kayak Pengaturan. Badge V305 -> V306.
    V305: pil hijau (#mapStatus) tadinya position:fixed left:370px nempel layar, jadi statis pas panel biru digeser kiri-kanan di landscape. Sekarang position:absolute left:10px di dalam #map, sama kayak Pengaturan/Bersihkan Peta/Legenda, jadi ikut geser ngikutin tepi peta. Badge V304 -> V305.
    V304: legenda loncat/ketinggalan di bawah pas buka-tutup Pengaturan karena posisinya diukur dari Bersihkan Peta yang lagi animasi jalan. Sekarang legenda dihitung dari posisi tujuan Bersihkan Peta (atasnya + 38 + 6). Badge V303 -> V304.
    V303: pas dropdown Pengaturan dibuka, Bersihkan Peta ketutup dan legenda nimpa dropdown. Sekarang Bersihkan Peta selalu dihitung duduk 6px di bawah wadah Pengaturan (turun pas dropdown dibuka, naik pas ditutup, termasuk pas panel diminimize), legenda ngikut di bawah Bersihkan Peta. Badge V302 -> V303.
@@ -718,7 +719,7 @@ html, body{ overflow-x:hidden !important; }
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V306</span></h1>
+    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V307</span></h1>
     <p id="statsText">Memuat data GTFS...</p>
     <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
     <button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS">ℹ️</button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
@@ -4150,7 +4151,7 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
     <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V306</span></p>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V307</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
     <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>19 Des 2026</strong></p>
