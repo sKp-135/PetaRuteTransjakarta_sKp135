@@ -252,7 +252,31 @@
 .leaflet-bottom.leaflet-right{position:fixed !important;bottom:82px !important;right:10px !important;z-index:1000 !important}
 .leaflet-control-zoom a{width:38px !important;height:38px !important;line-height:38px !important;font-size:22px !important}
 #btnMyLocMap{position:fixed !important;right:10px !important;bottom:38px !important;left:auto !important;top:auto !important;z-index:2000 !important}
-  /* V280: FIX Plus Code di cari jalan panel biru tidak muncul. Penyebabnya saringan /jak/i buat melewati pencarian jalan: tulisan "Jakarta" di belakang Plus Code ikut kena, jadi fetchGeo tidak pernah dipanggil. Sekarang koordinat & Plus Code selalu diteruskan ke fetchGeo, saringan JAK cuma buat ketikan lain. Badge V279 -> V280.
+  /* V304: legenda loncat/ketinggalan di bawah pas buka-tutup Pengaturan karena posisinya diukur dari Bersihkan Peta yang lagi animasi jalan. Sekarang legenda dihitung dari posisi tujuan Bersihkan Peta (atasnya + 38 + 6). Badge V303 -> V304.
+   V303: pas dropdown Pengaturan dibuka, Bersihkan Peta ketutup dan legenda nimpa dropdown. Sekarang Bersihkan Peta selalu dihitung duduk 6px di bawah wadah Pengaturan (turun pas dropdown dibuka, naik pas ditutup, termasuk pas panel diminimize), legenda ngikut di bawah Bersihkan Peta. Badge V302 -> V303.
+   V302: Pengaturan pindah ke kiri atas di atas Bersihkan Peta, legenda arah juga ke kiri di bawah Bersihkan Peta. Kompas/putar/gembok tetap kanan atas (dikeluarkan dari wadah Pengaturan jadi wadah sendiri). Pas panel diminimize, tumpukan kiri turun di bawah tombol Buka Panel dan legenda ikut dihitung ulang. Badge V301 -> V302.
+   V301: pil hijau kurang ke bawah, bawahnya tidak sejajar batas bawah tombol zoom out (pil 72px dari bawah layar, kolom zoom 56px). Pil diturunkan ke 56px. Badge V300 -> V301.
+   V300: gembok dan ◎ lebarnya sama 38px, birunya kelihatan lebih lebar karena garis tepi gembok biru (kelihatan penuh) sedangkan garis tepi ◎ abu muda nyaru peta. Tapi posisi kolom ◎/zoom 2px terlalu ke kanan akibat koreksi V298, jadi tepi kirinya tidak segaris gembok. right dikembalikan 8->10. Badge V299 -> V300.
+   V299: tombol gembok lebih lebar ~3px dari putar/zoom/◎ (kelihatan pas bertumpuk dgn ◎, birunya keluar ke kiri) karena emoji gembok maksa tombol flex-nya melar melewati 38px. Tombol putar/gembok dikunci flex-basis+max-width 38px. Badge V298 -> V299.
+   V298: tepi kanan gembok sedikit lebih ke kanan daripada ◎/zoom (gembok nempel tepi peta, ◎/zoom nempel tepi layar, selisih ~2px) dan kolom ◎/zoom terlalu naik (96px dari bawah layar). Kolom ◎/zoom digeser ke kanan 2px (right 10->8) biar tepi kanannya segaris gembok, dan diturunkan 40px (bottom 96->56), masih di atas bar biru footer dan tidak nabrak pil hijau. Badge V297 -> V298.
+   V297: jarak ◎ ke zoom tetap dempet karena ◎ tampil DI ATAS zoom (zoom ditambah duluan, ◎ belakangan), jadi jarak 6px di V296 ditaruh di sisi atas ◎, bukan di antara ◎ dan zoom. Sekarang jaraknya di bawah ◎. Badge V296 -> V297.
+   V296: tombol lokasi ◎ belum seragam dgn putar/kunci: jaraknya ke zoom 8px (aturan lama lebih spesifik, menang dari V295), bayangannya lebih gelap, dan kotaknya 40px karena garis tepi nambah di luar isi 38px, sedangkan putar/kunci 38px sudah termasuk garis tepi. Sekarang jarak 6px, bayangan sama, kotak zoom+lokasi dikunci 38px termasuk garis tepi (isi 36px). Badge V295 -> V296.
+   V295: bentuk tombol peta diseragamkan, posisi tidak diubah. Pil teks (Bersihkan Peta/Pengaturan/Legenda arah terlipat) tinggi 38px radius penuh, huruf 12px tebal, garis tepi+ bayangan sama; tombol + legenda 38px. Tombol ikon (putar/gembok/zoom/lokasi) 38px radius 6px bayangan sama. Jarak antar tombol menara kanan 6px semua (kompas ke label arah ke baris putar, antar tombol putar). Kompas tetap lingkaran, gembok tetap biru saat terkunci, Bersihkan Peta tetap merah. Badge V294 -> V295.
+   V294: tombol minimize/maximize kotak kuning tidak rata dengan yg lain karena bantalan kotak kuning 10px 14px, sedangkan Tempat Tersimpan/Cari Rute/Daftar Rute 6px 12px. Bantalan kotak kuning disamakan 6px 12px. Badge V293 -> V294.
+   V293: garis biru kepala grup nempel di bawah tombol +. Jarak antar grup 6px dibagi dua: bantalan bawah kepala grup 3px (tombol ke garis) + margin atas grup berikutnya 3px (garis ke tombol berikutnya). Grup pertama margin atasnya tetap 6px dari kotak cari. Badge V292 -> V293.
+   V292: jarak tombol clear kotak cari ke tombol + grup masih 12px (margin atas grup 6 + bantalan atas kepala grup 6). Bantalan atas-bawah kepala grup dihapus, tombolnya sendiri 38px jadi tingginya tetap, jaraknya sekarang 6px. Badge V291 -> V292.
+   V291: jarak kotak cari Daftar Rute ke grup Mikrotrans kelebihan (margin bawah kotak cari 8 + margin atas grup 6), margin bawah kotak cari dihapus jadi jaraknya 6px kayak yg lain. Kepala grup padding kanan-kirinya dihapus biar tombol + / - grup sejajar tombol minimize Daftar Rute. Badge V290 -> V291.
+   V290: sisa tulisan JakLingko yg kelihatan diganti Mikrotrans: kotak info 98 Mikrotrans, jadwal SH dipakai semua rute Mikrotrans, atribusi peta Data GTFS Transjakarta. Badge V289 -> V290.
+   V289: pil hijau ganti mode bilang Mikrotrans, bukan JakLingko (JakLingko itu sistemnya, mobilnya Mikrotrans): Semua Layanan jadi (BRT, Mikrotrans, dll), Mikrotrans saja jadi rute Mikrotrans (JAK.). Badge V288 -> V289.
+   V288: jarak Mode ke Urutkan di Daftar Rute 12px (padding bawah 6 + padding atas 6), tidak sama dengan Dari ke Ke yg 6px. Sekarang semua jarak antar kotak 6px: Mode Daftar Rute padding bawah dihapus, baris Mode/Filter Cari Rute marginnya jadi 0 0 6 (dulu 6 0, antar keduanya juga 12px). Badge V287 -> V288.
+   V287: kotak cari Daftar Rute terlalu dempet ke Urutkan di atasnya, dikasih margin atas 6px biar jaraknya sama kayak Mode ke Urutkan. Badge V286 -> V287.
+   V286: label Mode/Filter Cari Rute dikembalikan di luar dropdown, sama persis kayak Mode/Urutkan di Daftar Rute. Di Daftar Rute kotak cari dipindah ke bawah Urutkan (Mode, Urutkan, baru kotak cari). Nama urutan angka tanpa kata JAK: Nomor 0-9 dan Nomor 9-0, seragam sama Halte Awal/Akhir A-Z dan Z-A. Badge V285 -> V286.
+   V285: tombol bintang Cari Rute kebawahan: aturan lama nth-of-type(3) (dulu tombol clear) sekarang kena bintang, align-self center di baris yg tingginya ketambahan margin input, jadi turun. Sekarang semua tombol baris Dari/Ke & Tempat Tersimpan dipaksa rata tengah, tinggi 38px, margin 0. Badge V284 -> V285.
+   V284: urutan tombol baris Dari/Ke ditukar jadi GO, pin, bintang, clear (bintang pindah ke sebelah kiri clear) biar kolom GO/pin/clear sejajar dengan baris Tempat Tersimpan (GO, pin, pensil, clear), bedanya cuma bintang vs pensil di urutan ketiga. Badge V283 -> V284.
+   V283: tombol GO di baris Dari & Ke Cari Rute (loncat ke pin hijau/merahnya). Kotak di dalam Cari Rute diratain: tepi kiri-kanan Mode/Filter sekarang sejajar baris Dari/Ke (label Mode/Filter nempel di dalam kotaknya), tombol Lokasi Saya/Tukar/Cari Rute sebaris tidak turun 2 baris dan sama tinggi 38px. Badge V282 -> V283.
+   V282: popup tahan/klik kanan peta disamakan tata letaknya dengan popup pin (Jadikan Dari hijau, Jadikan Ke merah, baris Set Rumah/Kantor/Fav 1-3). Tombol set pin Rumah/Kantor/Favorit 1-3 dan Dari/Ke tinggal emoji pin saja biar hemat tempat, ditambah hint di bawahnya. Badge V281 -> V282.
+   V281: (1) Tempat Tersimpan tiap baris ada tombol GO (kotak 38px sejajar bintang Cari Rute) buat loncat ke pin-nya, dan tombol pensil buat rename labelnya (koordinat/Plus Code bisa diganti nama tempatnya, titiknya tetap). (2) Semua popup pin ada tombol Dari/Ke + set tempat berbintang (Rumah/Kantor/Favorit 1-3): pin Cari Jalan, pin Dari/Ke/Tersimpan, bulatan D/K, pin GPS; popup halte tombol Dari/Ke-nya sudah ada, ditambah baris bintangnya. Badge V280 -> V281.
+   V280: FIX Plus Code di cari jalan panel biru tidak muncul. Penyebabnya saringan /jak/i buat melewati pencarian jalan: tulisan "Jakarta" di belakang Plus Code ikut kena, jadi fetchGeo tidak pernah dipanggil. Sekarang koordinat & Plus Code selalu diteruskan ke fetchGeo, saringan JAK cuma buat ketikan lain. Badge V279 -> V280.
    V279: Plus Code Google (mis. RVFQ+C3V Kayu Putih, Jakarta Timur) sekarang kebaca di semua kotak yg lewat fetchGeo: cari jalan panel biru, Tempat Tersimpan/favorit, Dari/Ke Cari Rute. Kode pendek dilengkapi pakai titik acuan tengah Jakarta, kode panjang (6FRV...) langsung diterjemahkan. Nama daerah di belakang kode boleh ikut ke-paste, diabaikan. Badge V278 -> V279.
    V278: pas gembok terkunci terus user nyoba muter peta (cubit-putar 2 jari, tombol putar kiri/kanan, seret kompas, tap kompas), muncul pil hijau nyuruh buka gembok dulu, biar tidak dikira macet. Pilnya di-throttle 1,2 detik biar tidak spam selama jari masih muter. Badge V277 -> V278.
    V277: (1) pil hijau buat Urutkan halte di kotak kuning (setStopSort) yg kemarin kelewat. (2) Pil kunci rotasi sekarang ngikutin arah kompas, bukan selalu bilang utara: peta dikunci pas Barat Laut 300 derajat di atas, pilnya bilang itu. Badge V276 -> V277.
@@ -609,6 +633,55 @@ html, body{ overflow-x:hidden !important; }
    Bentuk pin: kotak dibulatin 3 sisi + diputer -45deg, titiknya di bawah. */
 .pin-wrap{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
 .pin-wrap span{width:12px;height:12px;background:#fff;border-radius:50%;display:block}
+.pin-act-row{display:flex;gap:6px;margin:6px 0 0}
+.pin-act-row button{flex:1;padding:7px 6px;font-size:12px;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer}
+.pin-star-row{display:flex;gap:4px;margin:6px 0 0;align-items:center;flex-wrap:wrap}
+.pin-star-row span{font-size:11px;color:#666;font-weight:700}
+.pin-star-row button{padding:5px 7px;font-size:11px;font-weight:700;background:#fffbeb;color:#92400e;border:1.5px solid #f59e0b;border-radius:999px;cursor:pointer}
+.saved-row button.saved-go-btn,.saved-row button.saved-rename-btn,.saved-row button.saved-clear-btn{width:38px !important;flex-basis:38px !important;padding:0 !important}
+.saved-row button.saved-map-btn{width:38px !important;flex-basis:38px !important;padding:0 !important}
+.pick-row button:nth-of-type(2){width:38px !important;flex-basis:38px !important;padding:0 !important}
+.pin-hint{font-size:11px;color:#64748b;line-height:1.35;margin:2px 2px 8px}
+.pick-row button{width:38px !important;flex-basis:38px !important;padding:0 !important}
+.pick-row button.trip-go-btn{background:#16a34a;color:#fff;border:none;border-radius:6px;font-size:11px}
+.route-search-row{margin-top:6px !important;margin-bottom:0 !important}
+.grp-head{padding:0 0 3px !important;margin-top:3px !important}
+.info-panel{padding:6px 12px !important}
+#btnFloatClear,#btnMapSettings{height:38px !important;padding:0 14px !important;border-radius:19px !important;border:1px solid #ccc !important;background:#fff !important;font-size:12px !important;font-weight:700 !important;box-shadow:0 1px 6px rgba(0,0,0,.25) !important;box-sizing:border-box !important}
+.legend-dir{border:1px solid #ccc !important;border-radius:19px !important;padding:0 0 0 14px !important;box-shadow:0 1px 6px rgba(0,0,0,.25) !important;box-sizing:border-box !important}
+.legend-dir:not(.collapsed){border-radius:10px !important;padding:0 0 6px 14px !important}
+.legend-head{min-height:38px !important;gap:6px !important}
+.legend-head b{font-size:12px !important}
+.legend-head button{width:38px !important;height:38px !important;min-width:38px !important;padding:0 !important;display:flex !important;align-items:center;justify-content:center;border:none !important;border-left:1px solid #ccc !important;background:#fff !important;border-radius:0 19px 19px 0 !important;font-weight:700 !important;box-sizing:border-box !important}
+.legend-dir:not(.collapsed) .legend-head button{border-radius:0 10px 0 0 !important}
+#compassWrap{gap:6px !important}
+#compassBtn{border:1px solid #ccc !important;box-shadow:0 1px 6px rgba(0,0,0,.25) !important}
+.compass-turn{gap:6px !important}
+.compass-turn button{width:38px !important;height:38px !important;min-width:38px !important;max-width:38px !important;flex:0 0 38px !important;overflow:hidden !important;border:1px solid #ccc !important;border-radius:6px !important;box-shadow:0 1px 6px rgba(0,0,0,.25) !important;box-sizing:border-box !important}
+.compass-turn button.locked{background:#00609C !important;border-color:#00609C !important}
+.leaflet-control-zoom,.leaflet-control.loc-bar{border:1px solid #ccc !important;border-radius:6px !important;overflow:hidden !important;box-shadow:0 1px 6px rgba(0,0,0,.25) !important}
+.leaflet-control-zoom a,.leaflet-control.loc-bar a{width:38px !important;height:38px !important;line-height:38px !important;box-sizing:border-box !important}
+.leaflet-control-zoom,.leaflet-control.loc-bar{width:38px !important;box-sizing:border-box !important}
+.leaflet-control-zoom a{width:36px !important}
+#btnMyLocMap{width:36px !important;height:36px !important;line-height:36px !important;border-radius:0 !important}
+.leaflet-bottom.leaflet-right .leaflet-control.loc-bar{margin-top:0 !important;margin-bottom:6px !important;box-shadow:0 1px 6px rgba(0,0,0,.25) !important}
+.leaflet-bottom.leaflet-right{right:10px !important;bottom:56px !important}
+#mapStatus{bottom:56px !important}
+#mapSettingsWrap{left:10px !important;right:auto !important;align-items:flex-start !important}
+#compassOuter{position:absolute;right:10px;top:10px;z-index:1000}
+#btnFloatClear{top:54px !important;transition:top .25s ease}
+.legend-dir{left:10px !important;right:auto !important}
+#sidebar.minimized ~ #map #mapSettingsWrap{top:56px !important}
+#sidebar.minimized ~ #map #btnFloatClear{top:100px !important}
+#routeList>.grp-head:first-child{margin-top:6px !important}
+.pick-row,.saved-row{align-items:center !important}
+.pick-row input,.saved-row .saved-input{margin:0 !important}
+.pick-row button,.saved-row button{height:38px !important;min-height:38px !important;align-self:center !important;margin:0 !important}
+.trip-select-row{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12px}
+.trip-select-row span{color:#00609C;width:64px;flex-shrink:0;font-weight:700}
+.trip-select-row select{flex:1;min-width:0;height:38px;box-sizing:border-box;padding:0 8px;border:1px solid #ccc;border-radius:8px;font-size:12px;background:#fff}
+.trip-row button{height:38px !important;min-height:38px !important;white-space:nowrap;padding:0 4px !important;font-size:12px !important;display:flex;align-items:center;justify-content:center}
+.saved-row button.saved-go-btn{background:#16a34a;color:#fff;border:none;border-radius:6px;font-size:11px}
 .pin-del-btn{margin-top:6px;padding:5px 10px;font-size:12px;font-weight:700;background:#fff;color:#b91c1c;border:1.5px solid #dc2626;border-radius:6px;cursor:pointer}
 </style>
 <style id="v272-fix">
@@ -643,7 +716,7 @@ html, body{ overflow-x:hidden !important; }
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V280</span></h1>
+    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V304</span></h1>
     <p id="statsText">Memuat data GTFS...</p>
     <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
     <button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS">ℹ️</button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
@@ -657,18 +730,18 @@ html, body{ overflow-x:hidden !important; }
   <div class="saved-box" id="savedBox">
       <div class="trip-head" onclick="toggleSavedBox()"><h3 style="margin:0">⭐ Tempat Tersimpan</h3><button id="savedMinBtn" onclick="event.stopPropagation();toggleSavedBox()">—</button></div>
       <div class="saved-body" id="savedBody">
-      <div id="savedPlaces"></div>
+      <div id="savedPlaces"></div><div class="pin-hint">💡 Pencet tombol 📍 di barisnya, lalu sentuh titik di peta buat set tempat favorit itu.</div>
       </div>
     </div>
   <div class="trip-box" id="tripBox">
     <div class="trip-head" onclick="toggleTripBox()"><h3 style="margin:0">🚌 Cari Rute</h3><button id="tripMinBtn" onclick="event.stopPropagation();toggleTripBox()">—</button></div>
     <div class="trip-body" style="margin-top:8px">
-     <div style="display:flex;gap:6px;align-items:center;margin:6px 0"><span style="font-size:12px;font-weight:700;color:#00609C;width:64px;flex-shrink:0">Mode:</span><select data-trip-mode onchange="setAppMode(this.value)" style="flex:1;height:38px;box-sizing:border-box;padding:0 8px;border:1px solid #ccc;border-radius:6px;font-size:13px;background:#fff"><option value="micro">🚌 Mikrotrans saja</option><option value="full">🌐 Semua Layanan</option></select></div>
-    <div style="display:flex;gap:6px;align-items:center;margin:6px 0"><span style="font-size:12px;font-weight:700;color:#00609C;width:64px;flex-shrink:0">Filter:</span><select id="tripFilterSelect" onchange="setTripFilter(this.value)" style="flex:1;height:38px;box-sizing:border-box;padding:0 8px;border:1px solid #ccc;border-radius:6px;font-size:13px;background:#fff"><option value="best">🏆 Rute terbaik</option><option value="transfer">🔄 Sedikit transfer</option><option value="walk">🚶 Sedikit jalan kaki</option><option value="cheap">💰 Termurah</option></select></div>
-    <div class="pick-row"><input list="stopList" id="fromInput" placeholder="Dari: halte / tempat / koordinat..."><button class="saved-drop-btn" onclick="toggleSavedDrop('from')" title="Pilih dari Tempat Tersimpan">⭐</button><button id="pickFromBtn" onclick="armPick('from')">📍 Dari</button><button onclick="clearFrom()" title="Hapus Dari">✕</button></div>
+     <div class="trip-select-row"><span>Mode:</span><select data-trip-mode onchange="setAppMode(this.value)"><option value="micro">🚌 Mikrotrans saja</option><option value="full">🌐 Semua Layanan</option></select></div>
+    <div class="trip-select-row"><span>Filter:</span><select id="tripFilterSelect" onchange="setTripFilter(this.value)"><option value="best">🏆 Rute terbaik</option><option value="transfer">🔄 Sedikit transfer</option><option value="walk">🚶 Sedikit jalan kaki</option><option value="cheap">💰 Termurah</option></select></div>
+    <div class="pick-row"><input list="stopList" id="fromInput" placeholder="Dari: halte / tempat / koordinat..."><button class="trip-go-btn" onclick="goTrip('from')" title="GO: lihat lokasi Dari di peta">GO</button><button id="pickFromBtn" onclick="armPick('from')" title="Set Dari dari peta: pencet ini, lalu sentuh 1 titik di peta">📍</button><button class="saved-drop-btn" onclick="toggleSavedDrop('from')" title="Pilih dari Tempat Tersimpan">⭐</button><button onclick="clearFrom()" title="Hapus Dari">✕</button></div>
     <div id="savedDropFrom" class="geo-suggest"></div>
     <div id="geoFrom" class="geo-suggest"></div>
-    <div class="pick-row"><input list="stopList" id="toInput" placeholder="Ke: halte / tempat / koordinat..."><button class="saved-drop-btn" onclick="toggleSavedDrop('to')" title="Pilih dari Tempat Tersimpan">⭐</button><button id="pickToBtn" onclick="armPick('to')">📍 Ke</button><button onclick="clearTo()" title="Hapus Ke">✕</button></div>
+    <div class="pick-row"><input list="stopList" id="toInput" placeholder="Ke: halte / tempat / koordinat..."><button class="trip-go-btn" onclick="goTrip('to')" title="GO: lihat lokasi Ke di peta">GO</button><button id="pickToBtn" onclick="armPick('to')" title="Set Ke dari peta: pencet ini, lalu sentuh 1 titik di peta">📍</button><button class="saved-drop-btn" onclick="toggleSavedDrop('to')" title="Pilih dari Tempat Tersimpan">⭐</button><button onclick="clearTo()" title="Hapus Ke">✕</button></div><div class="pin-hint">💡 Pencet tombol 📍 di baris Dari/Ke, lalu sentuh titik di peta buat set Dari/Ke.</div>
     <div id="savedDropTo" class="geo-suggest"></div>
     <div id="geoTo" class="geo-suggest"></div>
     <datalist id="stopList"></datalist>
@@ -688,14 +761,14 @@ html, body{ overflow-x:hidden !important; }
   <div id="infoPanel" class="info-panel"></div>
   <div class="route-box collapsed" id="routeBox">
     <div class="trip-head" onclick="toggleRouteList()"><h3 style="margin:0">🚌 Daftar Rute</h3><button id="routeMinBtn" onclick="event.stopPropagation();toggleRouteList()">+</button></div>
-    <div id="routeListWrap"><div style="display:flex;align-items:center;gap:6px;padding:0 0 6px;font-size:12px"><span style="color:#00609C;width:64px;flex-shrink:0"><strong>Mode:</strong></span><select id="routeModeSelect" data-trip-mode onchange="setAppMode(this.value)" title="Pilih mode layanan" style="flex:1;height:38px;box-sizing:border-box;padding:0 8px;border:1px solid #ccc;border-radius:8px;font-size:12px;background:#fff"><option value="micro">🚌 Mikrotrans saja</option><option value="full">🌐 Semua Layanan</option></select></div><div class="route-search-row"><input type="text" id="routeSearchBox" placeholder="Cari JAK / tujuan / halte..."><button id="btnClearRouteSearch" onclick="clearRouteSearchBox()" title="Hapus pencarian rute">✕</button></div><div style="display:flex;align-items:center;gap:6px;padding:6px 0 0;font-size:12px"><span style="color:#00609C;width:64px;flex-shrink:0"><strong>Urutkan:</strong></span><select id="routeSortSelect" onchange="setRouteSort(this.value)" style="flex:1;height:38px;box-sizing:border-box;padding:0 8px;border:1px solid #ccc;border-radius:8px;font-size:12px;background:#fff"><option value="num-asc">🔢 Angka ↑ (JAK kecil → besar)</option><option value="num-desc">🔢 Angka ↓ (JAK besar → kecil)</option><option value="awal-asc">🏁 Halte Awal A–Z</option><option value="awal-desc">🏁 Halte Awal Z–A</option><option value="akhir-asc">🎌 Halte Akhir A–Z</option><option value="akhir-desc">🎌 Halte Akhir Z–A</option></select></div><div id="routeList"></div></div>
+    <div id="routeListWrap"><div style="display:flex;align-items:center;gap:6px;padding:0;font-size:12px"><span style="color:#00609C;width:64px;flex-shrink:0"><strong>Mode:</strong></span><select id="routeModeSelect" data-trip-mode onchange="setAppMode(this.value)" title="Pilih mode layanan" style="flex:1;height:38px;box-sizing:border-box;padding:0 8px;border:1px solid #ccc;border-radius:8px;font-size:12px;background:#fff"><option value="micro">🚌 Mikrotrans saja</option><option value="full">🌐 Semua Layanan</option></select></div><div style="display:flex;align-items:center;gap:6px;padding:6px 0 0;font-size:12px"><span style="color:#00609C;width:64px;flex-shrink:0"><strong>Urutkan:</strong></span><select id="routeSortSelect" onchange="setRouteSort(this.value)" style="flex:1;height:38px;box-sizing:border-box;padding:0 8px;border:1px solid #ccc;border-radius:8px;font-size:12px;background:#fff"><option value="num-asc">🔢 Nomor 0–9</option><option value="num-desc">🔢 Nomor 9–0</option><option value="awal-asc">🏁 Halte Awal A–Z</option><option value="awal-desc">🏁 Halte Awal Z–A</option><option value="akhir-asc">🎌 Halte Akhir A–Z</option><option value="akhir-desc">🎌 Halte Akhir Z–A</option></select></div><div class="route-search-row"><input type="text" id="routeSearchBox" placeholder="Cari JAK / tujuan / halte..."><button id="btnClearRouteSearch" onclick="clearRouteSearchBox()" title="Hapus pencarian rute">✕</button></div><div id="routeList"></div></div>
   </div>
   <!-- V47: kredit 'Dibuat oleh' di bawah daftar rute DIHAPUS, biar kotaknya tidak panjang lagi -->
 </div>
 
 <!-- V167: pembatas panel-peta, bisa digeser. Tombol tengah = % panel, tap = reset ke semula. -->
 <div id="splitter" title="Geser untuk atur besar panel vs peta"><button id="splitterBtn" title="Tap untuk reset ke semula">48%</button></div>
-<div id="map"><button id="btnMyLocMap" onclick="event.stopPropagation();goToMyLocation()" title="Lokasi saya - pusatkan peta ke posisimu">◎</button><button id="btnFloatClear" onclick="event.stopPropagation();clearTrip()" title="Bersihkan peta: tutup popup, buang hasil rute & tampilkan semua rute lagi">🧹 Bersihkan Peta</button><div id="mapSettingsWrap"><button id="btnMapSettings" title="Pengaturan peta: jenis peta, mode, rute, halte">⚙️ Pengaturan ▾</button><div id="mapSettingsPanel"><div class="mset-row"><span>Peta</span><select id="basemapSelect" title="Pilih penyedia peta"><option value="0">🗺️ OpenStreetMap</option><option value="1">🗺️ Stadia OSM Bright</option><option value="2">🗺️ Esri Street</option><option value="3">🛰️ Esri Satelit</option></select></div><div class="mset-row"><span>Mode</span><select id="modeSelect" onchange="setAppMode(this.value)" title="Pilih mode layanan"><option value="micro" selected>🚌 Mikrotrans saja</option><option value="full">🌐 Semua Layanan</option></select></div><div class="mset-row"><span>Rute</span><select id="routeVisSelect" onchange="onRouteVisChange(this.value)" title="Tampilkan / sembunyikan garis rute"><option value="show" selected>👁️ Ditampilkan</option><option value="hide">🙈 Disembunyikan</option></select></div><div class="mset-row"><span>Halte</span><select id="stopsVisSelect" onchange="onStopsVisChange(this.value)" title="Tampilkan / sembunyikan halte"><option value="hide" selected>🙈 Disembunyikan</option><option value="show">🚏 Ditampilkan</option></select></div></div><div id="compassWrap"><button id="compassBtn" title="Kompas: seret memutar untuk memutar peta, tap untuk balik ke utara"><span id="compassDial"><span class="cN">U</span><span class="cArrow">▲</span><span class="cE">T</span><span class="cS">S</span><span class="cW">B</span></span></button><div id="compassDeg">Utara di atas</div><div class="compass-turn"><button onclick="event.stopPropagation();turnMap(15)" title="Putar peta 15 derajat ke kiri">⟲</button><button onclick="event.stopPropagation();turnMap(-15)" title="Putar peta 15 derajat ke kanan">⟳</button><button id="rotLockBtn" onclick="event.stopPropagation();toggleRotLock()" title="Kunci rotasi peta">🔓</button></div></div></div><div id="dirLegend" class="legend-dir"></div><div id="mapStatus"></div></div>
+<div id="map"><button id="btnMyLocMap" onclick="event.stopPropagation();goToMyLocation()" title="Lokasi saya - pusatkan peta ke posisimu">◎</button><button id="btnFloatClear" onclick="event.stopPropagation();clearTrip()" title="Bersihkan peta: tutup popup, buang hasil rute & tampilkan semua rute lagi">🧹 Bersihkan Peta</button><div id="mapSettingsWrap"><button id="btnMapSettings" title="Pengaturan peta: jenis peta, mode, rute, halte">⚙️ Pengaturan ▾</button><div id="mapSettingsPanel"><div class="mset-row"><span>Peta</span><select id="basemapSelect" title="Pilih penyedia peta"><option value="0">🗺️ OpenStreetMap</option><option value="1">🗺️ Stadia OSM Bright</option><option value="2">🗺️ Esri Street</option><option value="3">🛰️ Esri Satelit</option></select></div><div class="mset-row"><span>Mode</span><select id="modeSelect" onchange="setAppMode(this.value)" title="Pilih mode layanan"><option value="micro" selected>🚌 Mikrotrans saja</option><option value="full">🌐 Semua Layanan</option></select></div><div class="mset-row"><span>Rute</span><select id="routeVisSelect" onchange="onRouteVisChange(this.value)" title="Tampilkan / sembunyikan garis rute"><option value="show" selected>👁️ Ditampilkan</option><option value="hide">🙈 Disembunyikan</option></select></div><div class="mset-row"><span>Halte</span><select id="stopsVisSelect" onchange="onStopsVisChange(this.value)" title="Tampilkan / sembunyikan halte"><option value="hide" selected>🙈 Disembunyikan</option><option value="show">🚏 Ditampilkan</option></select></div></div></div><div id="compassOuter"><div id="compassWrap"><button id="compassBtn" title="Kompas: seret memutar untuk memutar peta, tap untuk balik ke utara"><span id="compassDial"><span class="cN">U</span><span class="cArrow">▲</span><span class="cE">T</span><span class="cS">S</span><span class="cW">B</span></span></button><div id="compassDeg">Utara di atas</div><div class="compass-turn"><button onclick="event.stopPropagation();turnMap(15)" title="Putar peta 15 derajat ke kiri">⟲</button><button onclick="event.stopPropagation();turnMap(-15)" title="Putar peta 15 derajat ke kanan">⟳</button><button id="rotLockBtn" onclick="event.stopPropagation();toggleRotLock()" title="Kunci rotasi peta">🔓</button></div></div></div><div id="dirLegend" class="legend-dir"></div><div id="mapStatus"></div></div>
 
 <script>
 const CALENDAR = {
@@ -965,7 +1038,7 @@ function addTileLayer(idx){
   // Pas zoom 18-19, tile-nya 404 (tidak ada), lalu dihitung sebagai "provider gagal",
   // terus auto-pindah provider sendiri. Makanya tiap zoom in/out, provider-nya pindah-pindah.
   try{ map.setMaxZoom(p.maxZoom); if(map.getZoom() > p.maxZoom) map.setZoom(p.maxZoom); }catch(e){}
-  const layer = L.tileLayer(p.url, { attribution: p.attr + ' | Data: GTFS Transjakarta/JakLingko', maxZoom: p.maxZoom, subdomains: 'abcd', crossOrigin: true });
+  const layer = L.tileLayer(p.url, { attribution: p.attr + ' | Data: GTFS Transjakarta', maxZoom: p.maxZoom, subdomains: 'abcd', crossOrigin: true });
   // Tile berhasil ke-load = provider sehat, reset hitungan error. Jadi error lama tidak numpuk sampai akhirnya pindah sendiri pas zoom.
   layer.on('tileload', ()=>{ tileErrors = 0; });
   layer.on('tileerror', () => {
@@ -1010,12 +1083,18 @@ function toggleMapSettings(force){
 }
 // V193: legenda turun saat dropdown Pengaturan terbuka, balik lagi saat ditutup.
 function syncLegendShift(){ const leg=document.getElementById('dirLegend'); if(!leg) return;
+  let clrTop=null;
+  try{ const clr=document.getElementById('btnFloatClear'); const wrap=document.getElementById('mapSettingsWrap');
+    if(clr&&wrap){ const cont2=clr.offsetParent||document.body;
+      clrTop=Math.max(0,(wrap.getBoundingClientRect().bottom-cont2.getBoundingClientRect().top)+6);
+      clr.style.setProperty('top',clrTop+'px','important'); }
+  }catch(e){}
   // V258: legenda selalu di bawah kompas (kompas di bawah Pengaturan, ikut turun saat panelnya terbuka)
   if(leg.style.display!=='none'){ try{ const cont=leg.offsetParent||document.body;
     const cRect=cont.getBoundingClientRect();
-    const cw=document.getElementById('compassWrap');
+    const cw=document.getElementById('btnFloatClear');
     const anchor=cw||msPanel;
-    leg.style.top=Math.max(0,(anchor.getBoundingClientRect().bottom-cRect.top)+6)+'px';
+    leg.style.top=(clrTop!==null?clrTop+44:Math.max(0,(anchor.getBoundingClientRect().bottom-cRect.top)+6))+'px';
   }catch(e){} } }
 if(msBtn) msBtn.onclick=function(e){ try{e.stopPropagation();}catch(_){} toggleMapSettings(); };
 if(msWrap) L.DomEvent.disableClickPropagation(msWrap);
@@ -1062,7 +1141,7 @@ function setAppMode(mode, silent){
   /* V148 FIX: gambar ulang PAKSA habis ganti mode - pastiin layer nempel dulu, baru draw + sync tombol. */
   try{ if(!map.hasLayer(routesLayer)) map.addLayer(routesLayer); drawRoutes(null); syncShowAllBtn(); }catch(e){}
   try{ if(showStopsFlag) drawStops(null); }catch(e){}
-  if(!silent) showStatus(appMode==='full' ? 'Mode Semua Layanan: semua rute Transjakarta (BRT, JakLingko, dll) tampil & bisa dicari.' : 'Mode Mikrotrans saja: hanya rute JakLingko (JAK.) yang tampil & bisa dicari.','ok');
+  if(!silent) showStatus(appMode==='full' ? 'Mode Semua Layanan: semua rute Transjakarta (BRT, Mikrotrans, dll) tampil & bisa dicari.' : 'Mode Mikrotrans saja: hanya rute Mikrotrans (JAK.) yang tampil & bisa dicari.','ok');
 }
 let selectedRouteId = null;
 
@@ -1291,7 +1370,7 @@ function stopPopupHtml(sid, extraHead){
   const expandBtn = dirCount>4 ? `<button class="btn-expand-dir" onclick="event.stopPropagation();var d=document.querySelector('.leaflet-popup-content .stop-dir');if(d){d.classList.remove('stop-dir-collapsed');d.style.maxHeight='none';}this.style.display='none';return false;">▼ Lihat semua ${dirCount} arah</button>` : '';
   return (extraHead||'') + `
       <div class="popup-title">${st.name}</div>
-      <div style="font-size:11px;color:#666;margin-bottom:4px;">ID Halte: ${sid}</div><div style="display:flex;gap:6px;margin:6px 0"><button onclick="setStopAsTrip('${sid}','from')" style="flex:1;padding:7px 6px;font-size:12px;background:#16a34a;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer">📍 Jadikan Dari</button><button onclick="setStopAsTrip('${sid}','to')" style="flex:1;padding:7px 6px;font-size:12px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer">📍 Jadikan Ke</button></div>
+      <div style="font-size:11px;color:#666;margin-bottom:4px;">ID Halte: ${sid}</div><div style="display:flex;gap:6px;margin:6px 0"><button onclick="setStopAsTrip('${sid}','from')" style="flex:1;padding:7px 6px;font-size:12px;background:#16a34a;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer">📍 Jadikan Dari</button><button onclick="setStopAsTrip('${sid}','to')" style="flex:1;padding:7px 6px;font-size:12px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer">📍 Jadikan Ke</button></div>${pinBtnsHtml(st.lat,st.lon,st.name+' ('+sid+')',true)}
       <div><strong>Dilalui Rute:</strong><br>${badges}</div>
       <div class="stop-dir${collapseClass}"><strong>🚌 Dari halte ini, angkotnya ke arah:</strong><div class="stop-dir-list">${dirHtml}</div><div style="font-size:11px;color:#b45309;margin-top:6px">⚠️ Cek warna garis &amp; tulisan arah di depan angkot sebelum naik.</div></div>
       ${expandBtn}
@@ -1699,7 +1778,7 @@ document.getElementById('searchBox').addEventListener('focus', ()=>{
 // ===== MINIMIZE PANEL & PICK MODE =====
 function minimizeSidebar(){
   document.getElementById('sidebar').classList.add('minimized');
-  document.getElementById('expandBtn').classList.add('show');
+  document.getElementById('expandBtn').classList.add('show'); setTimeout(()=>{try{syncLegendShift()}catch(e){}},50);
   map.invalidateSize();
   requestAnimationFrame(()=>map.invalidateSize());
   setTimeout(()=>map.invalidateSize(), 300);
@@ -1707,7 +1786,7 @@ function minimizeSidebar(){
 }
 function expandSidebar(){
   document.getElementById('sidebar').classList.remove('minimized');
-  document.getElementById('expandBtn').classList.remove('show');
+  document.getElementById('expandBtn').classList.remove('show'); setTimeout(()=>{try{syncLegendShift()}catch(e){}},50);
   map.invalidateSize();
   setTimeout(()=>map.invalidateSize(), 300);
   setTimeout(()=>map.invalidateSize(), 600);
@@ -1757,13 +1836,15 @@ function renderSavedPlaces(){
     // V22: kolom Rumah/Kantor sekarang INPUT kayak kolom Cari Rute (Dari/Ke),
     // bukan teks mati + tombol Set. Jadi bisa langsung ketik halte di sini.
     // Tombol Set = Dari / Set = Ke DIHAPUS (V22) karena sudah tidak dipakai.
-    const mapBtn = '📍 ' + label;
+    const mapBtn = '📍'; // V282: emoji saja, kata-katanya di title + hint
     const mapTitle = 'Set ' + label + ' dari peta: pencet ini, lalu klik 1 titik di peta';
     const val = p ? p.label.replace(/"/g,'&quot;') : '';
     return `<div class="saved-row">
       <input list="stopList" id="savedInput-${key}" class="saved-input" value="${val}" placeholder="${label}: ketik halte / jalan / koordinat..." onchange="saveSavedFromInput('${key}')" oninput="onGeoInputSaved('${key}')" title="Ketik halte / nama jalan ${label}, pilih dari daftar, otomatis tersimpan">
-      <button onclick="armSetSaved('${key}')" title="${mapTitle}">${mapBtn}</button>
-      <button onclick="clearSaved('${key}')" title="Hapus ${label}">✕</button></div><div id="geoSaved-${key}" class="geo-suggest"></div>`;
+      <button class="saved-go-btn" onclick="goSaved('${key}')" title="GO: lihat lokasi ${label} di peta">GO</button>
+      <button class="saved-map-btn" onclick="armSetSaved('${key}')" title="${mapTitle}">${mapBtn}</button>
+      <button class="saved-rename-btn" onclick="renameSaved('${key}')" title="Ganti nama ${label} (titiknya tetap)">✏️</button>
+      <button class="saved-clear-btn" onclick="clearSaved('${key}')" title="Hapus ${label}">✕</button></div><div id="geoSaved-${key}" class="geo-suggest"></div>`;
   };
   el.innerHTML = SAVED_DEFS.map(d=>row(d.key,d.emoji,d.label)).join('');
 }
@@ -2224,7 +2305,7 @@ function goToMyLocation(){
     try{ map.setView([lat,lon], 17); }catch(e){}
     try{
       if(myLocMarker) myLocMarker.setLatLng([lat,lon]);
-      else myLocMarker=L.marker([lat,lon]).addTo(map).bindPopup('<b>Lokasi Saya</b>');
+      else myLocMarker=L.marker([lat,lon]).addTo(map).bindPopup('<b>Lokasi Saya</b>'+pinBtnsHtml(lat,lon,'Lokasi Saya')); // V281
       myLocMarker.openPopup();
     }catch(e){}
     try{
@@ -2282,7 +2363,7 @@ function useMyLocation(){
       map.setView([lat,lon],15);
       try{
         if(window._gpsMarker) map.removeLayer(window._gpsMarker);
-        window._gpsMarker = L.circleMarker([lat,lon], {className:'dot-tegak',radius:9, color:'#00609C', fillColor:'#00609C', fillOpacity:0.9}).addTo(map).bindPopup('📍 Lokasi Saya (GPS)');
+        window._gpsMarker = L.circleMarker([lat,lon], {className:'dot-tegak',radius:9, color:'#00609C', fillColor:'#00609C', fillOpacity:0.9}).addTo(map).bindPopup('📍 Lokasi Saya (GPS)'+pinBtnsHtml(lat,lon,'Lokasi Saya'));
       }catch(e){}
     };
     const onErr = err=>{
@@ -2340,8 +2421,7 @@ function openMapClickPopup(latlng){
   const near=nearestStops(lat,lon,1)[0];
   const label='Titik Peta (dekat '+near.name+')';
   mapClickPoint={lat:lat,lon:lon,label:label};
-  const btns=[['from','📍 Dari'],['to','📍 Ke'],['home','🏠 Rumah'],['work','🏢 Kantor'],['fav1','⭐ Fav 1'],['fav2','⭐ Fav 2'],['fav3','⭐ Fav 3']].map(function(b){ return '<button onclick="applyMapClickPoint(\''+b[0]+'\')">'+b[1]+'</button>'; }).join('');
-  L.popup().setLatLng(latlng).setContent('<div style="font-weight:700;margin-bottom:6px">📍 '+label.replace(/</g,'&lt;')+'</div><div class="geo-act">'+btns+'</div>').openOn(map);
+  L.popup().setLatLng(latlng).setContent('<b>📍 '+label.replace(/</g,'&lt;')+'</b>'+pinBtnsHtml(lat,lon,label)).openOn(map); // V282: sama persis popup pin
   lastMapPopupAt=Date.now();
 }
 
@@ -3427,8 +3507,8 @@ function drawTripV2(idx){
   const endDot=(bg,letter)=>L.divIcon({className:'trip-end-dot', html:'<div style="width:36px;height:36px;border-radius:50%;background:'+bg+';color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.45)">'+letter+'</div>', iconSize:[36,36], iconAnchor:[18,18]});
   const fromPopup164='<b style="color:#16a34a">● Dari (HIJAU):</b> '+from.label+(fromStop164?'<hr style="margin:8px 0;border:none;border-top:1px solid #eee">'+stopPopupHtml(fromStop164):'');
   const toPopup164='<b style="color:#dc2626">● Ke (MERAH):</b> '+to.label+(toStop164?'<hr style="margin:8px 0;border:none;border-top:1px solid #eee">'+stopPopupHtml(toStop164):'');
-  L.marker([from.lat,from.lon],{icon:endDot('#16a34a','D'),zIndexOffset:1000}).addTo(tripState.tripLayers).bindPopup(fromPopup164).openPopup();
-  L.marker([to.lat,to.lon],{icon:endDot('#dc2626','K'),zIndexOffset:1000}).addTo(tripState.tripLayers).bindPopup(toPopup164);
+  L.marker([from.lat,from.lon],{icon:endDot('#16a34a','D'),zIndexOffset:1000}).addTo(tripState.tripLayers).bindPopup(fromPopup164+pinBtnsHtml(from.lat,from.lon,from.label)).openPopup(); // V281
+  L.marker([to.lat,to.lon],{icon:endDot('#dc2626','K'),zIndexOffset:1000}).addTo(tripState.tripLayers).bindPopup(toPopup164+pinBtnsHtml(to.lat,to.lon,to.label)); // V281
   map.fitBounds([[from.lat,from.lon],[to.lat,to.lon]],{padding:[50,50]});
 }
 // Timpa fungsi lama dengan V2
@@ -3587,6 +3667,54 @@ let geoPickMarker=null; // V232: pin untuk lokasi yg dipilih dari sugesti Dari/K
 function pinIcon(color){
   return L.divIcon({className:'', html:'<div class="pin-tegak"><div class="pin-wrap" style="background:'+color+'"><span></span></div></div>', iconSize:[30,30], iconAnchor:[15,28], popupAnchor:[0,-28]});
 }
+
+// V281: tombol Dari/Ke + set tempat berbintang buat popup pin mana pun.
+window._pinPts=window._pinPts||[];
+function pinBtnsHtml(lat,lon,label,onlyStar){
+  const idx=window._pinPts.push({lat:lat,lon:lon,label:label})-1;
+  let h='';
+  if(!onlyStar) h+='<div class="pin-act-row"><button style="background:#16a34a" onclick="pinUse('+idx+',\'from\')">📍 Jadikan Dari</button><button style="background:#dc2626" onclick="pinUse('+idx+',\'to\')">📍 Jadikan Ke</button></div>';
+  h+='<div class="pin-star-row"><span>⭐ Set:</span>'
+    +[['home','🏠 Rumah'],['work','🏢 Kantor'],['fav1','⭐ Fav 1'],['fav2','⭐ Fav 2'],['fav3','⭐ Fav 3']]
+      .map(([k,t])=>'<button onclick="pinUse('+idx+',\''+k+'\')">'+t+'</button>').join('')
+    +'</div>';
+  return h;
+}
+function pinUse(idx,target){
+  const p=window._pinPts[idx]; if(!p) return;
+  try{ map.closePopup(); }catch(e){} // V282
+  applyPointAs({lat:p.lat,lon:p.lon,label:p.label},target);
+}
+window.pinUse=pinUse;
+function goSaved(key){
+  const p=savedPlaces[key];
+  if(!p){ showStatus(savedLabelOf(key)+' masih kosong — isi dulu, baru bisa GO.','warn'); return; }
+  showPickedOnMap(p.lat,p.lon,p.label,'other');
+  showStatus('📍 '+savedLabelOf(key)+': '+p.label,'ok');
+}
+function renameSaved(key){
+  const p=savedPlaces[key];
+  if(!p){ showStatus(savedLabelOf(key)+' masih kosong — isi dulu, baru bisa diganti nama.','warn'); return; }
+  const nama=prompt('Nama baru buat '+savedLabelOf(key)+':\n(titiknya tetap, cuma namanya yang ganti)',p.label);
+  if(nama===null) return;
+  const bersih=nama.trim(); if(!bersih) return;
+  p.label=bersih; savePlaces(); renderSavedPlaces();
+  showStatus(savedLabelOf(key)+' diganti nama jadi: '+bersih,'ok');
+}
+window.goSaved=goSaved; window.renameSaved=renameSaved;
+function goTrip(which){
+  let p=(which==='from'?tripState.from:tripState.to);
+  const raw=(document.getElementById(which==='from'?'fromInput':'toInput').value||'').trim();
+  if((!p||p.lat===undefined)&&raw){
+    const st=parseStopInput(raw);
+    if(st) p={lat:st.lat,lon:st.lon,label:st.name+' ('+st.id+')'};
+    else { const c=parseCoordInput(raw)||parsePlusCodeInput(raw); if(c) p={lat:c.lat,lon:c.lon,label:raw}; }
+  }
+  if(!p||p.lat===undefined){ showStatus((which==='from'?'Dari':'Ke')+' masih kosong — isi dulu, baru bisa GO.','warn'); return; }
+  showPickedOnMap(p.lat,p.lon,p.label||raw,which);
+  showStatus('📍 '+(which==='from'?'Dari':'Ke')+': '+(p.label||raw),'ok');
+}
+window.goTrip=goTrip;
 function showPickedOnMap(lat,lon,label,slot){
   // V232: klik sugesti (Dari/Ke, input Tersimpan, ⭐ di Dari/Ke) -> tampilkan di peta,
   // mirip klik hasil di kotak cari jalan panel biru (pickGeoSearch): pin + peta loncat ke titiknya.
@@ -3615,7 +3743,7 @@ function showPickedOnMap(lat,lon,label,slot){
     const oldMk=window._geoPickMarkers[key];
     if(oldMk){ try{ map.removeLayer(oldMk); }catch(e){} }
     const _pinColor = key==='from' ? '#16a34a' : key==='to' ? '#dc2626' : '#2563eb'; // V241: Dari hijau, Ke merah, sisanya biru
-    const _popHtml = '<b>'+String(label||'Lokasi').replace(/</g,'&lt;')+'</b><br><button class="pin-del-btn" onclick="removePickedPin(\''+key+'\',true)">\uD83D\uDDD1\uFE0F Hapus pin</button>'; // V241: tombol hapus pin di popup
+    const _popHtml = '<b>'+String(label||'Lokasi').replace(/</g,'&lt;')+'</b>'+pinBtnsHtml(lat,lon,label||'Lokasi')+'<br><button class="pin-del-btn" onclick="removePickedPin(\''+key+'\',true)">\uD83D\uDDD1\uFE0F Hapus pin</button>'; // V241: tombol hapus pin di popup
     const mk=L.marker([lat,lon],{icon:pinIcon(_pinColor)}).addTo(map).bindPopup(_popHtml);
     window._geoPickMarkers[key]=mk;
     window._geoPickSeq=(window._geoPickSeq||0)+1; // V240: cap waktu pin, buat ngenalin panggilan basi
@@ -3694,7 +3822,7 @@ function pickGeoSearch(i){
   // V239: pin Cari Jalan dikasih kotak info (popup) kayak pin Tersimpan/Favorit.
   // Sebelumnya marker ini tanpa bindPopup, jadi pin muncul tapi kotak info di atasnya ga ada.
   // Isi popup: label + kalau halte, daftar rute yg lewat (teks aja, tanpa tombol).
-  const _popHtml='<b>'+it.label.replace(/</g,'&lt;')+'</b>'+(it.isStop && (it.routes||[]).length ? '<br><small>Rute: '+(it.routes||[]).join(', ')+'</small>' : '');
+  const _popHtml='<b>'+it.label.replace(/</g,'&lt;')+'</b>'+(it.isStop && (it.routes||[]).length ? '<br><small>Rute: '+(it.routes||[]).join(', ')+'</small>' : '')+pinBtnsHtml(it.lat,it.lon,it.label); // V281
   // V243: pin biru Cari Jalan gantiin pin biru Favorit + bersihin pin Dari/Ke.
   // Sebelumnya geoSearchMarker & pin 'other' hidup sendiri-sendiri, jadi 2 pin biru numpuk
   // dan pin merah-hijau ga hilang pas cari jalan di Cari Jalan.
@@ -3958,7 +4086,7 @@ function autoLocateSilent(){
         map.setView([lat,lon],15);
         try{
           if(window._gpsMarker) map.removeLayer(window._gpsMarker);
-          window._gpsMarker = L.circleMarker([lat,lon], {className:'dot-tegak',radius:9, color:'#00609C', fillColor:'#00609C', fillOpacity:0.9}).addTo(map).bindPopup('📍 Lokasi Saya (GPS)');
+          window._gpsMarker = L.circleMarker([lat,lon], {className:'dot-tegak',radius:9, color:'#00609C', fillColor:'#00609C', fillOpacity:0.9}).addTo(map).bindPopup('📍 Lokasi Saya (GPS)'+pinBtnsHtml(lat,lon,'Lokasi Saya'));
         }catch(e){}
       }catch(e){}
     }, ()=>{ /* GPS gagal / ditolak: diam, jangan ganggu halaman */ },
@@ -4020,11 +4148,11 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
     <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V280</span></p>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V304</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
     <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>19 Des 2026</strong></p>
-    <p style="margin:0 0 14px"><strong>📦 Data GTFS</strong><br>Sumber: <a href="https://gtfs.transjakarta.co.id/files/file_gtfs.zip" target="_blank" rel="noopener">gtfs.transjakarta.co.id/files/file_gtfs.zip</a><br>GTFS terupdate: <strong>20 Nov 2026</strong><br>Data di peta ini: <strong>241 rute</strong> (98 JakLingko/Mikrotrans + 143 rute Transjakarta lainnya) • <strong>694 shape</strong> • <strong>7.875 halte</strong><br>Mode default: <strong>Mikrotrans saja</strong> — ganti ke <strong>Semua Layanan</strong> untuk BRT & rute Transjakarta lainnya</p>
+    <p style="margin:0 0 14px"><strong>📦 Data GTFS</strong><br>Sumber: <a href="https://gtfs.transjakarta.co.id/files/file_gtfs.zip" target="_blank" rel="noopener">gtfs.transjakarta.co.id/files/file_gtfs.zip</a><br>GTFS terupdate: <strong>20 Nov 2026</strong><br>Data di peta ini: <strong>241 rute</strong> (98 Mikrotrans + 143 rute Transjakarta lainnya) • <strong>694 shape</strong> • <strong>7.875 halte</strong><br>Mode default: <strong>Mikrotrans saja</strong> — ganti ke <strong>Semua Layanan</strong> untuk BRT & rute Transjakarta lainnya</p>
     <p style="margin:0 0 14px"><strong>🤖 Dibantu oleh</strong><br>
       <span style="display:flex;align-items:flex-start;gap:8px;margin:4px 0">
         <span style="display:inline-flex;justify-content:center;width:28px;flex-shrink:0"><svg viewBox="0 0 100 62" width="26" height="16" aria-label="Logo Meta"><defs><linearGradient id="metaGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0082FB"/><stop offset=".55" stop-color="#7A5CFF"/><stop offset="1" stop-color="#FF5CA8"/></linearGradient></defs><path d="M28 31 C28 15 42 8 50 31 C58 54 72 47 72 31 C72 15 58 8 50 31 C42 54 28 47 28 31 Z" fill="url(#metaGrad)"/></svg></span>
@@ -4050,7 +4178,7 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
     </ol>
     <p style="margin:0 0 6px"><strong>📅 Jadwal layanan</strong></p>
     <ul style="margin:0 0 14px;padding-left:18px">
-      <li><strong>SH — Setiap Hari</strong> (berlaku s.d. 31 Des 2027) → dipakai semua rute JakLingko di aplikasi ini</li>
+      <li><strong>SH — Setiap Hari</strong> (berlaku s.d. 31 Des 2027) → dipakai semua rute Mikrotrans di peta ini</li>
       <li><strong>HK — Senin–Jumat</strong>, <strong>HR — Senin–Sabtu</strong>, <strong>HL — Sabtu–Minggu</strong>, <strong>HM — Minggu saja</strong> (berlaku s.d. 31 Des 2027)</li>
       <li><strong>HJ — Jumat saja</strong> &amp; <strong>X — layanan uji</strong> → tidak dipakai</li>
     </ul>
