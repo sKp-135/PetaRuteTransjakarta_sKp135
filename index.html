@@ -226,7 +226,7 @@
   #mapSettingsPanel{display:none;flex-direction:column;gap:6px;background:#fff;border:1px solid #ccc;border-radius:8px;padding:8px;box-shadow:0 2px 10px rgba(0,0,0,.25);width:264px;max-width:calc(100vw - 20px);box-sizing:border-box}
   #mapSettingsPanel.open{display:flex}
   .mset-row{display:flex;align-items:center;gap:6px}
-  .mset-row span{font-size:11px;font-weight:700;color:#666;width:36px;flex-shrink:0}
+  .mset-row span{font-size:12px;font-weight:700;color:#00609C;width:42px;flex-shrink:0}
   .mset-row select{flex:1;min-width:0;height:38px;box-sizing:border-box;padding:6px 8px;font-size:12px;line-height:1.2;font-weight:600;background:#fff;border:1px solid #ccc;border-radius:6px;cursor:pointer}
   select[data-trip-mode], #routeSortSelect, #stopSortSelect{background:#fff !important;height:38px;box-sizing:border-box}
   .grp-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px 6px 10px;font-size:12px;font-weight:800;color:#00609C;border-bottom:2px solid #00609C;margin-top:6px;background:#f0f7fc;border-radius:6px 6px 0 0;cursor:pointer}
@@ -252,7 +252,12 @@
 .leaflet-bottom.leaflet-right{position:fixed !important;bottom:82px !important;right:10px !important;z-index:1000 !important}
 .leaflet-control-zoom a{width:38px !important;height:38px !important;line-height:38px !important;font-size:22px !important}
 #btnMyLocMap{position:fixed !important;right:10px !important;bottom:38px !important;left:auto !important;top:auto !important;z-index:2000 !important}
-  /* V307: panel digeser mentok kanan, pil hijau nutupin zoom karena max-width-nya masih calc(100% - 70px) dari lebar layar padahal kirinya udah kegeser. Sekarang max-width = 100vw - --pil-left - 58px (10 jarak + 38 zoom + 10 tepi), jadi teksnya membungkus ke bawah sebelum nyentuh kolom zoom/lokasi. Badge V306 -> V307.
+  /* V312: pencet Lokasi Saya petanya lompat (setView). Sekarang flyTo 1,2 detik meluncur+zoom halus ke titik GPS, popup dibuka sesudah mendarat biar autopan tidak motong animasi. Tombol Lokasi Saya di kolom Dari juga flyTo. Lokasi otomatis pas awal buka tetap instan. Badge V311 -> V312.
+   V311: label Pengaturan (panel biru & peta, panel yg sama) ditambah titik dua jadi Peta:/Mode:/Rute:/Halte: biar seragam label dropdown lain (Mode:/Urutkan:/Filter:), warna teks labelnya dibikin biru #00609C ngikutin label lain. Jarum selatan kompas yg abu muda ga keliatan di putih, diganti ▼ abu gelap #475569. Badge V310 -> V311.
+   V310: pengaturan di panel biru terlalu dempet kotak Cari jalan, dikasih margin bawah 10px. Kompas balik bulat dan lebih elegan: huruf U dibuang, diganti jarum dua warna (▲ merah utara, ▾ abu selatan) + titik tengah. Badge V309 -> V310.
+   V309: tombol putar kiri/kanan digabung kayak zoom (nempel, garis pemisah di tengah), gembok pisah sendiri kayak tombol lokasi, kompas dibikin kotak radius 6px. Pengaturan & Bersihkan Peta jadi kotak 38px ikon saja (gear/sapu, tanpa kata). Di panel biru ditambah tombol gear di sebelah info/minimize, isinya panel pengaturan yg sama persis (node-nya dipindah, bukan duplikat). Badge V308 -> V309.
+   V308: pojok kanan atas dirapikan jadi satu kolom 38px segaris kolom zoom: kompas 52->38px (cuma U + panah, B/T/S dibuang), label "Utara di atas" disembunyikan pas utara dan jadi pil derajat kecil pas muter, tombol putar kiri/kanan/gembok ditumpuk vertikal (gembok tetap biru penuh pas terkunci). Badge V307 -> V308.
+   V307: panel digeser mentok kanan, pil hijau nutupin zoom karena max-width-nya masih calc(100% - 70px) dari lebar layar padahal kirinya udah kegeser. Sekarang max-width = 100vw - --pil-left - 58px (10 jarak + 38 zoom + 10 tepi), jadi teksnya membungkus ke bawah sebelum nyentuh kolom zoom/lokasi. Badge V306 -> V307.
    V306: V305 bikin pil hijau mendelep ke bawah di portrait HP (absolute di dalam #map, bawah peta molor ke bawah layar ketutup bar biru). Sekarang pil balik fixed bottom nempel layar (aman portrait, bottom 56 di atas bar biru), tapi left-nya pakai var --pil-left yang disinkron dari tepi kiri peta pas pil muncul + pas panel digeser/resize/reset, jadi di landscape tetap ikut geser kayak Pengaturan. Badge V305 -> V306.
    V305: pil hijau (#mapStatus) tadinya position:fixed left:370px nempel layar, jadi statis pas panel biru digeser kiri-kanan di landscape. Sekarang position:absolute left:10px di dalam #map, sama kayak Pengaturan/Bersihkan Peta/Legenda, jadi ikut geser ngikutin tepi peta. Badge V304 -> V305.
    V304: legenda loncat/ketinggalan di bawah pas buka-tutup Pengaturan karena posisinya diukur dari Bersihkan Peta yang lagi animasi jalan. Sekarang legenda dihitung dari posisi tujuan Bersihkan Peta (atasnya + 38 + 6). Badge V303 -> V304.
@@ -671,7 +676,22 @@ html, body{ overflow-x:hidden !important; }
 .leaflet-bottom.leaflet-right{right:10px !important;bottom:56px !important}
 #mapStatus{bottom:56px !important}
 #mapSettingsWrap{left:10px !important;right:auto !important;align-items:flex-start !important}
-#compassOuter{position:absolute;right:10px;top:10px;z-index:1000}
+#compassOuter{position:absolute;right:10px;top:10px;z-index:1000;width:38px}
+#compassWrap{align-items:stretch !important}
+#compassBtn{width:38px !important;height:38px !important;box-sizing:border-box}
+#compassDial .cN,#compassDial .cE,#compassDial .cW{display:none}
+#compassDial .cS{color:#475569;transform:translate(-50%,-50%) translateY(9px);font-size:11px}
+#compassDial .cN{transform:translate(-50%,-50%) translateY(-12px);font-size:9px}
+#compassDial .cArrow{transform:translate(-50%,-50%) translateY(-8px);font-size:13px}
+#compassDeg{display:none;text-align:center;padding:1px 0 !important}
+.compass-turn{flex-direction:column !important;gap:0 !important}
+#compassBtn{border-radius:50% !important}
+#compassBtn::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#334155;transform:translate(-50%,-50%);pointer-events:none}
+.compass-turn button:nth-child(1){border-radius:6px 6px 0 0 !important}
+.compass-turn button:nth-child(2){border-radius:0 0 6px 6px !important;border-top:none !important}
+.compass-turn button:nth-child(3){margin-top:6px}
+#btnFloatClear,#btnMapSettings{width:38px !important;padding:0 !important;border-radius:6px !important;display:flex;align-items:center;justify-content:center;font-size:16px !important}
+#panelSettingsSlot #mapSettingsPanel{width:100%;max-width:none;margin:8px 0 10px}
 #btnFloatClear{top:54px !important;transition:top .25s ease}
 .legend-dir{left:10px !important;right:auto !important}
 #sidebar.minimized ~ #map #mapSettingsWrap{top:56px !important}
@@ -719,12 +739,12 @@ html, body{ overflow-x:hidden !important; }
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V307</span></h1>
+    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V312</span></h1>
     <p id="statsText">Memuat data GTFS...</p>
     <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
-    <button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS">ℹ️</button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
+    <button id="btnPanelSettings" onclick="event.stopPropagation();togglePanelSettings()" title="Pengaturan peta: jenis peta, mode, rute, halte">⚙️</button><button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS">ℹ️</button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
   </div>
-  <div class="controls">
+  <div class="controls"><div id="panelSettingsSlot"></div>
     
     <div style="margin-top:8px"><div style="display:flex;gap:6px;align-items:center"><input type="text" id="searchBox" placeholder="Cari jalan / lokasi / halte / koordinat..." style="flex:1;min-width:0"><button id="btnClearSearch" onclick="clearRouteSearch()" title="Hapus pencarian & tampilkan semua rute lagi" style="background:#fff;border:1px solid #ccc;border-radius:6px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0">✕</button></div></div>
     <div id="geoSearch" class="geo-suggest"></div>
@@ -771,7 +791,7 @@ html, body{ overflow-x:hidden !important; }
 
 <!-- V167: pembatas panel-peta, bisa digeser. Tombol tengah = % panel, tap = reset ke semula. -->
 <div id="splitter" title="Geser untuk atur besar panel vs peta"><button id="splitterBtn" title="Tap untuk reset ke semula">48%</button></div>
-<div id="map"><button id="btnMyLocMap" onclick="event.stopPropagation();goToMyLocation()" title="Lokasi saya - pusatkan peta ke posisimu">◎</button><button id="btnFloatClear" onclick="event.stopPropagation();clearTrip()" title="Bersihkan peta: tutup popup, buang hasil rute & tampilkan semua rute lagi">🧹 Bersihkan Peta</button><div id="mapSettingsWrap"><button id="btnMapSettings" title="Pengaturan peta: jenis peta, mode, rute, halte">⚙️ Pengaturan ▾</button><div id="mapSettingsPanel"><div class="mset-row"><span>Peta</span><select id="basemapSelect" title="Pilih penyedia peta"><option value="0">🗺️ OpenStreetMap</option><option value="1">🗺️ Stadia OSM Bright</option><option value="2">🗺️ Esri Street</option><option value="3">🛰️ Esri Satelit</option></select></div><div class="mset-row"><span>Mode</span><select id="modeSelect" onchange="setAppMode(this.value)" title="Pilih mode layanan"><option value="micro" selected>🚌 Mikrotrans saja</option><option value="full">🌐 Semua Layanan</option></select></div><div class="mset-row"><span>Rute</span><select id="routeVisSelect" onchange="onRouteVisChange(this.value)" title="Tampilkan / sembunyikan garis rute"><option value="show" selected>👁️ Ditampilkan</option><option value="hide">🙈 Disembunyikan</option></select></div><div class="mset-row"><span>Halte</span><select id="stopsVisSelect" onchange="onStopsVisChange(this.value)" title="Tampilkan / sembunyikan halte"><option value="hide" selected>🙈 Disembunyikan</option><option value="show">🚏 Ditampilkan</option></select></div></div></div><div id="compassOuter"><div id="compassWrap"><button id="compassBtn" title="Kompas: seret memutar untuk memutar peta, tap untuk balik ke utara"><span id="compassDial"><span class="cN">U</span><span class="cArrow">▲</span><span class="cE">T</span><span class="cS">S</span><span class="cW">B</span></span></button><div id="compassDeg">Utara di atas</div><div class="compass-turn"><button onclick="event.stopPropagation();turnMap(15)" title="Putar peta 15 derajat ke kiri">⟲</button><button onclick="event.stopPropagation();turnMap(-15)" title="Putar peta 15 derajat ke kanan">⟳</button><button id="rotLockBtn" onclick="event.stopPropagation();toggleRotLock()" title="Kunci rotasi peta">🔓</button></div></div></div><div id="dirLegend" class="legend-dir"></div><div id="mapStatus"></div></div>
+<div id="map"><button id="btnMyLocMap" onclick="event.stopPropagation();goToMyLocation()" title="Lokasi saya - pusatkan peta ke posisimu">◎</button><button id="btnFloatClear" onclick="event.stopPropagation();clearTrip()" title="Bersihkan peta: tutup popup, buang hasil rute & tampilkan semua rute lagi">🧹</button><div id="mapSettingsWrap"><button id="btnMapSettings" title="Pengaturan peta: jenis peta, mode, rute, halte">⚙️</button><div id="mapSettingsPanel"><div class="mset-row"><span>Peta:</span><select id="basemapSelect" title="Pilih penyedia peta"><option value="0">🗺️ OpenStreetMap</option><option value="1">🗺️ Stadia OSM Bright</option><option value="2">🗺️ Esri Street</option><option value="3">🛰️ Esri Satelit</option></select></div><div class="mset-row"><span>Mode:</span><select id="modeSelect" onchange="setAppMode(this.value)" title="Pilih mode layanan"><option value="micro" selected>🚌 Mikrotrans saja</option><option value="full">🌐 Semua Layanan</option></select></div><div class="mset-row"><span>Rute:</span><select id="routeVisSelect" onchange="onRouteVisChange(this.value)" title="Tampilkan / sembunyikan garis rute"><option value="show" selected>👁️ Ditampilkan</option><option value="hide">🙈 Disembunyikan</option></select></div><div class="mset-row"><span>Halte:</span><select id="stopsVisSelect" onchange="onStopsVisChange(this.value)" title="Tampilkan / sembunyikan halte"><option value="hide" selected>🙈 Disembunyikan</option><option value="show">🚏 Ditampilkan</option></select></div></div></div><div id="compassOuter"><div id="compassWrap"><button id="compassBtn" title="Kompas: seret memutar untuk memutar peta, tap untuk balik ke utara"><span id="compassDial"><span class="cN">U</span><span class="cArrow">▲</span><span class="cE">T</span><span class="cS">▼</span><span class="cW">B</span></span></button><div id="compassDeg">Utara di atas</div><div class="compass-turn"><button onclick="event.stopPropagation();turnMap(15)" title="Putar peta 15 derajat ke kiri">⟲</button><button onclick="event.stopPropagation();turnMap(-15)" title="Putar peta 15 derajat ke kanan">⟳</button><button id="rotLockBtn" onclick="event.stopPropagation();toggleRotLock()" title="Kunci rotasi peta">🔓</button></div></div></div><div id="dirLegend" class="legend-dir"></div><div id="mapStatus"></div></div>
 
 <script>
 const CALENDAR = {
@@ -867,7 +887,7 @@ function setMapBearing(deg){
   if(dial) dial.style.transform='rotate('+(-deg)+'deg)';
   const names=['Utara','Timur Laut','Timur','Tenggara','Selatan','Barat Daya','Barat','Barat Laut'];
   const label=document.getElementById('compassDeg');
-  if(label) label.textContent=Math.abs(deg)<0.01?'Utara di atas':names[Math.round(((deg%360)+360)%360/45)%8]+' di atas · '+Math.round(((deg%360)+360)%360)+'°';
+  if(label){ const _utara=Math.abs(deg)<0.01; label.style.display=_utara?'none':'block'; label.textContent=_utara?'Utara di atas':Math.round(((deg%360)+360)%360)+'°'; label.title=_utara?'Utara di atas':names[Math.round(((deg%360)+360)%360/45)%8]+' di atas'; }
 }
 window.setMapBearing=setMapBearing;
 window.mapRotLocked=false;toggleRotLock(true); // V276: awal buka diam-diam saja, tanpa pil // V269: awal buka selalu terkunci di utara
@@ -1099,10 +1119,12 @@ function syncLegendShift(){ const leg=document.getElementById('dirLegend'); if(!
     const anchor=cw||msPanel;
     leg.style.top=(clrTop!==null?clrTop+44:Math.max(0,(anchor.getBoundingClientRect().bottom-cRect.top)+6))+'px';
   }catch(e){} } }
-if(msBtn) msBtn.onclick=function(e){ try{e.stopPropagation();}catch(_){} toggleMapSettings(); };
+if(msBtn) msBtn.onclick=function(e){ try{e.stopPropagation();}catch(_){} if(msPanel&&msWrap&&msPanel.parentElement!==msWrap) msWrap.appendChild(msPanel); toggleMapSettings(); };
+function togglePanelSettings(){ const slot=document.getElementById('panelSettingsSlot'); if(!slot||!msPanel) return; if(msPanel.parentElement!==slot){ slot.appendChild(msPanel); toggleMapSettings(true); } else toggleMapSettings(); }
+window.togglePanelSettings=togglePanelSettings;
 if(msWrap) L.DomEvent.disableClickPropagation(msWrap);
 document.addEventListener('click', function(e){
-  if(msPanel && msPanel.classList.contains('open') && e.target && e.target.closest && !e.target.closest('#mapSettingsWrap')) toggleMapSettings(false);
+  if(msPanel && msPanel.classList.contains('open') && e.target && e.target.closest && !e.target.closest('#mapSettingsWrap') && !e.target.closest('#panelSettingsSlot') && !e.target.closest('#btnPanelSettings')) toggleMapSettings(false);
 });
 const _bmSel=document.getElementById('basemapSelect');
 if(_bmSel) _bmSel.onchange=(e)=>{ providerIdx = parseInt(e.target.value); lastAutoSwitchAt = Date.now(); if(baseLayer) map.removeLayer(baseLayer); baseLayer = addTileLayer(providerIdx); showStatus('Peta: '+PROVIDERS[providerIdx].name+' ✓', 'ok'); };
@@ -2305,11 +2327,11 @@ function goToMyLocation(){
   navigator.geolocation.getCurrentPosition((pos)=>{
     if(btn) btn.classList.remove('locating');
     const lat=pos.coords.latitude, lon=pos.coords.longitude;
-    try{ map.setView([lat,lon], 17); }catch(e){}
+    try{ map.flyTo([lat,lon], 17, {duration:1.2}); }catch(e){ try{ map.setView([lat,lon],17); }catch(_){} }
     try{
       if(myLocMarker) myLocMarker.setLatLng([lat,lon]);
       else myLocMarker=L.marker([lat,lon]).addTo(map).bindPopup('<b>Lokasi Saya</b>'+pinBtnsHtml(lat,lon,'Lokasi Saya')); // V281
-      myLocMarker.openPopup();
+      setTimeout(()=>{ try{ myLocMarker.openPopup(); }catch(e){} },1300); // V312: popup nunggu terbang selesai, biar autopan-nya tidak motong animasi
     }catch(e){}
     try{
       const near=nearestStops(lat,lon,1)[0];
@@ -2363,7 +2385,7 @@ function useMyLocation(){
       tripState.quickLock = true;
       if(fromEl){ fromEl.value='Lokasi Saya (dekat '+near.name+')'; fromEl.style.background='#dcfce7'; setTimeout(()=>{ fromEl.style.background=''; }, 2000); }
       showStatus('Lokasi ketemu ✓ — Dari sudah di-set ke Lokasi Saya (dekat '+near.name+'). Tinggal isi Ke, lalu pencet Cari Rute.','ok');
-      map.setView([lat,lon],15);
+      try{ map.flyTo([lat,lon],15,{duration:1.2}); }catch(e){ map.setView([lat,lon],15); }
       try{
         if(window._gpsMarker) map.removeLayer(window._gpsMarker);
         window._gpsMarker = L.circleMarker([lat,lon], {className:'dot-tegak',radius:9, color:'#00609C', fillColor:'#00609C', fillOpacity:0.9}).addTo(map).bindPopup('📍 Lokasi Saya (GPS)'+pinBtnsHtml(lat,lon,'Lokasi Saya'));
@@ -4151,7 +4173,7 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
     <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V307</span></p>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V312</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
     <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>19 Des 2026</strong></p>
