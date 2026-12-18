@@ -252,7 +252,14 @@
 .leaflet-bottom.leaflet-right{position:fixed !important;bottom:82px !important;right:10px !important;z-index:1000 !important}
 .leaflet-control-zoom a{width:38px !important;height:38px !important;line-height:38px !important;font-size:22px !important}
 #btnMyLocMap{position:fixed !important;right:10px !important;bottom:38px !important;left:auto !important;top:auto !important;z-index:2000 !important}
-  /* V273: detail harga per nomor rute di hasil cari rute (per leg + rincian penjumlahan), ngikutin farePrice tiap rute & aturan sesi tap tripFareInfo. Badge V272 -> V273.
+  /* V280: FIX Plus Code di cari jalan panel biru tidak muncul. Penyebabnya saringan /jak/i buat melewati pencarian jalan: tulisan "Jakarta" di belakang Plus Code ikut kena, jadi fetchGeo tidak pernah dipanggil. Sekarang koordinat & Plus Code selalu diteruskan ke fetchGeo, saringan JAK cuma buat ketikan lain. Badge V279 -> V280.
+   V279: Plus Code Google (mis. RVFQ+C3V Kayu Putih, Jakarta Timur) sekarang kebaca di semua kotak yg lewat fetchGeo: cari jalan panel biru, Tempat Tersimpan/favorit, Dari/Ke Cari Rute. Kode pendek dilengkapi pakai titik acuan tengah Jakarta, kode panjang (6FRV...) langsung diterjemahkan. Nama daerah di belakang kode boleh ikut ke-paste, diabaikan. Badge V278 -> V279.
+   V278: pas gembok terkunci terus user nyoba muter peta (cubit-putar 2 jari, tombol putar kiri/kanan, seret kompas, tap kompas), muncul pil hijau nyuruh buka gembok dulu, biar tidak dikira macet. Pilnya di-throttle 1,2 detik biar tidak spam selama jari masih muter. Badge V277 -> V278.
+   V277: (1) pil hijau buat Urutkan halte di kotak kuning (setStopSort) yg kemarin kelewat. (2) Pil kunci rotasi sekarang ngikutin arah kompas, bukan selalu bilang utara: peta dikunci pas Barat Laut 300 derajat di atas, pilnya bilang itu. Badge V276 -> V277.
+   V276: pil hijau dilengkapi di 8 tempat yg kemarin belum ada: kunci rotasi, balik utara (tap kompas), hapus pin, pilih rute, pilih arah (panel kuning/legenda/popup), filter hasil rute, urutan daftar rute, tombol X Dari/Ke, hasil Cari Rute ketemu/gagal. Badge V275 -> V276.
+   V275: FIX popup & bulatan D/K menjauh pas cubit zoom. V274 memutar balik KOTAK popup/pinnya, padahal kotak itu digeser Leaflet pakai translate, jadi vektor gesernya ikut keputar & kekecilkan, makin jauh dari titiknya makin besar gesernya. Sekarang yang diputar balik ISI-nya saja (popup dibungkus .popup-tegak pas popupopen, pin dibungkus .pin-tegak, D/K isi bulatannya), kotaknya tidak disentuh. Badge V274 -> V275.
+   V274: popup/pin/bulatan TIDAK ikut muter, tetap tegak menghadap utara layar; yang muter cuma isi petanya (tile, garis rute). Caranya isi popup/pin diputar balik sebesar bearing, titik putarnya di titik nempelnya (ujung pin / ujung popup / tengah bulatan D-K) biar tidak geser dari titiknya. Badge V273 -> V274.
+   V273: detail harga per nomor rute di hasil cari rute (per leg + rincian penjumlahan), ngikutin farePrice tiap rute & aturan sesi tap tripFareInfo. Badge V272 -> V273.
    V272: batas langkah Dijkstra 60rb -> 250rb; rute jauh rumah (Masjid Al Mumin) ke Bandara Soekarno-Hatta butuh ~110rb langkah jadi kemarin tidak ketemu padahal rutenya ada (JAK.112 -> Pulo Gadung -> ... -> SH2). Badge V271 -> V272, tanggal info tetap 19 Des 2026.
    V271: semua kotak cari (cari jalan panel biru, tempat tersimpan, Dari/Ke cari rute) bisa menerima koordinat Google Maps koma/titik desimal lewat parseCoordInput di fetchGeo. Badge V270 -> V271, tanggal info 18 -> 19 Des 2026.
    V270: cubit zoom mulus: zoomSnap 0 (zoom pecahan, tidak loncat per level) + update zoom dibatasi satu kali per frame layar. Badge V269 -> V270, tanggal info tetap 18 Des 2026.
@@ -275,11 +282,19 @@
   #map.map-rotated .leaflet-pane{transform:rotate(var(--map-bearing,0deg)) scale(var(--map-rot-scale,1))}
   /* V267: yang dikecilkan ISI pin/popupnya saja, bukan kotaknya. V266 mengecilkan kotaknya
      pakai properti scale, ternyata itu ikut menggeser posisi pin menjauh dari titiknya (D/K nyasar). */
-  #map.map-rotated .leaflet-marker-icon>*{scale:calc(1/var(--map-rot-scale,1));transform-origin:50% 50%}
-  #map.map-rotated img.leaflet-marker-icon,#map.map-rotated img.leaflet-marker-shadow{zoom:calc(1/var(--map-rot-scale,1))}
-  #map.map-rotated .leaflet-popup-content-wrapper{scale:calc(1/var(--map-rot-scale,1));transform-origin:50% 100%}
-  #map.map-rotated .leaflet-popup-tip-container{scale:calc(1/var(--map-rot-scale,1));transform-origin:50% 0}
-  #map.map-rotated .leaflet-tooltip{zoom:calc(1/var(--map-rot-scale,1))}
+  /* V275: yang diputar balik ISI popup/pin, BUKAN kotaknya (kotak digeser Leaflet pakai translate,
+     kalau kotaknya yang diputar, geserannya ikut keputar -> popup/D/K menjauh dari titiknya pas zoom) */
+  .popup-tegak{position:relative}
+  #map.map-rotated .popup-tegak{rotate:var(--map-counter,0deg);scale:calc(1/var(--map-rot-scale,1));transform-origin:50% 100%}
+  .pin-tegak{width:30px;height:30px}
+  #map.map-rotated .pin-tegak{rotate:var(--map-counter,0deg);scale:calc(1/var(--map-rot-scale,1));transform-origin:50% 93.3%}
+  /* bulatan D/K: isi bulatannya diputar balik, titik putar di tengah = titik nempelnya */
+  #map.map-rotated .leaflet-marker-icon.trip-end-dot>*{rotate:var(--map-counter,0deg);scale:calc(1/var(--map-rot-scale,1));transform-origin:50% 50%}
+  /* pin gambar bawaan Leaflet tidak punya isi buat diputar balik: ukurannya saja dinormalkan, bayangannya disembunyikan pas miring */
+  #map.map-rotated img.leaflet-marker-icon{zoom:calc(1/var(--map-rot-scale,1))}
+  #map.map-rotated img.leaflet-marker-shadow{display:none}
+  /* V274: bulatan halte/naik/turun/transit/GPS ukurannya tetap normal, tidak ikut membesar kena skala putar */
+  #map.map-rotated path.dot-tegak{transform-box:fill-box;transform-origin:center;scale:calc(1/var(--map-rot-scale,1))}
   #compassWrap{display:flex;flex-direction:column;align-items:center;gap:2px}
   #compassBtn{width:52px;height:52px;border-radius:50%;border:1px solid #ccc;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:grab;padding:0;touch-action:none;position:relative}
   #compassBtn:active{cursor:grabbing}
@@ -628,7 +643,7 @@ html, body{ overflow-x:hidden !important; }
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V273</span></h1>
+    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V280</span></h1>
     <p id="statsText">Memuat data GTFS...</p>
     <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
     <button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS">ℹ️</button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
@@ -731,14 +746,26 @@ map.attributionControl.setPosition('bottomleft');
 // kompasnya ikut berputar supaya U/T/S/B tetap menunjuk arah sebenarnya.
 window.mapBearing=0;
 window.mapRotLocked=false; // V268: kunci rotasi
-function toggleRotLock(){
+function toggleRotLock(silent){ // V276: silent buat panggilan awal buka, biar pil tidak muncul sendiri
   window.mapRotLocked=!window.mapRotLocked;
   try{localStorage.setItem('mapRotLocked',window.mapRotLocked?'1':'0');}catch(e){}
   const b=document.getElementById('rotLockBtn');
   if(b){b.textContent=window.mapRotLocked?'🔒':'🔓';b.classList.toggle('locked',window.mapRotLocked);
     b.title=window.mapRotLocked?'Rotasi terkunci, tap untuk membuka':'Kunci rotasi peta';}
+  if(!silent){ // V277: sebut arah yg lagi di atas sesuai kompas, bukan selalu utara
+    const _deg=((window.mapBearing||0)%360+360)%360;
+    const _names=['Utara','Timur Laut','Timur','Tenggara','Selatan','Barat Daya','Barat','Barat Laut'];
+    const _atas=Math.abs(window.mapBearing||0)<0.01?'utara di atas terus':(_names[Math.round(_deg/45)%8]+' di atas · '+Math.round(_deg)+'° terus');
+    showStatus(window.mapRotLocked?('🔒 Rotasi terkunci — '+_atas+'. Tap gembok lagi buat membuka.'):'🔓 Kunci dibuka — peta bisa diputer pakai 2 jari / seret kompas.','ok');
+  }
 }
 window.toggleRotLock=toggleRotLock;
+window._lockPilAt=0;
+function pilBukaGembok(){ // V278
+  const now=Date.now(); if(now-window._lockPilAt<1200) return; window._lockPilAt=now;
+  showStatus('🔒 Rotasi masih terkunci — tap gembok 🔓 dulu buat membuka, baru petanya bisa diputer.','ok');
+}
+window.pilBukaGembok=pilBukaGembok;
 function mapRotScale(deg){
   const el=document.getElementById('map'), w=el.clientWidth||1, h=el.clientHeight||1;
   const a=Math.abs(deg)*Math.PI/180, c=Math.abs(Math.cos(a)), s=Math.abs(Math.sin(a));
@@ -757,6 +784,7 @@ function setMapBearing(deg){
   const el=document.getElementById('map');
   el.classList.toggle('map-rotated',Math.abs(deg)>0.01);
   el.style.setProperty('--map-bearing',(-deg)+'deg');
+  el.style.setProperty('--map-counter',deg+'deg'); // V274: putar balik popup/pin biar tetap tegak
   el.style.setProperty('--map-rot-scale',mapRotScale(deg).toFixed(3));
   syncMapRotationOrigin();
   const dial=document.getElementById('compassDial');
@@ -766,10 +794,19 @@ function setMapBearing(deg){
   if(label) label.textContent=Math.abs(deg)<0.01?'Utara di atas':names[Math.round(((deg%360)+360)%360/45)%8]+' di atas · '+Math.round(((deg%360)+360)%360)+'°';
 }
 window.setMapBearing=setMapBearing;
-window.mapRotLocked=false;toggleRotLock(); // V269: awal buka selalu terkunci di utara
-function turnMap(delta){ setMapBearing((window.mapBearing||0)+delta); }
+window.mapRotLocked=false;toggleRotLock(true); // V276: awal buka diam-diam saja, tanpa pil // V269: awal buka selalu terkunci di utara
+function turnMap(delta){ if(window.mapRotLocked){ pilBukaGembok(); return; } setMapBearing((window.mapBearing||0)+delta); } // V278
 window.turnMap=turnMap;
 map.on('move zoom resize drag',syncMapRotationOrigin); // V263: 'drag' wajib, selama geser Leaflet tidak menembak 'move'
+// V275: bungkus isi popup (kotak isi + ujung + tombol X) ke .popup-tegak, itu yang diputar balik biar tegak.
+// Kotak luarnya (.leaflet-popup) jangan disentuh, itu yang digeser Leaflet ke titik halte.
+map.on('popupopen',function(e){
+  const el=e.popup&&e.popup.getElement&&e.popup.getElement(); if(!el) return;
+  if(el.querySelector(':scope > .popup-tegak')) return;
+  const w=document.createElement('div'); w.className='popup-tegak';
+  while(el.firstChild) w.appendChild(el.firstChild);
+  el.appendChild(w);
+});
 // V262: koreksi putaran untuk posisi sentuh/mouse (klik DAN geser).
 // Titik putar pane selalu dijaga di tengah layar, akibatnya delta geser ikut terputar
 // sebesar sudut peta: U di bawah (180 derajat) bikin geser ke bawah malah naik ke atas.
@@ -829,9 +866,11 @@ window.setMapBearing=setMapBearing;
     try{btn.setPointerCapture(e.pointerId);}catch(err){} e.stopPropagation(); });
   btn.addEventListener('pointermove',e=>{ if(!dragging) return;
     const d=angOf(e)-startAng; if(Math.abs(d)>3) moved=true;
-    if(moved) setMapBearing(startBearing-d); e.stopPropagation(); });
+    if(moved){ if(window.mapRotLocked) pilBukaGembok(); else setMapBearing(startBearing-d); } e.stopPropagation(); }); // V278
   btn.addEventListener('pointerup',e=>{ if(!dragging) return; dragging=false;
-    if(!moved) setMapBearing(0); e.stopPropagation(); });
+    if(!moved){ const _b=window.mapBearing||0; setMapBearing(0); // V276: pil balik utara / masih terkunci
+      if(window.mapRotLocked&&Math.abs(_b)>0.01) pilBukaGembok(); // V278
+      else if(Math.abs(_b)>0.01) showStatus('🧭 Utara di atas lagi ✓','ok'); } e.stopPropagation(); });
   btn.addEventListener('click',e=>e.stopPropagation());
   btn.addEventListener('dblclick',e=>e.stopPropagation());
 })();
@@ -842,7 +881,7 @@ window.setMapBearing=setMapBearing;
   const el=document.getElementById('map'); if(!el) return;
   if(map.touchZoom) map.touchZoom.disable();
   map.options.zoomSnap=0; // V270: zoom pecahan, tidak loncat per level bulat
-  let lastAng=null,startDist=0,startZoom=0,wasDragging=true,zoomRaf=0,pendingZoom=null;
+  let lastAng=null,startDist=0,startZoom=0,wasDragging=true,zoomRaf=0,pendingZoom=null,totalPutar=0; // V278: totalPutar buat deteksi niat muter pas terkunci
   const angOf=t=>Math.atan2(t[1].clientY-t[0].clientY,t[1].clientX-t[0].clientX)*180/Math.PI;
   const distOf=t=>Math.hypot(t[1].clientX-t[0].clientX,t[1].clientY-t[0].clientY);
   const midPoint=t=>{
@@ -857,7 +896,7 @@ window.setMapBearing=setMapBearing;
   };
   el.addEventListener('touchstart',e=>{
     if(e.touches.length===2){ e.preventDefault();
-      lastAng=angOf(e.touches); startDist=distOf(e.touches); startZoom=map.getZoom();
+      lastAng=angOf(e.touches); startDist=distOf(e.touches); startZoom=map.getZoom(); totalPutar=0;
       wasDragging=map.dragging&&map.dragging.enabled();
       if(map.dragging) map.dragging.disable();
     } else lastAng=null;
@@ -868,7 +907,9 @@ window.setMapBearing=setMapBearing;
     const a=angOf(e.touches);
     if(lastAng!==null){
       let d=a-lastAng; if(d>180)d-=360; if(d<-180)d+=360;
-      if(Math.abs(d)>0.5) setMapBearing((window.mapBearing||0)-d);
+      totalPutar+=d; // V278
+      if(window.mapRotLocked){ if(Math.abs(totalPutar)>8) pilBukaGembok(); } // V278: cubit zoom biasa putarannya kecil, tidak ikut kena pil
+      else if(Math.abs(d)>0.5) setMapBearing((window.mapBearing||0)-d);
     }
     lastAng=a;
     const dist=distOf(e.touches);
@@ -1039,6 +1080,7 @@ let routeListSort = 'num-asc';
 function setRouteSort(mode){
   routeListSort = mode;
   const sel=document.getElementById('routeSortSelect'); if(sel) sel.value=mode;
+  showStatus('Urutan daftar rute: '+({'num-asc':'🔢 Angka kecil → besar','num-desc':'🔢 Angka besar → kecil','awal-asc':'🏁 Halte Awal A–Z','awal-desc':'🏁 Halte Awal Z–A','akhir-asc':'🎌 Halte Akhir A–Z','akhir-desc':'🎌 Halte Akhir Z–A'}[mode]||mode)+'.','ok'); // V276
   try{ renderRouteList(currentRouteFilter()); }catch(e){}
 }
 window.setRouteSort = setRouteSort;
@@ -1277,7 +1319,7 @@ function drawStops(targetRouteId = null) {
     if (targetStopIds && !targetStopIds.has(sid)) return;
     if (!targetStopIds && !visibleStopRoutes(st).length) return;
     
-    const marker = L.circleMarker([st.lat, st.lon], {
+    const marker = L.circleMarker([st.lat, st.lon], { className:'dot-tegak',
       // V103: tandai marker dgn ID halte - dipakai goToStop() untuk buka popup halte ini dari daftar halte di panel.
     });
     marker._stopId = sid;
@@ -1375,6 +1417,7 @@ function setStopSort(mode){
   const r = DATA.routes.find(x=>x.id===selectedRouteId); if(!r) return;
   const wrap = document.getElementById('infoStopListWrap'); if(wrap) wrap.innerHTML = routeStopListsHtml(r);
   const sel=document.getElementById('stopSortSelect'); if(sel) sel.value=mode;
+  showStatus('Urutan halte '+r.short+': '+({'order':'🔢 Urutan Halte (sesuai jalur)','asc':'🔤 Nama A–Z','desc':'🔤 Nama Z–A'}[mode]||mode)+'.','ok'); // V277
 }
 window.setStopSort = setStopSort;
 // V253: kotak cari + tombol clear daftar halte kotak kuning. List-nya di-render ulang tiap ketik,
@@ -1471,6 +1514,7 @@ function selectRoute(routeId, zoom = true) {
   if(tripState && tripState.tripLayers) tripState.tripLayers.clearLayers();
   if(!map.hasLayer(routesLayer)) map.addLayer(routesLayer);
   selectedRouteId = routeId;
+  { const _r276=DATA.routes.find(x=>x.id===routeId); if(_r276) showStatus('Menampilkan '+_r276.short+' saja — tap Bersihkan Peta buat semua rute lagi.','ok'); } // V276
   syncShowAllBtn();
   renderRouteList(currentRouteFilter());
   
@@ -1876,6 +1920,7 @@ function selectDirectionFromPanel(short, shapeIdx){
   document.querySelectorAll('.panel-dir-row').forEach(el=>{ el.classList.toggle('active', selectedShapeIdx!==null && Number(el.dataset.shapeIdx)===selectedShapeIdx); });
   // Status aktif baris di kotak kuning (legendanya sudah digambar ulang oleh drawRoutes).
   document.querySelectorAll('.panel-dir-row').forEach(el=>{ el.classList.toggle('active', selectedShapeIdx!==null && Number(el.dataset.shapeIdx)===selectedShapeIdx); });
+  showStatus(selectedShapeIdx===null?('Semua arah '+short+' ditampilkan lagi.'):('Satu arah '+short+' saja yang ditampilkan — tap lagi buat semua arah.'),'ok'); // V276
 }
 window.selectDirectionFromPanel = selectDirectionFromPanel;
 function toggleLegendSolo(short, shapeIdx){
@@ -1890,6 +1935,7 @@ function toggleLegendSolo(short, shapeIdx){
   // SINKRON ke kotak kuning: baris arah yang sama ikut ke-highlight + centang (CSS .active yang nyalain .panel-dir-check).
   // Pakai data-shape-idx, bukan posisi baris, biar cocok walau urutan shapeIdx-nya nggak 0,1,2...
   document.querySelectorAll('.panel-dir-row').forEach(el=>{ el.classList.toggle('active', selectedShapeIdx!==null && Number(el.dataset.shapeIdx)===selectedShapeIdx); });
+  showStatus(selectedShapeIdx===null?('Semua arah '+short+' ditampilkan lagi.'):('Satu arah '+short+' saja yang ditampilkan — tap lagi buat semua arah.'),'ok'); // V276
 }
 window.toggleLegendSolo = toggleLegendSolo;
 
@@ -1920,6 +1966,7 @@ function selectDirectionFromPopup(short, shapeIdx){
   map.closePopup();
   selectedShapeIdx = parseInt(shapeIdx);
   selectRoute(r.id);
+  showStatus('Satu arah '+short+' saja yang ditampilkan — tap Bersihkan Peta buat semua rute lagi.','ok'); // V276
 }
 window.selectRouteFromPopup = selectRouteFromPopup;
 window.selectDirectionFromPopup = selectDirectionFromPopup;
@@ -2136,11 +2183,11 @@ function drawTrip(idx){
   const fromSnap = snapByStop[r.fromStop.id] || r.fromStop;
   const toSnap = snapByStop[r.toStop.id] || r.toStop;
   // Titik naik/turun sekarang di titik yang ditempel ke jalan (bukan koordinat halte mentah yang melenceng)
-  L.circleMarker([fromSnap.lat,fromSnap.lon],{radius:8,fillColor:'#fff',color:'#00609C',weight:3,fillOpacity:1}).addTo(tripState.tripLayers).bindPopup('Naik: '+r.fromStop.name+'<br><span style="font-size:11px;color:#666">Titik ini sudah ditempel ke jalur di jalan.</span>');
-  L.circleMarker([toSnap.lat,toSnap.lon],{radius:8,fillColor:'#fff',color:'#b45309',weight:3,fillOpacity:1}).addTo(tripState.tripLayers).bindPopup('Turun: '+r.toStop.name+'<br><span style="font-size:11px;color:#666">Turun di halte ini. Garis putus-putus = dari titik halte ke titik turun di jalan.</span>');
+  L.circleMarker([fromSnap.lat,fromSnap.lon],{className:'dot-tegak',radius:8,fillColor:'#fff',color:'#00609C',weight:3,fillOpacity:1}).addTo(tripState.tripLayers).bindPopup('Naik: '+r.fromStop.name+'<br><span style="font-size:11px;color:#666">Titik ini sudah ditempel ke jalur di jalan.</span>');
+  L.circleMarker([toSnap.lat,toSnap.lon],{className:'dot-tegak',radius:8,fillColor:'#fff',color:'#b45309',weight:3,fillOpacity:1}).addTo(tripState.tripLayers).bindPopup('Turun: '+r.toStop.name+'<br><span style="font-size:11px;color:#666">Turun di halte ini. Garis putus-putus = dari titik halte ke titik turun di jalan.</span>');
   if(r.transit){
     const trSnap = snapByStop[r.transit.id] || r.transit;
-    L.circleMarker([trSnap.lat,trSnap.lon],{radius:9,fillColor:'#fde68a',color:'#b45309',weight:3,fillOpacity:1}).addTo(tripState.tripLayers).bindPopup('Transit: '+r.transit.name);
+    L.circleMarker([trSnap.lat,trSnap.lon],{className:'dot-tegak',radius:9,fillColor:'#fde68a',color:'#b45309',weight:3,fillOpacity:1}).addTo(tripState.tripLayers).bindPopup('Transit: '+r.transit.name);
   }
   // Walk: Dari -> titik naik (di jalan), titik turun (di jalan) -> Ke
   const fS = snapByStop[r.fromStop.id] || r.fromStop;
@@ -2235,7 +2282,7 @@ function useMyLocation(){
       map.setView([lat,lon],15);
       try{
         if(window._gpsMarker) map.removeLayer(window._gpsMarker);
-        window._gpsMarker = L.circleMarker([lat,lon], {radius:9, color:'#00609C', fillColor:'#00609C', fillOpacity:0.9}).addTo(map).bindPopup('📍 Lokasi Saya (GPS)');
+        window._gpsMarker = L.circleMarker([lat,lon], {className:'dot-tegak',radius:9, color:'#00609C', fillColor:'#00609C', fillOpacity:0.9}).addTo(map).bindPopup('📍 Lokasi Saya (GPS)');
       }catch(e){}
     };
     const onErr = err=>{
@@ -2531,12 +2578,14 @@ function findTripV2(seq){
     const list=best?[{res:best,title:filterTitle(),desc:filterDesc()}]:[];
     if(!list.length){
       resultEl.innerHTML='<b>Maaf, belum ketemu rute yang nyambung di mode ini.</b><br>Coba geser titik Dari/Ke lebih dekat ke jalan besar, atau ketik halte yang namanya kamu tahu.';
+      showStatus('Belum ketemu rute yang nyambung di mode ini. Coba geser titik Dari/Ke lebih dekat ke jalan besar.','warn'); // V276
       tripState.results=[]; tripState.tripOptions=[]; return;
     }
     tripState.results=list.map(o=>o.res);
     tripState.tripOptions=list; tripState.selectedTrip=0; tripState.allOptionsLoaded=false; tripState.optionStage=0; tripState.noMoreOptions=false;
     renderTripResultsV2(from,to,list,0);
     drawTripV2(0);
+    showStatus('Ketemu rute '+filterTitle()+' — total '+tripFare(best)+'. Lihat panel buat rincian & pilihan lain.','ok'); // V276
   }, 30);
 }
 /* V158 KOTAK-KOTAK: cari halte dalam radius pakai grid yg sama kayak walkNeighbors.
@@ -2565,7 +2614,7 @@ function nearbyStopsByGrid(lat,lon,maxKm,count){
    - cheap: Termurah, fareMode=true -> mesin ngikutin aturan tarif tripFare: gratis 0, Rp 3.500 dihitung
      SEKALI (1x tap berlaku transit) via ingatan "udah bayar", premium masing-masing dihitung sendiri. */
 let tripFilter='best';
-function setTripFilter(v){ tripFilter=v||'best'; }
+function setTripFilter(v){ tripFilter=v||'best'; showStatus('Filter: '+filterTitle()+' — pencet Cari Rute lagi buat hasil barunya.','ok'); } // V276
 function filterOpts(){
   if(tripFilter==='transfer') return {walkW:2, boardCost:2, alightCost:3, fareMode:false};
   if(tripFilter==='walk') return {walkW:8, boardCost:0.2, alightCost:0.2, fareMode:false};
@@ -3360,8 +3409,8 @@ function drawTripV2(idx){
       }
       // Marker naik / turun / transit
       const fs=DATA.stops[leg.fromStopId], ts=DATA.stops[leg.toStopId];
-      if(fs) L.circleMarker([fs.lat,fs.lon],{radius:7,fillColor:'#fff',color:'#00609C',weight:3,fillOpacity:1}).addTo(tripState.tripLayers).bindPopup(stopPopupHtml(leg.fromStopId,'<div style="font-size:12px;margin-bottom:4px">🔵 <b>Naik '+leg.route+' arah '+(leg.headsign||'')+'</b></div>'), { maxHeight: 420, offset: L.point(0, 14), autoPanPadding: L.point(20, 90) });
-      if(ts) L.circleMarker([ts.lat,ts.lon],{radius:7,fillColor:'#fff',color:'#b45309',weight:3,fillOpacity:1}).addTo(tripState.tripLayers).bindPopup(stopPopupHtml(leg.toStopId,'<div style="font-size:12px;margin-bottom:4px">🟠 <b>Turun '+leg.route+'</b></div>'), { maxHeight: 420, offset: L.point(0, 14), autoPanPadding: L.point(20, 90) });
+      if(fs) L.circleMarker([fs.lat,fs.lon],{className:'dot-tegak',radius:7,fillColor:'#fff',color:'#00609C',weight:3,fillOpacity:1}).addTo(tripState.tripLayers).bindPopup(stopPopupHtml(leg.fromStopId,'<div style="font-size:12px;margin-bottom:4px">🔵 <b>Naik '+leg.route+' arah '+(leg.headsign||'')+'</b></div>'), { maxHeight: 420, offset: L.point(0, 14), autoPanPadding: L.point(20, 90) });
+      if(ts) L.circleMarker([ts.lat,ts.lon],{className:'dot-tegak',radius:7,fillColor:'#fff',color:'#b45309',weight:3,fillOpacity:1}).addTo(tripState.tripLayers).bindPopup(stopPopupHtml(leg.toStopId,'<div style="font-size:12px;margin-bottom:4px">🟠 <b>Turun '+leg.route+'</b></div>'), { maxHeight: 420, offset: L.point(0, 14), autoPanPadding: L.point(20, 90) });
     }
   });
   // V164: pin Dari/Ke jadi dot 36px yg TEPAT di titik (tengah dot = titik) + di atas semua.
@@ -3433,8 +3482,67 @@ function parseCoordInput(q){
   const fmt=n=>n.toFixed(7).replace('.',',');
   return {label:'Koordinat '+fmt(lat)+', '+fmt(lon), lat:lat, lon:lon};
 }
+
+// V279: Plus Code (Open Location Code) Google, mis. RVFQ+C3V atau 6FRVRVFQ+C3V
+const OLC_ALPHABET='23456789CFGHJMPQRVWX';
+function olcDecode(code){
+  code=code.toUpperCase().replace(/0+$/,'');
+  const clean=code.replace('+','');
+  if(clean.length<2||[...clean].some(c=>!OLC_ALPHABET.includes(c))) return null;
+  let lat=-90, lon=-180;
+  const pairRes=[20,1,0.05,0.0025,0.000125];
+  const pairCount=Math.min(5,Math.floor(clean.length/2));
+  for(let i=0;i<pairCount;i++){
+    lat+=OLC_ALPHABET.indexOf(clean[2*i])*pairRes[i];
+    lon+=OLC_ALPHABET.indexOf(clean[2*i+1])*pairRes[i];
+  }
+  let latRes=pairRes[pairCount-1], lonRes=pairRes[pairCount-1];
+  for(let i=10;i<clean.length;i++){ // grid 5 baris x 4 kolom
+    const v=OLC_ALPHABET.indexOf(clean[i]);
+    latRes/=5; lonRes/=4;
+    lat+=Math.floor(v/4)*latRes;
+    lon+=(v%4)*lonRes;
+  }
+  return {lat:lat+latRes/2, lon:lon+lonRes/2};
+}
+function olcEncodePrefix(lat,lon,len){
+  let la=lat+90, lo=lon+180, out='';
+  const pairRes=[20,1,0.05,0.0025,0.000125];
+  for(let i=0;i<5&&out.length<len;i++){
+    const dLat=Math.min(19,Math.floor(la/pairRes[i])); la-=dLat*pairRes[i];
+    const dLon=Math.min(19,Math.floor(lo/pairRes[i])); lo-=dLon*pairRes[i];
+    out+=OLC_ALPHABET[dLat]+OLC_ALPHABET[dLon];
+  }
+  return out.slice(0,len);
+}
+function parsePlusCodeInput(q){
+  const m=String(q||'').toUpperCase().match(/\b([23456789CFGHJMPQRVWX]{2,8})\+([23456789CFGHJMPQRVWX]{2,})\b/);
+  if(!m) return null;
+  const before=m[1], after=m[2];
+  let full=null;
+  if(before.length>=8) full=before.slice(0,8)+'+'+after;
+  else{
+    if(before.length%2!==0) return null;
+    // kode pendek: lengkapi pakai titik acuan tengah Jakarta
+    const refLat=-6.2088, refLon=106.8456;
+    const padding=8-before.length;
+    const resolution=Math.pow(20,2-(padding/2));
+    full=olcEncodePrefix(refLat,refLon,padding)+before+'+'+after;
+    const dec=olcDecode(full); if(!dec) return null;
+    // geser 1 kotak kalau hasil tebakan prefix meleset dari acuan
+    if(refLat-dec.lat>resolution/2) dec.lat+=resolution;
+    else if(dec.lat-refLat>resolution/2) dec.lat-=resolution;
+    if(refLon-dec.lon>resolution/2) dec.lon+=resolution;
+    else if(dec.lon-refLon>resolution/2) dec.lon-=resolution;
+    const fmt=n=>n.toFixed(7).replace('.',',');
+    return {label:'Plus Code '+before+'+'+after+' ('+fmt(dec.lat)+', '+fmt(dec.lon)+')', lat:dec.lat, lon:dec.lon};
+  }
+  const dec=olcDecode(full); if(!dec) return null;
+  const fmt=n=>n.toFixed(7).replace('.',',');
+  return {label:'Plus Code '+before+'+'+after+' ('+fmt(dec.lat)+', '+fmt(dec.lon)+')', lat:dec.lat, lon:dec.lon};
+}
 async function fetchGeo(q){
-  const _coord=parseCoordInput(q); if(_coord) return [_coord];
+  const _coord=parseCoordInput(q)||parsePlusCodeInput(q); if(_coord) return [_coord]; // V279: Plus Code juga
   const bbox='106.6,-6.4,107.1,-5.9'; // Jakarta & sekitarnya
   try{
     const r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=5&lang=en&bbox='+bbox);
@@ -3477,7 +3585,7 @@ let geoPickMarker=null; // V232: pin untuk lokasi yg dipilih dari sugesti Dari/K
 // V241: ikon pin warna. Dari=hijau, Ke=merah, sisanya (Tersimpan/Favorit/Cari Jalan)=biru.
 // Tombol hapus di popup manggil removePickedPin(slot) yg udah ada dari V239.
 function pinIcon(color){
-  return L.divIcon({className:'', html:'<div class="pin-wrap" style="background:'+color+'"><span></span></div>', iconSize:[30,30], iconAnchor:[15,28], popupAnchor:[0,-28]});
+  return L.divIcon({className:'', html:'<div class="pin-tegak"><div class="pin-wrap" style="background:'+color+'"><span></span></div></div>', iconSize:[30,30], iconAnchor:[15,28], popupAnchor:[0,-28]});
 }
 function showPickedOnMap(lat,lon,label,slot){
   // V232: klik sugesti (Dari/Ke, input Tersimpan, ⭐ di Dari/Ke) -> tampilkan di peta,
@@ -3507,7 +3615,7 @@ function showPickedOnMap(lat,lon,label,slot){
     const oldMk=window._geoPickMarkers[key];
     if(oldMk){ try{ map.removeLayer(oldMk); }catch(e){} }
     const _pinColor = key==='from' ? '#16a34a' : key==='to' ? '#dc2626' : '#2563eb'; // V241: Dari hijau, Ke merah, sisanya biru
-    const _popHtml = '<b>'+String(label||'Lokasi').replace(/</g,'&lt;')+'</b><br><button class="pin-del-btn" onclick="removePickedPin(\''+key+'\')">\uD83D\uDDD1\uFE0F Hapus pin</button>'; // V241: tombol hapus pin di popup
+    const _popHtml = '<b>'+String(label||'Lokasi').replace(/</g,'&lt;')+'</b><br><button class="pin-del-btn" onclick="removePickedPin(\''+key+'\',true)">\uD83D\uDDD1\uFE0F Hapus pin</button>'; // V241: tombol hapus pin di popup
     const mk=L.marker([lat,lon],{icon:pinIcon(_pinColor)}).addTo(map).bindPopup(_popHtml);
     window._geoPickMarkers[key]=mk;
     window._geoPickSeq=(window._geoPickSeq||0)+1; // V240: cap waktu pin, buat ngenalin panggilan basi
@@ -3522,12 +3630,13 @@ function showPickedOnMap(lat,lon,label,slot){
 // V239: 1 pintu hapus pin biar seragam di semua tempat.
 // Sebelumnya: clear Dari/Ke, clear Tersimpan, & Bersihkan Peta GA PERNAH nyentuh pin-pin ini,
 // jadi pin nyangkut di peta walau kotaknya udah kosong. Sekarang semua clear lewat sini.
-function removePickedPin(slot){
+function removePickedPin(slot,fromUser){ // V276: fromUser=true cuma dari tombol Hapus pin di popup
   try{
-    if(slot==='search'){ if(geoSearchMarker){ map.removeLayer(geoSearchMarker); geoSearchMarker=null; } return; }
+    if(slot==='search'){ if(geoSearchMarker){ map.removeLayer(geoSearchMarker); geoSearchMarker=null; if(fromUser) showStatus('Pin dihapus.','ok'); } return; } // V276
     const key=(slot==='from'||slot==='to')?slot:'other';
     if(window._geoPickMarkers && window._geoPickMarkers[key]){ try{ map.removeLayer(window._geoPickMarkers[key]); }catch(e){} window._geoPickMarkers[key]=null; }
     if(geoPickMarker && window._geoPickMarkers && geoPickMarker===window._geoPickMarkers[key]) geoPickMarker=null;
+    if(fromUser) showStatus('Pin dihapus.','ok'); // V276
   }catch(e){}
 }
 function removeAllPickedPins(){
@@ -3590,7 +3699,7 @@ function pickGeoSearch(i){
   // Sebelumnya geoSearchMarker & pin 'other' hidup sendiri-sendiri, jadi 2 pin biru numpuk
   // dan pin merah-hijau ga hilang pas cari jalan di Cari Jalan.
   if(typeof removePickedPin==='function'){ removePickedPin('from'); removePickedPin('to'); removePickedPin('other'); }
-  geoSearchMarker=L.marker([it.lat,it.lon],{icon:pinIcon('#2563eb')}).addTo(map).bindPopup(_popHtml+'<br><button class="pin-del-btn" onclick="removePickedPin(\'search\')">\uD83D\uDDD1\uFE0F Hapus pin</button>'); // V241: pin Cari Jalan biru + tombol hapus di popup
+  geoSearchMarker=L.marker([it.lat,it.lon],{icon:pinIcon('#2563eb')}).addTo(map).bindPopup(_popHtml+'<br><button class="pin-del-btn" onclick="removePickedPin(\'search\',true)">\uD83D\uDDD1\uFE0F Hapus pin</button>'); // V241: pin Cari Jalan biru + tombol hapus di popup
   setTimeout(()=>{ try{ if(geoSearchMarker) geoSearchMarker.openPopup(); }catch(e){} },400);
   try{ map.invalidateSize(); }catch(e){}
   map.setView([it.lat,it.lon],16,{animate:false});
@@ -3660,7 +3769,7 @@ document.getElementById('searchBox').addEventListener('input', (e)=>{
     // karena halte bisa dicari kapan pun. Photon tetap dilewati untuk kode JAK / angka murni.
     const stops=searchStopsLocal(q);
     let items=stops;
-    if(!/jak/i.test(q) && !/^\d+$/.test(q)){
+    if(parseCoordInput(q)||parsePlusCodeInput(q)||(!/jak/i.test(q) && !/^\d+$/.test(q))){ // V280: koordinat/Plus Code selalu lewat, kata Jakarta di belakangnya jangan ikut kesaring
       const geo=await fetchGeo(q);
       items=stops.concat(geo);
     }
@@ -3718,8 +3827,8 @@ function onGeoInput(field){
     renderGeo(field,items,q);
   },500);
 }
-function clearFrom(){ tripState.from=null; const e=document.getElementById('fromInput'); if(e) e.value=''; hideGeo('from'); removePickedPin('from'); } // V239: clear Dari hapus pin Dari
-function clearTo(){ tripState.to=null; const e=document.getElementById('toInput'); if(e) e.value=''; hideGeo('to'); removePickedPin('to'); } // V239: clear Ke hapus pin Ke
+function clearFrom(){ tripState.from=null; const e=document.getElementById('fromInput'); if(e) e.value=''; hideGeo('from'); removePickedPin('from'); showStatus('Dari dikosongkan.','ok'); } // V276 // V239: clear Dari hapus pin Dari
+function clearTo(){ tripState.to=null; const e=document.getElementById('toInput'); if(e) e.value=''; hideGeo('to'); removePickedPin('to'); showStatus('Ke dikosongkan.','ok'); } // V276 // V239: clear Ke hapus pin Ke
 // Wrapper Cari Rute: kalau ketikan bukan halte & belum pernah dipick, ambil hasil geocoding pertama lalu cari rute
 /* V155 Opsi D: timer jalan + tombol Batal buat Cari Rute.
    Masalah sebelumnya: pas dipencet, kotak hasil cuma diam tanpa tulisan apa-apa,
@@ -3849,7 +3958,7 @@ function autoLocateSilent(){
         map.setView([lat,lon],15);
         try{
           if(window._gpsMarker) map.removeLayer(window._gpsMarker);
-          window._gpsMarker = L.circleMarker([lat,lon], {radius:9, color:'#00609C', fillColor:'#00609C', fillOpacity:0.9}).addTo(map).bindPopup('📍 Lokasi Saya (GPS)');
+          window._gpsMarker = L.circleMarker([lat,lon], {className:'dot-tegak',radius:9, color:'#00609C', fillColor:'#00609C', fillOpacity:0.9}).addTo(map).bindPopup('📍 Lokasi Saya (GPS)');
         }catch(e){}
       }catch(e){}
     }, ()=>{ /* GPS gagal / ditolak: diam, jangan ganggu halaman */ },
@@ -3911,7 +4020,7 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
     <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V273</span></p>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V280</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
     <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>19 Des 2026</strong></p>
