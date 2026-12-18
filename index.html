@@ -148,7 +148,7 @@
   .leaflet-bottom.leaflet-right{bottom:46px !important}
   .leaflet-control-zoom{margin-left:0 !important;margin-top:0 !important;margin-bottom:0 !important;box-shadow:0 1px 6px rgba(0,0,0,.3) !important}
   .leaflet-control-zoom a{width:36px !important;height:36px !important;line-height:36px !important;font-size:22px !important}
-  .legend-dir{position:absolute;right:10px;top:54px;bottom:auto;left:auto;z-index:1000;background:rgba(255,255,255,.95);padding:6px 8px;border-radius:10px;font-size:11px;line-height:1.5;box-shadow:0 1px 6px rgba(0,0,0,.25);display:none;max-width:min(92vw,430px)} #dirLegend{transition:top .25s ease} /* V193: legenda turun di bawah dropdown Pengaturan (bawah dropdown ~240px) */ #dirLegend.legend-shifted{top:280px}
+  .legend-dir{position:absolute;right:10px;top:172px;bottom:auto;left:auto;z-index:1000;background:rgba(255,255,255,.95);padding:6px 8px;border-radius:10px;font-size:11px;line-height:1.5;box-shadow:0 1px 6px rgba(0,0,0,.25);display:none;max-width:min(92vw,430px)} #dirLegend{transition:top .25s ease} /* V193: legenda turun di bawah dropdown Pengaturan (bawah dropdown ~240px) */ #dirLegend.legend-shifted{top:172px}
   .legend-head{display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:pointer}
   .legend-head b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .legend-head button{border:1px solid #ccc;background:#fff;border-radius:6px;padding:0 6px;cursor:pointer;font-weight:700;line-height:1.4}
@@ -252,6 +252,24 @@
 .leaflet-bottom.leaflet-right{position:fixed !important;bottom:82px !important;right:10px !important;z-index:1000 !important}
 .leaflet-control-zoom a{width:38px !important;height:38px !important;line-height:38px !important;font-size:22px !important}
 #btnMyLocMap{position:fixed !important;right:10px !important;bottom:38px !important;left:auto !important;top:auto !important;z-index:2000 !important}
+  /* V258: kompas dipindah ke kanan di bawah Pengaturan (di kiri ketumpuk Buka Panel/Bersihkan Peta saat panel diminimize), legenda arah selalu di bawah kompas termasuk saat panel Pengaturan terbuka. Putar peta pakai 2 jari di HP, lepas dekat utara nempel lurus; arah tombol/seret kompas dibetulkan biar searah jarum jam sesuai ikon/jari. Badge V257 -> V258, tanggal info tetap 18 Des 2026.
+   V257: peta bisa diputar + kompas mata angin. Yang diputar pane isinya saja,
+     tombol/kontrol tetap tegak. Skala dinaikkan seperlunya biar sudut layar tidak kosong. */
+  #map .leaflet-pane{transform-origin:var(--map-cx,50%) var(--map-cy,50%)}
+  #map.map-rotated .leaflet-pane{transform:rotate(var(--map-bearing,0deg)) scale(var(--map-rot-scale,1))}
+  #compassWrap{display:flex;flex-direction:column;align-items:center;gap:2px}
+  #compassBtn{width:52px;height:52px;border-radius:50%;border:1px solid #ccc;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:grab;padding:0;touch-action:none;position:relative}
+  #compassBtn:active{cursor:grabbing}
+  #compassDial{position:absolute;inset:0;pointer-events:none}
+  #compassDial span{position:absolute;left:50%;top:50%;font-size:10px;font-weight:800;line-height:1}
+  #compassDial .cN{color:#dc2626;transform:translate(-50%,-50%) translateY(-18px)}
+  #compassDial .cE{color:#555;transform:translate(-50%,-50%) translateX(18px)}
+  #compassDial .cS{color:#555;transform:translate(-50%,-50%) translateY(18px)}
+  #compassDial .cW{color:#555;transform:translate(-50%,-50%) translateX(-18px)}
+  #compassDial .cArrow{color:#dc2626;font-size:13px;transform:translate(-50%,-50%) translateY(-8px)}
+  #compassDeg{background:rgba(255,255,255,.95);border:1px solid #ccc;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:700;color:#00609C;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  .compass-turn{display:flex;gap:4px}
+  .compass-turn button{width:38px;height:38px;min-width:38px;padding:0;border:1px solid #ccc;background:rgba(255,255,255,.95);border-radius:6px;cursor:pointer;font-size:17px;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 </style>
 
 <style id="v86-fix">
@@ -513,8 +531,9 @@
 .leaflet-bottom.leaflet-right{ position:fixed !important; bottom:96px !important; right:10px !important; top:auto !important; left:auto !important; z-index:1200 !important; }
 html, body{ overflow-x:hidden !important; }
 </style>
-<style id="v256-fix">
-/* V256: di hasil Cari Rute, teks Naik + nama halte naik berwarna hijau, teks turun + nama halte turun berwarna merah, di setiap leg. Badge V255 -> V256, tanggal info tetap 18 Des 2026.
+<style id="v258-fix">
+/* V257: peta bisa diputar (tombol putar 15 derajat, atau seret kompasnya) + kompas mata angin U/T/S/B yang ikut berputar dan label arah yang sedang di atas; tap kompas balik ke utara. Klik/geser saat miring dibalik putarannya biar tetap kena halte/pin yang ditap. Badge V256 -> V257, tanggal info tetap 18 Des 2026.
+   V256: di hasil Cari Rute, teks Naik + nama halte naik berwarna hijau, teks turun + nama halte turun berwarna merah, di setiap leg. Badge V255 -> V256, tanggal info tetap 18 Des 2026.
    V255: tarif dihitung per sesi tap: transit di halte/kompleks yang sama tidak bayar lagi, keluar lalu masuk halte lain bayar Rp 3.500 lagi (contoh 6 Simpang Ragunan -> jalan -> 6N Masjid Ar-Raudhah = 2x tap Rp 7.000), dan mesin pencari ikut menghindari tap ulang (mode Termurah paling keras). Ditambah estimasi waktu perjalanan per leg + total rentang di judul opsi. Badge V254 -> V255, tanggal info tetap 18 Des 2026.
    V254: (1) Ganti nomor di hasil Cari Rute diperbaiki sesudah audit semua 7.875 halte: 536 halte namanya dobel beda ID (jalur terminal dll) dan 537 pasangan halte-nomor ada di daftar Dilalui Rute tapi tidak di urutan arah gtfs. Sekarang halte dianggap sama walau beda ID/jalur (nama sama, jarak <=300m), dan nomor lain dari halte NAIK yang searah tetap ditampilkan walau tidak sampai halte turun leg itu (misal 4/4D/B25 di Pasar Rumput untuk leg 6M ke Blok M) — kalau dipilih, sisa perjalanan dicari ulang wajib lewat nomor itu. (2) Kotak kuning detail rute dari Daftar Rute dapat tombol minimize/maximize 38x38 di kanan judul Aktif, reset terbuka tiap ganti rute. Badge V253 -> V254, tanggal info tetap 18 Des 2026.
    V253: kotak kuning (detail rute) ditambah kotak cari halte + tombol clear ✕ 38x38 di atas droplist Urutkan daftar halte, rata kanan dengan droplistnya. Cari berdasarkan nama halte / nomor lain yang juga lewat / ID halte; arah yang tidak ada hasil disembunyikan, nomor urut asli halte dipertahankan, dan kata cari reset tiap ganti rute. Badge V252 -> V253, tanggal info tetap 18 Des 2026.
@@ -546,14 +565,14 @@ html, body{ overflow-x:hidden !important; }
   #tripResult{max-height:46vh !important;min-height:220px}
 }
 </style>
-<style id="v256-fix">
+<style id="v258-fix">
 /* V241: pin warna sendiri (ikon bawaan Leaflet cuma ada biru).
    Bentuk pin: kotak dibulatin 3 sisi + diputer -45deg, titiknya di bawah. */
 .pin-wrap{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
 .pin-wrap span{width:12px;height:12px;background:#fff;border-radius:50%;display:block}
 .pin-del-btn{margin-top:6px;padding:5px 10px;font-size:12px;font-weight:700;background:#fff;color:#b91c1c;border:1.5px solid #dc2626;border-radius:6px;cursor:pointer}
 </style>
-<style id="v256-fix">
+<style id="v258-fix">
 /* V246: baris kotak "Mau nomor lain?" & "Jangan pakai nomor ini" — polanya SAMA PERSIS dgn
    baris cari Daftar Rute (.route-search-row): input flex:1 tinggi 38px + tombol tinggi 38px, gap 6px.
    Tombol ✕ clear 38x38, seragam sama tombol ✕ clear yg lain (Daftar Rute, Dari/Ke).
@@ -567,13 +586,13 @@ html, body{ overflow-x:hidden !important; }
 .byroute-row button{flex:0 0 auto;height:38px;box-sizing:border-box;padding:0 14px;margin:0;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer;font-size:13px}
 .byroute-row button.clear-mini{width:38px;padding:0;display:flex;align-items:center;justify-content:center;font-weight:700}
 </style>
-<style id="v256-fix">
+<style id="v258-fix">
 /* V247: tombol ✕ hapus per opsi hasil rute — 38x38, seragam sama tombol ✕ clear yg lain
    (Daftar Rute, Dari/Ke, kotak Mau nomor lain? / Jangan pakai nomor ini). Teks merah biar
    jelas ini tombol hapus, bukan tombol pilih. */
 .trip-opt-del{flex:0 0 auto;width:38px;height:38px;box-sizing:border-box;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer;font-size:13px;font-weight:700;color:#b91c1c}
 </style>
-<style id="v256-fix">
+<style id="v258-fix">
 /* V249: nomor lain di tiap halte pada daftar rute terpilih. */
 .info-stop-main{flex:1;min-width:0}
 .info-stop-others{display:block;margin-top:2px;line-height:1.7}
@@ -585,7 +604,7 @@ html, body{ overflow-x:hidden !important; }
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V256</span></h1>
+    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V258</span></h1>
     <p id="statsText">Memuat data GTFS...</p>
     <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
     <button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS">ℹ️</button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
@@ -637,7 +656,7 @@ html, body{ overflow-x:hidden !important; }
 
 <!-- V167: pembatas panel-peta, bisa digeser. Tombol tengah = % panel, tap = reset ke semula. -->
 <div id="splitter" title="Geser untuk atur besar panel vs peta"><button id="splitterBtn" title="Tap untuk reset ke semula">48%</button></div>
-<div id="map"><button id="btnMyLocMap" onclick="event.stopPropagation();goToMyLocation()" title="Lokasi saya - pusatkan peta ke posisimu">◎</button><button id="btnFloatClear" onclick="event.stopPropagation();clearTrip()" title="Bersihkan peta: tutup popup, buang hasil rute & tampilkan semua rute lagi">🧹 Bersihkan Peta</button><div id="mapSettingsWrap"><button id="btnMapSettings" title="Pengaturan peta: jenis peta, mode, rute, halte">⚙️ Pengaturan ▾</button><div id="mapSettingsPanel"><div class="mset-row"><span>Peta</span><select id="basemapSelect" title="Pilih penyedia peta"><option value="0">🗺️ OpenStreetMap</option><option value="1">🗺️ Stadia OSM Bright</option><option value="2">🗺️ Esri Street</option><option value="3">🛰️ Esri Satelit</option></select></div><div class="mset-row"><span>Mode</span><select id="modeSelect" onchange="setAppMode(this.value)" title="Pilih mode layanan"><option value="micro" selected>🚌 Mikrotrans saja</option><option value="full">🌐 Semua Layanan</option></select></div><div class="mset-row"><span>Rute</span><select id="routeVisSelect" onchange="onRouteVisChange(this.value)" title="Tampilkan / sembunyikan garis rute"><option value="show" selected>👁️ Ditampilkan</option><option value="hide">🙈 Disembunyikan</option></select></div><div class="mset-row"><span>Halte</span><select id="stopsVisSelect" onchange="onStopsVisChange(this.value)" title="Tampilkan / sembunyikan halte"><option value="hide" selected>🙈 Disembunyikan</option><option value="show">🚏 Ditampilkan</option></select></div></div></div><div id="dirLegend" class="legend-dir"></div><div id="mapStatus"></div></div>
+<div id="map"><button id="btnMyLocMap" onclick="event.stopPropagation();goToMyLocation()" title="Lokasi saya - pusatkan peta ke posisimu">◎</button><button id="btnFloatClear" onclick="event.stopPropagation();clearTrip()" title="Bersihkan peta: tutup popup, buang hasil rute & tampilkan semua rute lagi">🧹 Bersihkan Peta</button><div id="mapSettingsWrap"><button id="btnMapSettings" title="Pengaturan peta: jenis peta, mode, rute, halte">⚙️ Pengaturan ▾</button><div id="mapSettingsPanel"><div class="mset-row"><span>Peta</span><select id="basemapSelect" title="Pilih penyedia peta"><option value="0">🗺️ OpenStreetMap</option><option value="1">🗺️ Stadia OSM Bright</option><option value="2">🗺️ Esri Street</option><option value="3">🛰️ Esri Satelit</option></select></div><div class="mset-row"><span>Mode</span><select id="modeSelect" onchange="setAppMode(this.value)" title="Pilih mode layanan"><option value="micro" selected>🚌 Mikrotrans saja</option><option value="full">🌐 Semua Layanan</option></select></div><div class="mset-row"><span>Rute</span><select id="routeVisSelect" onchange="onRouteVisChange(this.value)" title="Tampilkan / sembunyikan garis rute"><option value="show" selected>👁️ Ditampilkan</option><option value="hide">🙈 Disembunyikan</option></select></div><div class="mset-row"><span>Halte</span><select id="stopsVisSelect" onchange="onStopsVisChange(this.value)" title="Tampilkan / sembunyikan halte"><option value="hide" selected>🙈 Disembunyikan</option><option value="show">🚏 Ditampilkan</option></select></div></div><div id="compassWrap"><button id="compassBtn" title="Kompas: seret memutar untuk memutar peta, tap untuk balik ke utara"><span id="compassDial"><span class="cN">U</span><span class="cArrow">▲</span><span class="cE">T</span><span class="cS">S</span><span class="cW">B</span></span></button><div id="compassDeg">Utara di atas</div><div class="compass-turn"><button onclick="event.stopPropagation();turnMap(15)" title="Putar peta 15 derajat ke kiri">⟲</button><button onclick="event.stopPropagation();turnMap(-15)" title="Putar peta 15 derajat ke kanan">⟳</button></div></div></div><div id="dirLegend" class="legend-dir"></div><div id="mapStatus"></div></div>
 
 <script>
 const CALENDAR = {
@@ -682,7 +701,91 @@ const DATA = {"routes":[{"id":"JAK.01","short":"JAK.01","long":"Tanjung Priok - 
 
 const map = L.map('map', { zoomControl: false }).setView([-6.2088, 106.8456], 11);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
-map.attributionControl.setPosition('bottomleft'); // V85: tulisan Leaflet ke kiri bawah, biar tidak nyelip di antara zoom & tombol lokasi // zoom di kiri ATAS peta: tidak lagi kepotong di bawah layar HP
+map.attributionControl.setPosition('bottomleft');
+// V257: PUTAR PETA + KOMPAS. Bearing = arah mata angin yang menghadap ke atas layar.
+// Isi peta diputar berlawanan jarum jam sebesar bearing (bearing 90 = timur di atas),
+// kompasnya ikut berputar supaya U/T/S/B tetap menunjuk arah sebenarnya.
+window.mapBearing=0;
+function mapRotScale(deg){
+  const el=document.getElementById('map'), w=el.clientWidth||1, h=el.clientHeight||1;
+  const a=Math.abs(deg)*Math.PI/180, c=Math.abs(Math.cos(a)), s=Math.abs(Math.sin(a));
+  return Math.max(c+(h/w)*s, c+(w/h)*s);
+}
+function syncMapRotationOrigin(){
+  const el=document.getElementById('map'); if(!el) return;
+  const pos=map._getMapPanePos ? map._getMapPanePos() : {x:0,y:0};
+  el.style.setProperty('--map-cx',(el.clientWidth/2-pos.x)+'px');
+  el.style.setProperty('--map-cy',(el.clientHeight/2-pos.y)+'px');
+}
+function setMapBearing(deg){
+  deg=((deg%360)+360)%360; if(deg>180) deg-=360;
+  window.mapBearing=deg;
+  const el=document.getElementById('map');
+  el.classList.toggle('map-rotated',Math.abs(deg)>0.01);
+  el.style.setProperty('--map-bearing',(-deg)+'deg');
+  el.style.setProperty('--map-rot-scale',mapRotScale(deg).toFixed(3));
+  syncMapRotationOrigin();
+  const dial=document.getElementById('compassDial');
+  if(dial) dial.style.transform='rotate('+(-deg)+'deg)';
+  const names=['Utara','Timur Laut','Timur','Tenggara','Selatan','Barat Daya','Barat','Barat Laut'];
+  const label=document.getElementById('compassDeg');
+  if(label) label.textContent=Math.abs(deg)<0.01?'Utara di atas':names[Math.round(((deg%360)+360)%360/45)%8]+' di atas · '+Math.round(((deg%360)+360)%360)+'°';
+}
+window.setMapBearing=setMapBearing;
+function turnMap(delta){ setMapBearing((window.mapBearing||0)+delta); }
+window.turnMap=turnMap;
+map.on('move zoom resize',syncMapRotationOrigin);
+// Klik/geser saat peta miring: posisi mouse dibalik putarannya dulu sebelum dikasih ke Leaflet,
+// biar halte/pin yang ke-tap tetap yang persis di bawah jari/kursor.
+(function(){
+  const orig=L.DomEvent.getMousePosition;
+  L.DomEvent.getMousePosition=function(e,container){
+    const p=orig.call(this,e,container);
+    const deg=window.mapBearing||0;
+    if(!deg||!container||container.id!=='map') return p;
+    const a=deg*Math.PI/180, scale=mapRotScale(deg);
+    const cx=container.clientWidth/2, cy=container.clientHeight/2;
+    const dx=(p.x-cx)/scale, dy=(p.y-cy)/scale;
+    return L.point(cx+dx*Math.cos(a)-dy*Math.sin(a), cy+dx*Math.sin(a)+dy*Math.cos(a));
+  };
+})();
+// Seret kompas memutar peta; tap (tanpa seret) balik ke utara.
+(function(){
+  const btn=document.getElementById('compassBtn'); if(!btn) return;
+  let dragging=false,moved=false,startAng=0,startBearing=0;
+  const angOf=e=>{ const r=btn.getBoundingClientRect();
+    return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI; };
+  btn.addEventListener('pointerdown',e=>{ dragging=true;moved=false;startAng=angOf(e);startBearing=window.mapBearing||0;
+    try{btn.setPointerCapture(e.pointerId);}catch(err){} e.stopPropagation(); });
+  btn.addEventListener('pointermove',e=>{ if(!dragging) return;
+    const d=angOf(e)-startAng; if(Math.abs(d)>3) moved=true;
+    if(moved) setMapBearing(startBearing-d); e.stopPropagation(); });
+  btn.addEventListener('pointerup',e=>{ if(!dragging) return; dragging=false;
+    if(!moved) setMapBearing(0); e.stopPropagation(); });
+  btn.addEventListener('click',e=>e.stopPropagation());
+  btn.addEventListener('dblclick',e=>e.stopPropagation());
+})();
+// V258: PUTAR PAKAI 2 JARI di HP. Sudut garis antar 2 jari dilacak; petanya ikut berputar
+// searah putaran jari, barengan dengan cubit-zoom bawaan Leaflet. Lepas jari dekat utara = nempel lurus.
+(function(){
+  const el=document.getElementById('map'); if(!el) return;
+  let lastAng=null;
+  const angOf=t=>Math.atan2(t[1].clientY-t[0].clientY,t[1].clientX-t[0].clientX)*180/Math.PI;
+  el.addEventListener('touchstart',e=>{ lastAng=(e.touches.length===2)?angOf(e.touches):null; },{passive:true});
+  el.addEventListener('touchmove',e=>{
+    if(e.touches.length!==2){ lastAng=null; return; }
+    const a=angOf(e.touches);
+    if(lastAng!==null){
+      let d=a-lastAng; if(d>180)d-=360; if(d<-180)d+=360;
+      if(Math.abs(d)>0.5) setMapBearing((window.mapBearing||0)-d);
+    }
+    lastAng=a;
+  },{passive:true});
+  const end=e=>{ if(e.touches.length<2){ lastAng=null;
+    const b=window.mapBearing||0; if(Math.abs(b)<4&&b!==0) setMapBearing(0); } };
+  el.addEventListener('touchend',end,{passive:true});
+  el.addEventListener('touchcancel',end,{passive:true});
+})(); // V85: tulisan Leaflet ke kiri bawah, biar tidak nyelip di antara zoom & tombol lokasi // zoom di kiri ATAS peta: tidak lagi kepotong di bawah layar HP
 // TANPA API KEY - 5 provider gratis, otomatis pindah kalau satu gagal (penyebab blank di HP Android)
 // V24: CARTO sempat dihapus (sering gagal di HP), balik lagi di V78 atas permintaan user. V70: OSM balik default. Blacklist: OSM Humanitarian, OpenTopoMap. V78: Carto Light sempat balik di V78, dihapus lagi di V79 atas permintaan user.
 // V70: OSM standar BALIK jadi default (paling bagus menurut user). BLACKLIST: OSM Humanitarian + OpenTopoMap (CARTO sempat balik di V78, dihapus lagi di V79) — jangan dipakai lagi.
@@ -754,7 +857,14 @@ function toggleMapSettings(force){
   try{ syncLegendShift(); }catch(e){}
 }
 // V193: legenda turun saat dropdown Pengaturan terbuka, balik lagi saat ditutup.
-function syncLegendShift(){ const leg=document.getElementById('dirLegend'); if(!leg) return; let open=false; try{ open = !!(msPanel && msPanel.classList.contains('open')); }catch(e){} leg.classList.toggle('legend-shifted', open); if(open && leg.style.display!=='none'){ try{ const cont = leg.offsetParent || document.body; const cRect = cont.getBoundingClientRect(); const pRect = msPanel.getBoundingClientRect(); leg.style.top = Math.max(0, (pRect.bottom - cRect.top) + 10) + 'px'; }catch(e){} } else { leg.style.top = ''; } }
+function syncLegendShift(){ const leg=document.getElementById('dirLegend'); if(!leg) return;
+  // V258: legenda selalu di bawah kompas (kompas di bawah Pengaturan, ikut turun saat panelnya terbuka)
+  if(leg.style.display!=='none'){ try{ const cont=leg.offsetParent||document.body;
+    const cRect=cont.getBoundingClientRect();
+    const cw=document.getElementById('compassWrap');
+    const anchor=cw||msPanel;
+    leg.style.top=Math.max(0,(anchor.getBoundingClientRect().bottom-cRect.top)+6)+'px';
+  }catch(e){} } }
 if(msBtn) msBtn.onclick=function(e){ try{e.stopPropagation();}catch(_){} toggleMapSettings(); };
 if(msWrap) L.DomEvent.disableClickPropagation(msWrap);
 document.addEventListener('click', function(e){
@@ -3666,7 +3776,7 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
     <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V256</span></p>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V258</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
     <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>18 Des 2026</strong></p>
