@@ -513,8 +513,10 @@
 .leaflet-bottom.leaflet-right{ position:fixed !important; bottom:96px !important; right:10px !important; top:auto !important; left:auto !important; z-index:1200 !important; }
 html, body{ overflow-x:hidden !important; }
 </style>
-<style id="v254-fix">
-/* V254: (1) Ganti nomor di hasil Cari Rute diperbaiki sesudah audit semua 7.875 halte: 536 halte namanya dobel beda ID (jalur terminal dll) dan 537 pasangan halte-nomor ada di daftar Dilalui Rute tapi tidak di urutan arah gtfs. Sekarang halte dianggap sama walau beda ID/jalur (nama sama, jarak <=300m), dan nomor lain dari halte NAIK yang searah tetap ditampilkan walau tidak sampai halte turun leg itu (misal 4/4D/B25 di Pasar Rumput untuk leg 6M ke Blok M) — kalau dipilih, sisa perjalanan dicari ulang wajib lewat nomor itu. (2) Kotak kuning detail rute dari Daftar Rute dapat tombol minimize/maximize 38x38 di kanan judul Aktif, reset terbuka tiap ganti rute. Badge V253 -> V254, tanggal info tetap 18 Des 2026.
+<style id="v256-fix">
+/* V256: di hasil Cari Rute, teks Naik + nama halte naik berwarna hijau, teks turun + nama halte turun berwarna merah, di setiap leg. Badge V255 -> V256, tanggal info tetap 18 Des 2026.
+   V255: tarif dihitung per sesi tap: transit di halte/kompleks yang sama tidak bayar lagi, keluar lalu masuk halte lain bayar Rp 3.500 lagi (contoh 6 Simpang Ragunan -> jalan -> 6N Masjid Ar-Raudhah = 2x tap Rp 7.000), dan mesin pencari ikut menghindari tap ulang (mode Termurah paling keras). Ditambah estimasi waktu perjalanan per leg + total rentang di judul opsi. Badge V254 -> V255, tanggal info tetap 18 Des 2026.
+   V254: (1) Ganti nomor di hasil Cari Rute diperbaiki sesudah audit semua 7.875 halte: 536 halte namanya dobel beda ID (jalur terminal dll) dan 537 pasangan halte-nomor ada di daftar Dilalui Rute tapi tidak di urutan arah gtfs. Sekarang halte dianggap sama walau beda ID/jalur (nama sama, jarak <=300m), dan nomor lain dari halte NAIK yang searah tetap ditampilkan walau tidak sampai halte turun leg itu (misal 4/4D/B25 di Pasar Rumput untuk leg 6M ke Blok M) — kalau dipilih, sisa perjalanan dicari ulang wajib lewat nomor itu. (2) Kotak kuning detail rute dari Daftar Rute dapat tombol minimize/maximize 38x38 di kanan judul Aktif, reset terbuka tiap ganti rute. Badge V253 -> V254, tanggal info tetap 18 Des 2026.
    V253: kotak kuning (detail rute) ditambah kotak cari halte + tombol clear ✕ 38x38 di atas droplist Urutkan daftar halte, rata kanan dengan droplistnya. Cari berdasarkan nama halte / nomor lain yang juga lewat / ID halte; arah yang tidak ada hasil disembunyikan, nomor urut asli halte dipertahankan, dan kata cari reset tiap ganti rute. Badge V252 -> V253, tanggal info tetap 18 Des 2026.
    V252: badge nomor di hasil Cari Rute bisa ditap (ada tanda ▾) untuk ganti nomor lain yang berhenti di halte naik DAN halte turun yang sama dengan arah yang benar; pilihan menampilkan jumlah halte + jarak, dan sesudah diganti arah/jumlah halte/jarak total/tarif/garis peta dihitung ulang. Kalau jadi nyambung dengan leg sebelahnya, digabung jadi 1x naik. Badge V251 -> V252, tanggal info tetap 18 Des 2026.
    V251: droplist Mode & Urutkan di Daftar Rute diratain sisi kanannya dengan tombol ✕ clear kotak cari nomor (padding kanan 8px dibuang; baris cari nomor memang tanpa padding samping). Badge V250 -> V251, tanggal info tetap 18 Des 2026.
@@ -544,14 +546,14 @@ html, body{ overflow-x:hidden !important; }
   #tripResult{max-height:46vh !important;min-height:220px}
 }
 </style>
-<style id="v254-fix">
+<style id="v256-fix">
 /* V241: pin warna sendiri (ikon bawaan Leaflet cuma ada biru).
    Bentuk pin: kotak dibulatin 3 sisi + diputer -45deg, titiknya di bawah. */
 .pin-wrap{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
 .pin-wrap span{width:12px;height:12px;background:#fff;border-radius:50%;display:block}
 .pin-del-btn{margin-top:6px;padding:5px 10px;font-size:12px;font-weight:700;background:#fff;color:#b91c1c;border:1.5px solid #dc2626;border-radius:6px;cursor:pointer}
 </style>
-<style id="v254-fix">
+<style id="v256-fix">
 /* V246: baris kotak "Mau nomor lain?" & "Jangan pakai nomor ini" — polanya SAMA PERSIS dgn
    baris cari Daftar Rute (.route-search-row): input flex:1 tinggi 38px + tombol tinggi 38px, gap 6px.
    Tombol ✕ clear 38x38, seragam sama tombol ✕ clear yg lain (Daftar Rute, Dari/Ke).
@@ -565,13 +567,13 @@ html, body{ overflow-x:hidden !important; }
 .byroute-row button{flex:0 0 auto;height:38px;box-sizing:border-box;padding:0 14px;margin:0;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer;font-size:13px}
 .byroute-row button.clear-mini{width:38px;padding:0;display:flex;align-items:center;justify-content:center;font-weight:700}
 </style>
-<style id="v254-fix">
+<style id="v256-fix">
 /* V247: tombol ✕ hapus per opsi hasil rute — 38x38, seragam sama tombol ✕ clear yg lain
    (Daftar Rute, Dari/Ke, kotak Mau nomor lain? / Jangan pakai nomor ini). Teks merah biar
    jelas ini tombol hapus, bukan tombol pilih. */
 .trip-opt-del{flex:0 0 auto;width:38px;height:38px;box-sizing:border-box;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer;font-size:13px;font-weight:700;color:#b91c1c}
 </style>
-<style id="v254-fix">
+<style id="v256-fix">
 /* V249: nomor lain di tiap halte pada daftar rute terpilih. */
 .info-stop-main{flex:1;min-width:0}
 .info-stop-others{display:block;margin-top:2px;line-height:1.7}
@@ -583,7 +585,7 @@ html, body{ overflow-x:hidden !important; }
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V254</span></h1>
+    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V256</span></h1>
     <p id="statsText">Memuat data GTFS...</p>
     <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
     <button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS">ℹ️</button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
@@ -2364,7 +2366,7 @@ function filterDesc(){
 async function searchRoute(from,to,opts){ opts=opts||{}; const walkW=opts.walkW||2; const boardBase=opts.boardCost!==undefined?opts.boardCost:0.3; const alightCost=opts.alightCost!==undefined?opts.alightCost:0.4; const banned=opts.bannedRoutes||new Set(); const bannedPenalty=opts.bannedPenalty||0; const mustUse=opts.mustUseRoutes||null;
   const fareMode=!!opts.fareMode; const fareW=10; // V159 Termurah: 1x bayar Rp 3.500 = +10, sengaja gede biar uang ngalahin kenyamanan
   // V159: kunci state + ingatan "udah bayar Rp 3.500". Di luar mode Termurah kuncinya persis kayak dulu (tanpa suffix).
-  function stateKey(stopId, route, paid, used){ return (fareMode ? stopId+'|'+route+'|'+(paid?1:0) : stopId+'|'+route) + (mustUse ? '|'+(used?1:0) : ''); }
+  function stateKey(stopId, route, paid, used){ return stopId+'|'+route+'|'+(paid?1:0) + (mustUse ? '|'+(used?1:0) : ''); } // V255: ingatan tap dipakai semua mode, biar rute yg keluar-masuk halte beda kena biaya lagi
   // Halte awal: halte dalam 1.5km dari titik asal (maks 12, TETAP), halte akhir sama - via grid, bukan scan semua halte
   const startStops=nearbyStopsByGrid(from.lat,from.lon,1.5,12);
   const endStops=nearbyStopsByGrid(to.lat,to.lon,1.5,12);
@@ -2440,9 +2442,11 @@ async function searchRoute(from,to,opts){ opts=opts||{}; const walkW=opts.walkW|
     // lanjutannya juga lewat halte A. Sekarang transit sehalte selalu menang kalau bisa.
     walkNeighbors(stopId,0.6).forEach(nb=>{
       const getOff=(route!=='WALK') ? alightCost : 0;
-      const nk=stateKey(nb.id,'WALK',paid,used), nc=cost+nb.dist*walkW+0.15+getOff;
+      // V255: jalan ke halte yang BUKAN halte/kompleks yang sama = keluar area tap -> naik lagi bayar lagi.
+      const stillPaid=paid && sameFareArea(stopId,nb.id);
+      const nk=stateKey(nb.id,'WALK',stillPaid,used), nc=cost+nb.dist*walkW+0.15+getOff;
       if(!distMap.has(nk)||nc<distMap.get(nk)){
-        distMap.set(nk,nc); prev.set(nk,{from:key,action:{type:'walk',fromStopId:stopId,toStopId:nb.id,dist:nb.dist}}); push(nc,nb.id,'WALK',paid,used);
+        distMap.set(nk,nc); prev.set(nk,{from:key,action:{type:'walk',fromStopId:stopId,toStopId:nb.id,dist:nb.dist}}); push(nc,nb.id,'WALK',stillPaid,used);
       }
     });
     // 2) Naik / lanjut rute - HANYA KE DEPAN di shape/arah yang sama (arah-aware!)
@@ -2461,10 +2465,12 @@ async function searchRoute(from,to,opts){ opts=opts||{}; const walkW=opts.walkW|
         // V159 Termurah: biaya tarif pas NAIK, ngikutin tripFare - gratis 0; Rp 3.500 cuma dihitung
         // di naik pertama (ingatan paid); premium (>3.500) dihitung tiap naik, proporsional ke 3.500.
         let fareCost=0, newPaid=paid;
-        if(fareMode){
+        {
           const fare=r.farePrice||0;
-          if(fare===3500 && !paid){ fareCost=fareW; newPaid=true; }
-          else if(fare>3500){ fareCost=fareW*(fare/3500); }
+          const w=fareMode?fareW:1.5; // mode biasa: tap ulang tetap dihindari kalau ada pilihan mirip
+          if(fare===3500){ if(!paid) fareCost=w; newPaid=true; }
+          else if(fare>3500){ fareCost=w*(fare/3500); newPaid=false; }
+          else if(isTransfer){ newPaid=false; } // pindah ke layanan gratis = keluar sesi tap berbayar
         }
         // Kandidat: hanya halte DI DEPAN (pos lebih besar) di shape ini, maks 80 halte ke depan
         for(let k=idx+1;k<Math.min(sh.stops.length,idx+81);k++){
@@ -2719,16 +2725,70 @@ async function searchTripByRoute(){
   } finally { tripState.byRouteBusy=false; if(inputEl) inputEl.disabled=false; }
 }
 window.searchTripByRoute=searchTripByRoute;
+const _fareNameCache={};
+function fareStopName(id){
+  if(_fareNameCache[id]!==undefined) return _fareNameCache[id];
+  const st=DATA.stops[id];
+  const v=st?(st.name||'').toLowerCase().replace(/\s+jalur\s+\d+$/,'').replace(/\s+\d+$/,'').trim():'';
+  _fareNameCache[id]=v; return v;
+}
+function sameFareArea(aId,bId){
+  // Halte yang sama untuk urusan tap: ID sama, atau nama sama (tanpa "Jalur N"/angka belakang)
+  // dan jaraknya <=300m (kompleks terminal/stasiun yang sama). Beda nama = keluar halte = tap lagi,
+  // contoh turun 6 di Simpang Ragunan Ar-Raudhah lalu naik 6N di Masjid Ar-Raudhah.
+  if(!aId||!bId) return false;
+  if(aId===bId) return true;
+  const a=DATA.stops[aId], b=DATA.stops[bId]; if(!a||!b) return false;
+  return fareStopName(aId)===fareStopName(bId) && haversine(a.lat,a.lon,b.lat,b.lon)<=0.3;
+}
+function tripFareInfo(res){
+  // V255: Rp 3.500 per SESI tap, bukan per perjalanan. Transit di halte yang sama tidak bayar lagi;
+  // keluar lalu masuk halte lain (misal BRT nomor polos -> pinggir jalan nomor berhuruf) bayar lagi.
+  let total=0, taps=0, sessionPaid=false, lastPaidAlight=null;
+  const legs=res.legs||(res.route?[{type:'ride',route:res.route.short,fromStopId:null,toStopId:null}].concat(res.route2?[{type:'ride',route:res.route2.short,fromStopId:null,toStopId:null}]:[]):[]);
+  legs.forEach(leg=>{
+    if(leg.type==='walk'){
+      if(leg.fromStopId&&leg.toStopId&&!sameFareArea(leg.fromStopId,leg.toStopId)) sessionPaid=false;
+      return;
+    }
+    if(leg.type!=='ride') return;
+    const r=_routeByShort[leg.route]; const fare=r?(r.farePrice||0):0;
+    if(fare===3500){
+      if(!(sessionPaid&&sameFareArea(lastPaidAlight,leg.fromStopId))){ total+=3500; taps++; }
+      sessionPaid=true; lastPaidAlight=leg.toStopId;
+    }else if(fare>3500){ total+=fare; taps++; sessionPaid=false; lastPaidAlight=null; }
+    else { sessionPaid=false; lastPaidAlight=null; }
+  });
+  return {total,taps};
+}
 function tripFare(res){
-  // V148: tarif dihitung beneran (dulu hardcode Rp 0). Aturan Transjakarta:
-  // - JakLingko (GR) = Rp 0. - Rute berbayar biasa Rp 3.500 dihitung SEKALI (1x tap berlaku transit <= 3 jam).
-  // - Rute premium (Royaltrans dkk, > Rp 3.500) masing-masing dihitung sendiri.
-  let fares=[];
-  if(res.legs){ res.legs.filter(l=>l.type==='ride').forEach(l=>{ const r=_routeByShort[l.route]; if(r) fares.push(r.farePrice||0); }); }
-  else if(res.route){ fares.push(res.route.farePrice||0); if(res.route2) fares.push(res.route2.farePrice||0); }
-  const premium=fares.filter(f=>f>3500).reduce((s,f)=>s+f,0);
-  const total=premium+(fares.some(f=>f===3500)?3500:0);
-  return total===0 ? 'Rp 0 (GRATIS)' : 'Rp '+total.toLocaleString('id-ID');
+  const f=tripFareInfo(res);
+  if(f.total===0) return 'Rp 0 (GRATIS)';
+  return 'Rp '+f.total.toLocaleString('id-ID')+(f.taps>1?' ('+f.taps+'x tap)':'');
+}
+function tripLegMinutes(leg){
+  // Estimasi kasar: kecepatan rata-rata + berhenti di halte. Belum termasuk macet/antre/nunggu awal.
+  if(!leg) return 0;
+  if(leg.type==='walk') return (leg.dist||0)/4.5*60;
+  if(leg.type!=='ride') return 0;
+  const r=_routeByShort[leg.route];
+  const fs=DATA.stops[leg.fromStopId], ts=DATA.stops[leg.toStopId];
+  const brt=leg.fromStopId&&leg.toStopId&&leg.fromStopId[0]==='G'&&leg.toStopId[0]==='G';
+  const speed=(r&&r.micro)?16:(brt?22:18); // km/jam: Mikrotrans / koridor BRT / Transjakarta pinggir jalan
+  return tripLegRideKm(leg)/speed*60 + Math.max(0,(leg.halteCount||1)-1)*0.4;
+}
+function tripTotalMinutes(res){
+  if(!res||!res.legs) return 0;
+  let m=res.legs.reduce((s,l)=>s+tripLegMinutes(l),0);
+  const rides=res.legs.filter(l=>l.type==='ride').length;
+  if(rides) m+=3+(rides-1)*5; // nunggu bus pertama ±3 mnt, tiap transit ±5 mnt
+  return m;
+}
+function fmtMinutes(m){
+  if(!m||m<1) return '±1 mnt';
+  const lo=Math.max(1,Math.round(m*0.85/5)*5), hi=Math.max(lo+5,Math.round(m*1.2/5)*5);
+  const f=x=>x>=60?Math.floor(x/60)+'j'+(x%60?' '+(x%60)+'mnt':''):x+' mnt';
+  return '±'+f(lo)+'–'+f(hi);
 }
 function tripRideCount(res){ return res.legs ? res.legs.filter(l=>l.type==='ride').length : (res.route2?2:1); }
 /* V234: jarak per naik + jarak total. Jarak naik dihitung dari POTONGAN GARIS JALAN (shape) antara halte naik-turun,
@@ -2961,7 +3021,7 @@ function renderTripResultsV2(from,to,list,selectedIdx){
     const isSel=i===sel;
     let dispTitle=opt.title;
     if(/Rute lain/.test(dispTitle)){ lainNo++; dispTitle='🚌 Rute lain '+lainNo; }
-    html+='<div class="trip-opt'+(isSel?' sel':'')+'" onclick="selectTripOption('+i+')" style="cursor:pointer"><div style="display:flex;gap:6px;align-items:flex-start"><div style="flex:1;min-width:0"><b>'+dispTitle+(isSel?' ✓':'')+'</b> <span style="color:#666;font-weight:400"> • '+(res.transfers===0?'Langsung, tanpa transit':tripRideCount(res)+'x naik • '+res.transfers+'x transit')+' • Jalan kaki '+fmtWalk(res.totalWalk)+' • 📏 Total '+fmtWalk(tripTotalKm(res))+' • 💰 '+tripFare(res)+'</span></div><button class="trip-opt-del" onclick="event.stopPropagation();removeTripOption('+i+')" title="Hapus opsi ini">✕</button></div><span style="color:#666;font-size:11px">'+(opt.desc||'')+'</span><br>';
+    html+='<div class="trip-opt'+(isSel?' sel':'')+'" onclick="selectTripOption('+i+')" style="cursor:pointer"><div style="display:flex;gap:6px;align-items:flex-start"><div style="flex:1;min-width:0"><b>'+dispTitle+(isSel?' ✓':'')+'</b> <span style="color:#666;font-weight:400"> • '+(res.transfers===0?'Langsung, tanpa transit':tripRideCount(res)+'x naik • '+res.transfers+'x transit')+' • Jalan kaki '+fmtWalk(res.totalWalk)+' • 📏 Total '+fmtWalk(tripTotalKm(res))+' • 💰 '+tripFare(res)+' • ⏱ '+fmtMinutes(tripTotalMinutes(res))+'</span></div><button class="trip-opt-del" onclick="event.stopPropagation();removeTripOption('+i+')" title="Hapus opsi ini">✕</button></div><span style="color:#666;font-size:11px">'+(opt.desc||'')+'</span><br>';
     res.legs.forEach((leg,legIdx)=>{
       if(leg.type==='walk'){
         const fromName=leg.fromLabel||(DATA.stops[leg.fromStopId]?DATA.stops[leg.fromStopId].name:'-');
@@ -2971,13 +3031,13 @@ function renderTripResultsV2(from,to,list,selectedIdx){
       } else {
         const r=_routeByShort[leg.route];
         const fs=DATA.stops[leg.fromStopId], ts=DATA.stops[leg.toStopId];
-        html+='🚌 Naik <span title="Tap untuk ganti nomor lain yang lewat halte naik & turun ini" onclick="event.stopPropagation();toggleLegRouteChoices('+i+','+legIdx+')" style="background:'+(r?r.color:'#00609C')+';color:#fff;padding:1px 6px;border-radius:3px;font-weight:700;cursor:pointer">'+leg.route+' ▾</span> <b>arah '+(leg.headsign||'')+'</b> di <b>'+(fs?fs.name:'-')+'</b> → turun di <b>'+(ts?ts.name:'-')+'</b> ('+leg.halteCount+' halte • 📏 '+fmtWalk(tripLegRideKm(leg))+')<br>';
+        html+='🚌 <span style="color:#15803d;font-weight:700">Naik</span> <span title="Tap untuk ganti nomor lain yang lewat halte naik & turun ini" onclick="event.stopPropagation();toggleLegRouteChoices('+i+','+legIdx+')" style="background:'+(r?r.color:'#00609C')+';color:#fff;padding:1px 6px;border-radius:3px;font-weight:700;cursor:pointer">'+leg.route+' ▾</span> <b>arah '+(leg.headsign||'')+'</b> <span style="color:#15803d">di <b style="color:#15803d">'+(fs?fs.name:'-')+'</b></span> → <span style="color:#dc2626">turun di <b style="color:#dc2626">'+(ts?ts.name:'-')+'</b></span> ('+leg.halteCount+' halte • 📏 '+fmtWalk(tripLegRideKm(leg))+' • ⏱ ±'+Math.max(1,Math.round(tripLegMinutes(leg)))+' mnt)<br>';
         if(tripState.legSwapOpen===i+':'+legIdx) html+=legSwapChoicesHtml(i,legIdx,leg);
       }
     });
     html+='</div>';
   });
-  html+='<div style="font-size:11px;color:#888;margin:2px 0 8px">Tarif: Mikrotrans &mdash; gratis; Bis Wisata &mdash; gratis; Transjakarta &mdash; 1x tap Rp 3.500 berlaku untuk transit &le; 3 jam di layanan berbayar; Royaltrans &mdash; dihitung sendiri.</div>';
+  html+='<div style="font-size:11px;color:#888;margin:2px 0 8px">Tarif: Mikrotrans &mdash; gratis; Bis Wisata &mdash; gratis; Transjakarta &mdash; Rp 3.500 per tap: transit di halte yang sama tidak bayar lagi, tapi keluar lalu masuk halte lain (misal BRT &rarr; pinggir jalan) bayar lagi; Royaltrans &mdash; dihitung sendiri. ⏱ Waktu cuma estimasi (jalan kaki 4,5 km/jam, Mikrotrans 16, pinggir jalan 18, BRT 22 km/jam + berhenti &amp; nunggu transit), belum termasuk macet/antre.</div>';
   if(!tripState.noMoreOptions){ const st=tripState.optionStage||0; html+='<div style="text-align:center;margin:4px 0 8px"><button id="loadMoreBtn" onclick="loadMoreOptions()" style="padding:8px 14px;font-size:13px">'+(st===0?'➕ Tampilkan rute lain (ganti 1 '+altWord()+')':'➕ Tampilkan rute lain lagi (beda dari rute-rute di atas)')+'</button></div>'; }
   else if(tripState.noMoreOptions){ html+='<div style="text-align:center;color:#888;font-size:12px;margin:4px 0 8px">Tidak ada rute lain lagi yang beda dari rute di atas.</div>'; }
   html+='<div style="background:#f0f7fc;border:1px solid #dceeff;border-radius:6px;padding:8px;margin:4px 0 8px"><b>🔢 Mau nomor lain?</b> <span style="color:#666;font-weight:400">Ketik 1 nomor, atau beberapa nomor pisah koma (misal 112, 4, 6) — nanti dicariin rute yang lewat tiap nomor itu. Kalau nomornya udah ada di atas / udah ga ketemu lagi, nanti dibilangin kok.</span><div class="byroute-row"><input id="byRouteInput" value="'+(tripState.byRouteInput||'').replace(/"/g,'')+'" oninput="tripState.byRouteInput=this.value" placeholder="Misal: 112, 4, 6"><button onclick="searchTripByRoute()">Cari</button><button class="clear-mini" onclick="clearByRouteInput()" title="Hapus isi kotak">✕</button></div><div id="byRouteMsg" style="font-size:12px;color:#991b1b;margin-top:4px"></div></div>';
@@ -3606,7 +3666,7 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
     <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V254</span></p>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V256</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
     <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>18 Des 2026</strong></p>
