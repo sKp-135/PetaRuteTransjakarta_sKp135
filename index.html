@@ -803,7 +803,7 @@ html, body{ overflow-x:hidden !important; }
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V353</span></h1>
+    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V355</span></h1>
     <p id="statsText">Memuat data GTFS...</p>
     <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
     <button id="btnPanelSettings" onclick="event.stopPropagation();togglePanelSettings()" title="Pengaturan peta: jenis peta, mode, rute, halte">⚙️</button><button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS"><span style="display:flex;align-items:center;justify-content:center;width:18px;height:18px;border:2px solid #fff;border-radius:50%;font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:12px;line-height:1;color:#fff">i</span></button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
@@ -2405,17 +2405,16 @@ function goToMyLocation(){
       setTimeout(()=>{ try{ myLocMarker.openPopup(); }catch(e){} },1300); // V312: popup nunggu terbang selesai, biar autopan-nya tidak motong animasi
     }catch(e){}
     try{
-      const near=nearestStops(lat,lon,1)[0];
       tripState.from={lat,lon,label:'Lokasi Saya',stop:null};
       tripState.quickLock=true;
       const fromEl=document.getElementById('fromInput');
-      if(fromEl) fromEl.value='Lokasi Saya (dekat '+near.name+')'; showStatus('Lokasi ketemu: dekat '+near.name+'.','ok');
+      if(fromEl) fromEl.value='Lokasi Saya'; showStatus('Lokasi ketemu: titik GPS persis posisimu.','ok'); try{window.__sinkronLokasi(lat,lon,true)}catch(e){}
     }catch(e){ showStatus('Lokasi ketemu.','ok'); }
   }, ()=>{
     if(btn) btn.classList.remove('locating');
     showStatus('GPS gagal. Klik titikmu di peta.','warn');
     try{ armPick('from'); }catch(e){}
-  }, {enableHighAccuracy:true, timeout:8000, maximumAge:30000});
+  }, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
 }
 function useMyLocation(){
   // V25 FIX TOTAL: kemarin dipencet "tidak terjadi apapun" sama sekali, bahkan tulisan
@@ -2441,7 +2440,7 @@ function useMyLocation(){
     gpsDone = false;
     if(gpsWatchdog) clearTimeout(gpsWatchdog);
     gpsWatchdog = setTimeout(()=>{
-      if(gpsDone) return; gpsDone = true;
+      if(gpsDone) return; /* V354: jangan gpsDone=true, hasil GPS yg telat tetap diterima */
       // GPS gantung (kasus content://): jangan kembalikan kolom ke kosong total, biarkan user klik peta
       if(fromEl && fromEl.value==='📍 Mencari lokasi GPS...'){ fromEl.value=''; fromEl.style.background=''; }
       showStatus('GPS tidak menjawab (browser memblokir GPS karena file dibuka lewat content://, jadi izin tidak muncul). Mode 📍 Dari sudah aktif: klik titik posisimu di peta. Itu hasilnya sama kayak GPS.','warn');
@@ -2451,11 +2450,10 @@ function useMyLocation(){
       if(gpsDone) return; gpsDone = true;
       if(gpsWatchdog) clearTimeout(gpsWatchdog);
       try{ pickMode=null; document.getElementById('pickFromBtn').classList.remove('armed'); document.getElementById('pickToBtn').classList.remove('armed'); }catch(e){}
-      const near = nearestStops(lat,lon,1)[0];
       tripState.from = {lat, lon, label:'Lokasi Saya', stop:null};
       tripState.quickLock = true;
-      if(fromEl){ fromEl.value='Lokasi Saya (dekat '+near.name+')'; fromEl.style.background='#dcfce7'; setTimeout(()=>{ fromEl.style.background=''; }, 2000); }
-      showStatus('Lokasi ketemu ✓ — Dari sudah di-set ke Lokasi Saya (dekat '+near.name+'). Tinggal isi Ke, lalu pencet Cari Rute.','ok');
+      if(fromEl){ fromEl.value='Lokasi Saya'; fromEl.style.background='#dcfce7'; setTimeout(()=>{ fromEl.style.background=''; }, 2000); }
+      showStatus('Lokasi ketemu ✓ — Dari sudah di-set ke titik GPS persis posisimu. Tinggal isi Ke, lalu pencet Cari Rute.','ok'); try{window.__sinkronLokasi(lat,lon,true)}catch(e){}
       try{ map.flyTo([lat,lon],15,{duration:1.2}); }catch(e){ map.setView([lat,lon],15); }
       try{
         if(window._gpsMarker) map.removeLayer(window._gpsMarker);
@@ -4183,12 +4181,11 @@ function autoLocateSilent(){
     navigator.geolocation.getCurrentPosition(pos=>{
       try{
         const lat=pos.coords.latitude, lon=pos.coords.longitude;
-        const near = nearestStops(lat,lon,1)[0];
         tripState.from = {lat, lon, label:'Lokasi Saya', stop:null};
         tripState.quickLock = true;
         const fromEl=document.getElementById('fromInput');
-        if(fromEl){ fromEl.value='Lokasi Saya (dekat '+near.name+')'; fromEl.style.background='#dcfce7'; setTimeout(()=>{ fromEl.style.background=''; }, 2000); }
-        showStatus('Lokasi ketemu ✓ — Dari sudah di-set ke Lokasi Saya (dekat '+near.name+'). Tinggal isi Ke, lalu pencet Cari Rute.','ok');
+        if(fromEl){ fromEl.value='Lokasi Saya'; fromEl.style.background='#dcfce7'; setTimeout(()=>{ fromEl.style.background=''; }, 2000); }
+        showStatus('Lokasi ketemu ✓ — Dari sudah di-set ke titik GPS persis posisimu. Tinggal isi Ke, lalu pencet Cari Rute.','ok'); try{window.__sinkronLokasi(lat,lon,true)}catch(e){}
         map.setView([lat,lon],15);
         try{
           if(window._gpsMarker) map.removeLayer(window._gpsMarker);
@@ -4255,7 +4252,7 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
     <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V353</span></p>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V355</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
     <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>19 Des 2026</strong></p>
@@ -4431,6 +4428,118 @@ function closeAbout(){ var m=document.getElementById('aboutModal'); if(m) m.styl
       popupTerakhir=p; bearingTerakhir=b; terapkan(p);
     }
   },50);
+})();
+</script>
+
+<style id="v354-fix">
+#btnAutoLoc{width:38px;height:38px;border:none;border-top:1px solid #ddd;background:#fff;color:#00609C;font-size:17px;line-height:38px;padding:0;cursor:pointer;display:block}
+#btnAutoLoc.on{background:#00609C;color:#fff}
+#btnAutoLoc:active{background:#8ec9ef}
+</style>
+<script>
+/* V354: tombol auto lokasi (⟳ di bawah ◎). Sekali pencet, posisi diikuti
+   realtime pakai watchPosition (maximumAge 0, akurasi tinggi): pin biru
+   pindah sendiri, lingkaran akurasi GPS ditampilkan, dan kalau Dari sedang
+   "Lokasi Saya" koordinatnya ikut diperbarui. Peta ikut mengikuti titiknya;
+   kalau peta digeser manual, mengikuti berhenti (pin tetap jalan), pencet
+   ◎ buat mengikuti lagi. Pencet ⟳ lagi buat mematikan. */
+(function(){
+  let watchId=null, accCircle=null, follow=false;
+  const btn=document.createElement('button');
+  btn.id='btnAutoLoc'; btn.textContent='⟳';
+  btn.title='Auto lokasi: ikuti posisiku realtime. Pencet lagi buat berhenti.';
+  const locBtn=document.getElementById('btnMyLocMap');
+  if(locBtn&&locBtn.parentElement) locBtn.parentElement.appendChild(btn);
+  else document.getElementById('map').appendChild(btn);
+  L.DomEvent.disableClickPropagation(btn);
+  function onPos(pos){
+    const lat=pos.coords.latitude, lon=pos.coords.longitude, acc=pos.coords.accuracy||0;
+    try{
+      if(window.myLocMarkerRef) window.myLocMarkerRef.setLatLng([lat,lon]);
+      else if(typeof myLocMarker!=='undefined'&&myLocMarker){ myLocMarker.setLatLng([lat,lon]); window.myLocMarkerRef=myLocMarker; }
+      else{
+        window.myLocMarkerRef=L.marker([lat,lon],{icon:pinIcon('#2563eb')}).addTo(map)
+          .bindPopup('<b>Lokasi Saya</b>'+pinBtnsHtml(lat,lon,'Lokasi Saya'),{autoPan:false});
+        try{ myLocMarker=window.myLocMarkerRef; }catch(e){}
+      }
+      if(window.myLocMarkerRef&&window.myLocMarkerRef.getPopup())
+        window.myLocMarkerRef.setPopupContent('<b>Lokasi Saya</b><br><span style="font-size:11px;color:#666">'+lat.toFixed(6)+', '+lon.toFixed(6)+' · akurasi ±'+Math.round(acc)+' m</span>'+pinBtnsHtml(lat,lon,'Lokasi Saya'));
+    }catch(e){}
+    try{
+      if(accCircle) accCircle.setLatLng([lat,lon]).setRadius(acc);
+      else accCircle=L.circle([lat,lon],{radius:acc,color:'#2563eb',weight:1,fillColor:'#2563eb',fillOpacity:0.12,interactive:false}).addTo(map);
+    }catch(e){}
+    try{
+      if(tripState.from&&tripState.from.label==='Lokasi Saya'){
+        tripState.from={lat:lat,lon:lon,label:'Lokasi Saya',stop:null};
+        const el=document.getElementById('fromInput');
+        if(el&&el.value.indexOf('Lokasi Saya')===0) el.value='Lokasi Saya';
+      }
+    }catch(e){}
+    try{window.__sinkronLokasi(lat,lon,false)}catch(e){}
+    if(follow){ try{ map.panTo([lat,lon],{animate:true}); }catch(e){} }
+  }
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(watchId!==null){
+      navigator.geolocation.clearWatch(watchId); watchId=null; follow=false;
+      btn.classList.remove('on');
+      showStatus('Auto lokasi mati. Pin berhenti di posisi terakhir.','ok');
+      return;
+    }
+    if(!navigator.geolocation){ showStatus('GPS tidak didukung browser ini.','warn'); return; }
+    follow=true; btn.classList.add('on');
+    showStatus('Auto lokasi nyala: titikmu diikuti realtime. Geser peta manual buat berhenti mengikuti, pencet ⟳ buat mati.','ok');
+    watchId=navigator.geolocation.watchPosition(onPos,function(err){
+      showStatus('GPS auto lokasi gagal: '+(err.message||err.code),'warn');
+    },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+  });
+  map.on('dragstart',function(){ if(watchId!==null) follow=false; });
+  if(locBtn) locBtn.addEventListener('click',function(){ if(watchId!==null) follow=true; });
+})();
+</script>
+
+<script>
+/* V355: pin biru (myLocMarker, dari tombol ◎) dan bulatan biru (_gpsMarker,
+   dari tombol Lokasi Saya panel / auto-lokasi awal) disinkronkan: tiap ada
+   posisi GPS baru dari jalur mana pun, dua-duanya pindah ke titik yg sama.
+   Sekalian label "dekat halte apa" dikembalikan ke kotak Dari dan pil
+   status, titiknya sendiri tetap persis koordinat GPS, tidak ditempel ke
+   halte. Saat auto lokasi jalan, kotak Dari diperbarui tiap ganti halte
+   terdekat, pil status hanya kalau haltenya berubah biar tidak spam. */
+(function(){
+  let halteTerakhir=null;
+  window.__sinkronLokasi=function(lat,lon,tampilStatus){
+    try{
+      if(typeof myLocMarker!=='undefined'&&myLocMarker) myLocMarker.setLatLng([lat,lon]);
+      else{
+        myLocMarker=L.marker([lat,lon],{icon:pinIcon('#2563eb')}).addTo(map)
+          .bindPopup('<b>Lokasi Saya</b>'+pinBtnsHtml(lat,lon,'Lokasi Saya'),{autoPan:false});
+      }
+      window.myLocMarkerRef=myLocMarker;
+    }catch(e){}
+    try{
+      if(window._gpsMarker) window._gpsMarker.setLatLng([lat,lon]);
+      else window._gpsMarker=L.circleMarker([lat,lon],{className:'dot-tegak',radius:9,color:'#00609C',fillColor:'#00609C',fillOpacity:0.9})
+        .addTo(map).bindPopup('📍 Lokasi Saya (GPS)'+pinBtnsHtml(lat,lon,'Lokasi Saya'));
+    }catch(e){}
+    let near=null;
+    try{ near=nearestStops(lat,lon,1)[0]; }catch(e){}
+    if(!near) return;
+    const jarak=near.dist<1?Math.round(near.dist*1000)+' m':near.dist.toFixed(1).replace('.',',')+' km';
+    try{
+      const el=document.getElementById('fromInput');
+      if(el&&(el.value.indexOf('Lokasi Saya')===0||(tripState.from&&tripState.from.label==='Lokasi Saya')))
+        el.value='Lokasi Saya (dekat '+near.name+')';
+    }catch(e){}
+    if(tampilStatus||near.name!==halteTerakhir){
+      if(!tampilStatus&&halteTerakhir!==null)
+        showStatus('Lokasi Saya sekarang dekat '+near.name+' ('+jarak+').','ok');
+      else if(tampilStatus)
+        showStatus('Lokasi ketemu: dekat '+near.name+' ('+jarak+'). Titiknya persis posisimu.','ok');
+    }
+    halteTerakhir=near.name;
+  };
 })();
 </script>
 </body>
