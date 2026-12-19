@@ -799,13 +799,13 @@ html, body{ overflow-x:hidden !important; }
 <style id="v349-fix">/* V349: isi popup bisa di-scroll jari */ .leaflet-popup-content,.leaflet-popup-content .stop-dir{touch-action:pan-y !important;overscroll-behavior:contain !important;-webkit-overflow-scrolling:touch} .leaflet-popup-content{max-height:min(62vh,420px) !important;overflow-y:auto !important}</style>
 </head>
 <body style="padding-bottom:28px">
-<button id="expandBtn" onclick="expandSidebar()">☰ Buka Panel</button>
+<button id="expandBtn" style="display:none" onclick="expandSidebar()">☰ Buka Panel</button>
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V355</span></h1>
+    <div><h1><img class="logo-tj" style="height:34px;width:auto;vertical-align:-11px;margin-right:4px" src="data:image/png;base64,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" alt="Transjakarta"> Peta Rute Transjakarta </h1>
     <p id="statsText">Memuat data GTFS...</p>
-    <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
+    <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span> <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V399</span></p></div>
     <button id="btnPanelSettings" onclick="event.stopPropagation();togglePanelSettings()" title="Pengaturan peta: jenis peta, mode, rute, halte">⚙️</button><button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS"><span style="display:flex;align-items:center;justify-content:center;width:18px;height:18px;border:2px solid #fff;border-radius:50%;font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:12px;line-height:1;color:#fff">i</span></button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
   </div>
   <div class="controls"><div id="panelSettingsSlot"></div>
@@ -929,34 +929,51 @@ window.pilBukaGembok=pilBukaGembok;
 function mapRotScale(deg){
   const el=document.getElementById('map'), w=el.clientWidth||1, h=el.clientHeight||1;
   const a=Math.abs(deg)*Math.PI/180, c=Math.abs(Math.cos(a)), s=Math.abs(Math.sin(a));
-  return Math.max(c+(h/w)*s, c+(w/h)*s);
+  return 1; /* V384: tanpa skala pembesar, tile cadangan pinggir layar cukup nutup sudut. Zoom tidak disentuh pas muter = tidak ada kedip putih tile dimuat ulang */ /* V380: tile pinggir sudah ada cadangan, skala penuh bikin peta kelihatan nge-zoom pas miring */
 }
 function syncMapRotationOrigin(){
   const el=document.getElementById('map'); if(!el) return;
   const pos=(map._mapPane&&L.DomUtil.getPosition(map._mapPane))||{x:0,y:0}; // V264: posisi ASLI pane, _getMapPanePos basi selama drag
-  el.style.setProperty('--map-cx',(el.clientWidth/2-pos.x)+'px');
-  el.style.setProperty('--map-cy',(el.clientHeight/2-pos.y)+'px');
+  const _cx=(el.clientWidth/2-pos.x)+'px', _cy=(el.clientHeight/2-pos.y)+'px';
+  /* V362: cuma tulis var kalau berubah, nulis var yg sama tetap memicu repaint */
+  if(el._cx!==_cx){ el._cx=_cx; el.style.setProperty('--map-cx',_cx); }
+  if(el._cy!==_cy){ el._cy=_cy; el.style.setProperty('--map-cy',_cy); }
 }
 function setMapBearing(deg){
   if(window.mapRotLocked) return; // V268: terkunci, semua jalur putar ditolak (seret kompas, 2 jari, tombol putar, tap kompas)
   deg=((deg%360)+360)%360; if(deg>180) deg-=360;
-  try{ const _ps=mapRotScale(window.mapBearing||0), _ns=mapRotScale(deg); if(Math.abs(_ns-_ps)>0.001) map.setZoom(map.getZoom()-Math.log2(_ns/_ps),{animate:false}); }catch(e){}
+  /* V362: pas kompas HP nyala, putaran dibulatkan 1 derajat. Sensor ngirim
+     pecahan derajat terus, tiap pecahan berubah semua pane digambar ulang
+     dan celah antar-tile kedip abu2. */
+  if(window.__headingOn){ deg=Math.round(deg*10)/10; if(deg===(window.mapBearing||0)) return; }
+  /* V363: selama kompas HP nyala TIDAK ada zoom kompensasi sama sekali.
+     Itu biang kedip seluruh peta: tiap skala berubah >2% langsung setZoom,
+     semua tile dimuat ulang. Skalanya dikunci sekali pas mode dinyalakan
+     (lihat nyalakan), zoom-nya disesuaikan sekali di awal & akhir saja. */
+  if(!window.__headingOn) try{ const _ns=mapRotScale(deg); if(window._rotScaleApplied===undefined) window._rotScaleApplied=mapRotScale(window.mapBearing||0);
+    /* V361: zoom kompensasi cuma kalau skala berubah >2% dari yg terakhir
+       diterapkan. Dulu tiap putaran >0,1% langsung setZoom, tile gambar
+       ulang terus dan peta kedip abu2 pas kompas/continuous jalan. */
+    if(window.__turnBtn||Math.abs(_ns-window._rotScaleApplied)/window._rotScaleApplied>0.02){ map.setZoom(map.getZoom()-Math.log2(_ns/window._rotScaleApplied),{animate:false}); window._rotScaleApplied=_ns; } }catch(e){}
   window.mapBearing=deg;
   const el=document.getElementById('map');
   el.classList.toggle('map-rotated',Math.abs(deg)>0.01);
-  el.style.setProperty('--map-bearing',(-deg)+'deg');
-  el.style.setProperty('--map-counter',deg+'deg'); // V274: putar balik popup/pin biar tetap tegak
-  el.style.setProperty('--map-rot-scale',mapRotScale(deg).toFixed(3));
+  /* V389: sudut jalan terus, tidak lompat 180 ke -165 yg bikin animasi muter jauh */ const _prev=((window._bearingCont||0)%360+540)%360-180; const _d=((deg-_prev+540)%360)-180; window._bearingCont=(window._bearingCont||0)+_d; el.style.setProperty('--map-bearing',(-window._bearingCont)+'deg');
+  el.style.setProperty('--map-counter',window._bearingCont+'deg'); // V274: putar balik popup/pin biar tetap tegak
+  if(!window.__headingOn){
+    const _sc=(Math.round(mapRotScale(deg)*50)/50).toFixed(2);
+    if(el._rotScale!==_sc){ el._rotScale=_sc; el.style.setProperty('--map-rot-scale',_sc); }
+  }
   syncMapRotationOrigin();
   const dial=document.getElementById('compassDial');
-  if(dial) dial.style.transform='rotate('+(-deg)+'deg)';
+  if(dial) dial.style.transform='rotate('+(-window._bearingCont)+'deg)';
   const names=['Utara','Timur Laut','Timur','Tenggara','Selatan','Barat Daya','Barat','Barat Laut'];
   const label=document.getElementById('compassDeg');
-  if(label){ const _utara=Math.abs(deg)<0.01; label.style.display=_utara?'none':'block'; label.textContent=_utara?'Utara di atas':Math.round(((deg%360)+360)%360)+'°'; label.title=_utara?'Utara di atas':names[Math.round(((deg%360)+360)%360/45)%8]+' di atas'; }
+  if(label){ const _utara=Math.abs(deg)<0.01; label.style.display=_utara?'none':'block'; const _lt=_utara?'Utara di atas':Math.round(((deg%360)+360)%360)+'°'; if(label._lt!==_lt){ label._lt=_lt; label.textContent=_lt; } label.title=_utara?'Utara di atas':names[Math.round(((deg%360)+360)%360/45)%8]+' di atas'; }
 }
 window.setMapBearing=setMapBearing;
 window.mapRotLocked=false;toggleRotLock(true); // V276: awal buka diam-diam saja, tanpa pil // V269: awal buka selalu terkunci di utara
-function turnMap(delta){ if(window.mapRotLocked){ pilBukaGembok(); return; } setMapBearing((window.mapBearing||0)+delta); } // V278
+function turnMap(delta){ if(window.mapRotLocked){ pilBukaGembok(); return; } const _c=map.getCenter(); window.__turnBtn=true; setMapBearing((window.mapBearing||0)+delta); window.__turnBtn=false; /* V381: titik tengah dikunci, kompensasi zoom jangan sampai menggesernya */ syncMapRotationOrigin(); } // V278
 window.turnMap=turnMap;
 map.on('move zoom resize drag',syncMapRotationOrigin); // V263: 'drag' wajib, selama geser Leaflet tidak menembak 'move'
 // V275: bungkus isi popup (kotak isi + ujung + tombol X) ke .popup-tegak, itu yang diputar balik biar tegak.
@@ -1120,6 +1137,8 @@ function showStatus(msg, cls){ try{ const _mp=document.getElementById('map'); if
   statusTimer=setTimeout(()=>{ if(statusEl) statusEl.style.display='none'; }, 10000); }
 let lastAutoSwitchAt = 0;
 let baseOverlay = null;
+/* V388: muat tile jauh ke luar layar, biar sudut pas peta miring sudah ada gambarnya. Tanpa pembesaran, tanpa zoom disentuh. */
+function padTileLayer(layer){ const orig=layer._getTiledPixelBounds.bind(layer); layer._getTiledPixelBounds=function(center){ const b=orig(center); const m=Math.max(map.getSize().x,map.getSize().y)*0.28; return L.bounds(b.min.subtract([m,m]),b.max.add([m,m])); }; return layer; }
 function addTileLayer(idx){
   const p = PROVIDERS[idx];
   tileErrors = 0;
@@ -1128,7 +1147,7 @@ function addTileLayer(idx){
   // Pas zoom 18-19, tile-nya 404 (tidak ada), lalu dihitung sebagai "provider gagal",
   // terus auto-pindah provider sendiri. Makanya tiap zoom in/out, provider-nya pindah-pindah.
   try{ map.setMaxZoom(p.maxZoom); if(map.getZoom() > p.maxZoom) map.setZoom(p.maxZoom); }catch(e){}
-  const layer = L.tileLayer(p.url, { attribution: p.attr + ' | Data: GTFS Transjakarta', maxZoom: p.maxZoom, subdomains: 'abcd', crossOrigin: true });
+  const layer = padTileLayer(L.tileLayer(p.url, { attribution: p.attr + ' | Data: GTFS Transjakarta', maxZoom: p.maxZoom, subdomains: 'abcd', crossOrigin: true, keepBuffer: 2, updateWhenZooming: false, updateWhenIdle: true }));
   // Tile berhasil ke-load = provider sehat, reset hitungan error. Jadi error lama tidak numpuk sampai akhirnya pindah sendiri pas zoom.
   layer.on('tileload', ()=>{ tileErrors = 0; });
   layer.on('tileerror', () => {
@@ -1154,7 +1173,7 @@ function addTileLayer(idx){
   // Kalau cuma base, labelnya hilang. Jadi overlay ditimpa di atas base, di bawah garis rute.
   try{ if(baseOverlay){ map.removeLayer(baseOverlay); baseOverlay = null; } }catch(e){}
   if(p.overlay){
-    baseOverlay = L.tileLayer(p.overlay, { attribution: '', maxZoom: p.maxZoom, subdomains: 'abcd', crossOrigin: true, opacity: 1 });
+    baseOverlay = padTileLayer(L.tileLayer(p.overlay, { attribution: '', maxZoom: p.maxZoom, subdomains: 'abcd', crossOrigin: true, opacity: 1, keepBuffer: 2, updateWhenZooming: false, updateWhenIdle: true }));
     baseOverlay.addTo(map);
   }
   return layer;
@@ -1453,7 +1472,7 @@ function stopPopupHtml(sid, extraHead){
         // -> Ujung (lompat-lompat di sepanjang rute, bikin pusing). Awal disembunyiin kalau
         // halte ini halte pertama (Awal = halte ini, mubazir), Ujung disembunyiin kalau halte
         // ini halte terakhir (Ujung = halte ini).
-        dirHtml += `<div class="stop-dir-item" style="margin-top:4px" title="Klik untuk lihat hanya arah ini di peta" onclick="event.stopPropagation();selectDirectionFromPopup('${rt}', ${si})"><span class="dir-tag" style="background:${dirColor(si)}">${rt} → ${sh.headsign||('Arah '+(si+1))} ↗</span><br><span style="color:#444">${first && prev ? 'Awal: '+first.name+'<br>' : ''}Halte sebelumnya: <b>${prev?prev.name:'— (halte pertama)'}</b><br>📍 Halte ini: <b>${st.name}</b><br>Halte berikutnya: <b>${next?next.name:'— (halte terakhir)'}</b>${last && next ? '<br>Ujung: '+last.name : ''}</span><br><span style="font-size:11px;color:#00609C">👆 Klik untuk lihat jalur arah ini saja</span></div>`;
+        dirHtml += `<div class="stop-dir-item" style="margin-top:4px" title="Klik untuk lihat hanya arah ini di peta" onclick="event.stopPropagation();selectDirectionFromPopup('${rt}', ${si})"><span class="dir-tag" style="background:${dirColor(si)}">${rt} → ${sh.headsign||('Arah '+(si+1))} ↗</span><br><span style="color:#444">${first && prev ? 'Awal: '+first.name+'<br>' : ''}Halte sebelumnya: <b>${prev?prev.name:'— (halte pertama)'}</b><br><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Halte ini: <b>${st.name}</b><br>Halte berikutnya: <b>${next?next.name:'— (halte terakhir)'}</b>${last && next ? '<br>Ujung: '+last.name : ''}</span><br><span style="font-size:11px;color:#00609C"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5V6a1.8 1.8 0 0 1 3.6 0v4.5l4.8 1.6c.9.3 1.4 1.2 1.2 2.1l-.7 3.3A4 4 0 0 1 14 20.5h-1.6a4.5 4.5 0 0 1-3.6-1.8l-2.6-3.4c-.6-.8-.5-1.9.3-2.5.7-.6 1.8-.5 2.5.2z"/></svg> Klik untuk lihat jalur arah ini saja</span></div>`;
       });
     });
   }catch(e){ dirHtml=''; }
@@ -1465,9 +1484,9 @@ function stopPopupHtml(sid, extraHead){
   const expandBtn = dirCount>4 ? `<button class="btn-expand-dir" onclick="event.stopPropagation();var d=document.querySelector('.leaflet-popup-content .stop-dir');if(d){d.classList.remove('stop-dir-collapsed');d.style.maxHeight='none';}this.style.display='none';return false;">▼ Lihat semua ${dirCount} arah</button>` : '';
   return (extraHead||'') + `
       <div class="popup-title">${st.name}</div>
-      <div style="font-size:11px;color:#666;margin-bottom:4px;">ID Halte: ${sid}</div><div style="display:flex;gap:6px;margin:6px 0"><button onclick="setStopAsTrip('${sid}','from')" style="flex:1;padding:7px 6px;font-size:12px;background:#16a34a;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer">📍 Jadikan Dari</button><button onclick="setStopAsTrip('${sid}','to')" style="flex:1;padding:7px 6px;font-size:12px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer">📍 Jadikan Ke</button></div>${pinBtnsHtml(st.lat,st.lon,st.name+' ('+sid+')',true)}
+      <div style="font-size:11px;color:#666;margin-bottom:4px;">ID Halte: ${sid}</div><div style="display:flex;gap:6px;margin:6px 0"><button onclick="setStopAsTrip('${sid}','from')" style="flex:1;padding:7px 6px;font-size:12px;background:#16a34a;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Jadikan Dari</button><button onclick="setStopAsTrip('${sid}','to')" style="flex:1;padding:7px 6px;font-size:12px;background:#dc2626;color:#fff;border:none;border-radius:6px;font-weight:700;cursor:pointer"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Jadikan Ke</button></div>${pinBtnsHtml(st.lat,st.lon,st.name+' ('+sid+')',true)}
       <div><strong>Dilalui Rute:</strong><br>${badges}</div>
-      <div class="stop-dir${collapseClass}"><strong>🚌 Dari halte ini, angkotnya ke arah:</strong><div class="stop-dir-list">${dirHtml}</div><div style="font-size:11px;color:#b45309;margin-top:6px">⚠️ Cek warna garis &amp; tulisan arah di depan angkot sebelum naik.</div></div>
+      <div class="stop-dir${collapseClass}"><strong><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="13" rx="2.5"/><path d="M4 10.5h16M8 20l1.2-3.5M16 20l-1.2-3.5"/></svg> Dari halte ini, angkotnya ke arah:</strong><div class="stop-dir-list">${dirHtml}</div><div style="font-size:11px;color:#b45309;margin-top:6px"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 20h18.4z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r="0.7" fill="currentColor" stroke="none"/></svg> Cek warna garis &amp; tulisan arah di depan angkot sebelum naik.</div></div>
       ${expandBtn}
     `;
 }
@@ -1900,6 +1919,10 @@ function toggleTripBox(){
 // Mode pilih di peta: HANYA aktif kalau user pencet tombol 📍 Dari / 📍 Ke
 let pickMode = null; // 'from' | 'to' | null
 function armPick(which){
+  if(pickMode===which){ pickMode=null;
+    document.getElementById('pickFromBtn').classList.remove('armed');
+    document.getElementById('pickToBtn').classList.remove('armed');
+    showStatus('Mode pilih '+(which==='from'?'DARI':'KE')+' dibatalkan.','ok'); return; }
   pickMode = which;
   document.getElementById('pickFromBtn').classList.toggle('armed', which==='from');
   document.getElementById('pickToBtn').classList.toggle('armed', which==='to');
@@ -1919,7 +1942,7 @@ let savedPlaces = {home:null, work:null, fav1:null, fav2:null, fav3:null};
 try{ const raw=localStorage.getItem('jaklingko_saved_places'); if(raw) savedPlaces=JSON.parse(raw) || savedPlaces; }catch(e){}
 for(const k of ['home','work','fav1','fav2','fav3']){ if(!(k in savedPlaces)) savedPlaces[k]=null; } // V85: data lama cuma home/work -> fav1-3 ditambahin null
 function savePlaces(){ try{ localStorage.setItem('jaklingko_saved_places', JSON.stringify(savedPlaces)); }catch(e){} }
-const SAVED_DEFS=[{key:'home',emoji:'🏠',label:'Rumah'},{key:'work',emoji:'🏢',label:'Kantor'},{key:'fav1',emoji:'⭐',label:'Favorit 1'},{key:'fav2',emoji:'⭐',label:'Favorit 2'},{key:'fav3',emoji:'⭐',label:'Favorit 3'}];
+const SAVED_DEFS=[{key:'home',emoji:'<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>',label:'Rumah'},{key:'work',emoji:'<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 20.5v-3h4v3"/></svg>',label:'Kantor'},{key:'fav1',emoji:'<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3.5 14.6 9 20.5 9.7 16.1 13.7 17.4 19.5 12 16.4 6.6 19.5 7.9 13.7 3.5 9.7 9.4 9"/></svg>',label:'Favorit 1'},{key:'fav2',emoji:'<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3.5 14.6 9 20.5 9.7 16.1 13.7 17.4 19.5 12 16.4 6.6 19.5 7.9 13.7 3.5 9.7 9.4 9"/></svg>',label:'Favorit 2'},{key:'fav3',emoji:'<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3.5 14.6 9 20.5 9.7 16.1 13.7 17.4 19.5 12 16.4 6.6 19.5 7.9 13.7 3.5 9.7 9.4 9"/></svg>',label:'Favorit 3'}];
 const savedLabelOf = key => (SAVED_DEFS.find(d=>d.key===key)||{}).label || key;
 /* V85: ketik 'rumah' / 'kantor' / 'favorit 1-3' (juga 'favorite' / 'fav') di kolom Cari Rute = pakai tempat tersimpan */
 const SAVED_KEYWORDS={'rumah':'home','kantor':'work','favorit 1':'fav1','favorit 2':'fav2','favorit 3':'fav3','favorite 1':'fav1','favorite 2':'fav2','favorite 3':'fav3','fav 1':'fav1','fav 2':'fav2','fav 3':'fav3'};
@@ -1931,14 +1954,14 @@ function renderSavedPlaces(){
     // V22: kolom Rumah/Kantor sekarang INPUT kayak kolom Cari Rute (Dari/Ke),
     // bukan teks mati + tombol Set. Jadi bisa langsung ketik halte di sini.
     // Tombol Set = Dari / Set = Ke DIHAPUS (V22) karena sudah tidak dipakai.
-    const mapBtn = '📍'; // V282: emoji saja, kata-katanya di title + hint
+    const mapBtn = '<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>'; // V369: ikon pin garis, senada tombol lain
     const mapTitle = 'Set ' + label + ' dari peta: pencet ini, lalu klik 1 titik di peta';
     const val = p ? p.label.replace(/"/g,'&quot;') : '';
     return `<div class="saved-row"><span class="row-label">${emoji} ${label.replace('Favorit','Fav')}:</span>
       <input list="stopList" id="savedInput-${key}" class="saved-input" value="${val}" placeholder="${label}: ketik halte / jalan / koordinat..." onchange="saveSavedFromInput('${key}')" oninput="onGeoInputSaved('${key}')" title="Ketik halte / nama jalan ${label}, pilih dari daftar, otomatis tersimpan">
       <button class="saved-go-btn" onclick="goSaved('${key}')" title="GO: lihat lokasi ${label} di peta">GO</button>
-      <button class="saved-map-btn" onclick="armSetSaved('${key}')" title="${mapTitle}">${mapBtn}</button>
-      <button class="saved-rename-btn" onclick="renameSaved('${key}')" title="Ganti nama ${label} (titiknya tetap)">✏️</button>
+      <button id="savedMapBtn-${key}" class="saved-map-btn" onclick="armSetSaved('${key}')" title="${mapTitle}">${mapBtn}</button>
+      <button class="saved-rename-btn" onclick="renameSaved('${key}')" title="Ganti nama ${label} (titiknya tetap)"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5a2.1 2.1 0 0 1 3 3L8.5 18 4 19.5 5.5 15z"/><path d="M14.5 6l3 3"/></svg></button>
       <button class="saved-clear-btn" onclick="clearSaved('${key}')" title="Hapus ${label}">✕</button></div><div id="geoSaved-${key}" class="geo-suggest"></div>`;
   };
   el.innerHTML = SAVED_DEFS.map(d=>row(d.key,d.emoji,d.label)).join('');
@@ -2032,7 +2055,11 @@ function setSavedFromCurrentTo(key){
   showStatus(savedLabelOf(key)+' tersimpan: '+src.label,'ok');
 }
 function armSetSaved(key){
+  document.querySelectorAll('.saved-map-btn').forEach(b=>b.classList.remove('armed'));
+  if(pickMode===key){ pickMode=null;
+    showStatus('Mode set '+savedLabelOf(key)+' dibatalkan.','ok'); return; }
   pickMode = key; // 'home' / 'work' - ditangani di map click
+  const _b=document.getElementById('savedMapBtn-'+key); if(_b) _b.classList.add('armed');
   showStatus('Mode set '+savedLabelOf(key)+' AKTIF: sekarang klik 1 titik di peta. Titik itu langsung jadi '+savedLabelOf(key)+'.','warn');
 }
 function clearSaved(key){
@@ -2071,7 +2098,7 @@ function showDirLegend(route){
   // Default: SELALU terlipat saat pertama muncul (cuma bar judul kecil di kanan atas).
   // Biar tidak pernah nutupin peta / popup halte. User pencet + kalau mau lihat.
   const isMobile = true;
-  let html='<div class="legend-head" onclick="toggleLegend()" title="Legenda arah"><b><span class="legend-ico">🎨</span><span class="legend-title"><span style="color:'+(route.color||'#00609C')+'">'+route.short+'</span> • Legenda arah</span></b></div>';
+  let html='<div class="legend-head" onclick="toggleLegend()" title="Legenda arah"><b><span class="legend-ico"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-.8.7-1.5 1.5-1.5h1.9a3.3 3.3 0 0 0 3.3-3.3C20.5 8.6 16.7 3.5 12 3.5z"/><circle cx="7.6" cy="10.2" r="1.05" fill="currentColor" stroke="none"/><circle cx="11.2" cy="7.2" r="1.05" fill="currentColor" stroke="none"/><circle cx="15.2" cy="9.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="8.2" cy="14.6" r="1.05" fill="currentColor" stroke="none"/></svg></span><span class="legend-title"><span style="color:'+(route.color||'#00609C')+'">'+route.short+'</span> • Legenda arah</span></b></div>';
   html+='<div class="legend-body"><div style="color:#666;font-size:10px;white-space:normal">Tap 1 warna = tampilkan warna itu saja. Tap lagi = tampilkan semua.</div>';
   shapes.forEach((sh,i)=>{
     const isActive=(typeof selectedShapeIdx!=='undefined' && selectedShapeIdx===sh.shapeIdx);
@@ -2428,7 +2455,7 @@ function useMyLocation(){
     const btn = document.getElementById('btnLocate');
     // 1) Bukti visual LANGSUNG: kolom + tombol berubah detik itu juga, sebelum GPS dipanggil
     if(fromEl){ fromEl.value='📍 Mencari lokasi GPS...'; fromEl.style.background='#fff7ed'; }
-    if(btn){ btn.textContent='⏳ Mencari GPS...'; btn.disabled=true; setTimeout(()=>{ btn.textContent='📍 Lokasi Saya'; btn.disabled=false; }, 8000); }
+    if(btn){ btn.textContent='Mencari GPS...'; btn.disabled=true; setTimeout(()=>{ (window.__gambarBtnLocate?window.__gambarBtnLocate():btn.textContent='Lokasi Saya'); btn.disabled=false; }, 8000); }
     showStatus('Mencari lokasi GPS... Kalau 5 detik tidak ada jawaban, kamu langsung bisa klik titik posisimu di peta (mode 📍 Dari sudah aktif).','warn');
     // 2) Fallback langsung aktif: jangan tunggu GPS. Kalau GPS berhasil, mode ini dimatikan lagi.
     // Ini yang bikin tombol ini tidak pernah "diem": kalaupun GPS ke-blokir total, user tetap bisa klik peta.
@@ -2823,7 +2850,19 @@ function filterDesc(){
   return 'Seimbang: jalan kaki + transit paling efisien';
 }
 async function searchRoute(from,to,opts){ opts=opts||{}; const walkW=opts.walkW||2; const boardBase=opts.boardCost!==undefined?opts.boardCost:0.3; const alightCost=opts.alightCost!==undefined?opts.alightCost:0.4; const banned=opts.bannedRoutes||new Set(); const bannedPenalty=opts.bannedPenalty||0; const mustUse=opts.mustUseRoutes||null;
-  const fareMode=!!opts.fareMode; const fareW=10; // V159 Termurah: 1x bayar Rp 3.500 = +10, sengaja gede biar uang ngalahin kenyamanan
+  const fareMode=!!opts.fareMode; const fareW=10;
+  /* V357: Dari-Ke dekat (<=200 m) = jalan kaki langsung, jangan mampir halte.
+     Dulu titik yg sama persis pun disuruh jalan 94 m ke halte lalu balik lagi
+     94 m, karena mesin memang selalu mulai & selesai di halte. Pengecualian:
+     kalau user maksa lewat nomor tertentu / lagi cari rute lain (banned),
+     biar mesin tetap jalan seperti biasa. */
+  const _directKm=haversine(from.lat,from.lon,to.lat,to.lon);
+  const _walkOnly=()=>({type:'v2',
+    legs:[{type:'walk',fromLabel:'Titik awal',toLabel:'Tujuan',dist:_directKm}],
+    rides:[],transfers:0,totalWalk:_directKm,
+    fromStop:(nearestStops(from.lat,from.lon,1)[0]||null),
+    toStop:(nearestStops(to.lat,to.lon,1)[0]||null),endStopId:null});
+  if(_directKm<=0.2 && !mustUse && !(banned&&banned.size)) return _walkOnly(); // V159 Termurah: 1x bayar Rp 3.500 = +10, sengaja gede biar uang ngalahin kenyamanan
   // V159: kunci state + ingatan "udah bayar Rp 3.500". Di luar mode Termurah kuncinya persis kayak dulu (tanpa suffix).
   function stateKey(stopId, route, paid, used){ return stopId+'|'+route+'|'+(paid?1:0) + (mustUse ? '|'+(used?1:0) : ''); } // V255: ingatan tap dipakai semua mode, biar rute yg keluar-masuk halte beda kena biaya lagi
   // Halte awal: halte dalam 1.5km dari titik asal (maks 12, TETAP), halte akhir sama - via grid, bukan scan semua halte
@@ -2978,6 +3017,9 @@ async function searchRoute(from,to,opts){ opts=opts||{}; const walkW=opts.walkW|
   const rides=legs.filter(l=>l.type==='ride');
   const transfers=Math.max(0, rides.length-1);
   const totalWalk=legs.filter(l=>l.type==='walk').reduce((s,l)=>s+(l.dist||0),0);
+  /* V357: hasil tanpa naik kendaraan sama sekali (cuma jalan ke halte lalu
+     balik) selalu kalah sama jalan kaki langsung Dari->Ke. */
+  if(!rides.length && !mustUse && !(banned&&banned.size)) return _walkOnly();
   return {type:'v2', legs, rides, transfers, totalWalk, fromStop:startStops[0], toStop:endStop, endStopId:best.endStopId};
 }
 
@@ -3782,9 +3824,9 @@ window._pinPts=window._pinPts||[];
 function pinBtnsHtml(lat,lon,label,onlyStar){
   const idx=window._pinPts.push({lat:lat,lon:lon,label:label})-1;
   let h='';
-  if(!onlyStar) h+='<div class="pin-act-row"><button style="background:#16a34a" onclick="pinUse('+idx+',\'from\')">📍 Jadikan Dari</button><button style="background:#dc2626" onclick="pinUse('+idx+',\'to\')">📍 Jadikan Ke</button></div>';
-  h+='<div class="pin-star-row"><span>⭐ Set:</span>'
-    +[['home','🏠 Rumah'],['work','🏢 Kantor'],['fav1','⭐ Fav 1'],['fav2','⭐ Fav 2'],['fav3','⭐ Fav 3']]
+  if(!onlyStar) h+='<div class="pin-act-row"><button style="background:#16a34a" onclick="pinUse('+idx+',\'from\')"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Jadikan Dari</button><button style="background:#dc2626" onclick="pinUse('+idx+',\'to\')"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg> Jadikan Ke</button></div>';
+  h+='<div class="pin-star-row"><span><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3.5 14.6 9 20.5 9.7 16.1 13.7 17.4 19.5 12 16.4 6.6 19.5 7.9 13.7 3.5 9.7 9.4 9"/></svg> Set:</span>'
+    +[['home','<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg> Rumah'],['work','<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 20.5v-3h4v3"/></svg> Kantor'],['fav1','<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3.5 14.6 9 20.5 9.7 16.1 13.7 17.4 19.5 12 16.4 6.6 19.5 7.9 13.7 3.5 9.7 9.4 9"/></svg> Fav 1'],['fav2','<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3.5 14.6 9 20.5 9.7 16.1 13.7 17.4 19.5 12 16.4 6.6 19.5 7.9 13.7 3.5 9.7 9.4 9"/></svg> Fav 2'],['fav3','<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 3.5 14.6 9 20.5 9.7 16.1 13.7 17.4 19.5 12 16.4 6.6 19.5 7.9 13.7 3.5 9.7 9.4 9"/></svg> Fav 3']]
       .map(([k,t])=>'<button onclick="pinUse('+idx+',\''+k+'\')">'+t+'</button>').join('')
     +'</div>';
   return h;
@@ -3852,7 +3894,7 @@ function showPickedOnMap(lat,lon,label,slot,noFly){
     const oldMk=window._geoPickMarkers[key];
     if(oldMk){ try{ map.removeLayer(oldMk); }catch(e){} }
     const _pinColor = key==='from' ? '#16a34a' : key==='to' ? '#dc2626' : '#2563eb'; // V241: Dari hijau, Ke merah, sisanya biru
-    const _popHtml = '<b>'+String(label||'Lokasi').replace(/</g,'&lt;')+'</b>'+pinBtnsHtml(lat,lon,label||'Lokasi')+'<br><button class="pin-del-btn" onclick="removePickedPin(\''+key+'\',true)">\uD83D\uDDD1\uFE0F Hapus pin</button>'; // V241: tombol hapus pin di popup
+    const _popHtml = '<b>'+String(label||'Lokasi').replace(/</g,'&lt;')+'</b>'+pinBtnsHtml(lat,lon,label||'Lokasi')+'<br><button class="pin-del-btn" onclick="removePickedPin(\''+key+'\',true)"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg> Hapus pin</button>'; // V241: tombol hapus pin di popup
     const mk=L.marker([lat,lon],{icon:pinIcon(_pinColor)}).addTo(map).bindPopup(_popHtml,{autoPan:false});
     window._geoPickMarkers[key]=mk;
     window._geoPickSeq=(window._geoPickSeq||0)+1; // V240: cap waktu pin, buat ngenalin panggilan basi
@@ -3933,7 +3975,7 @@ function pickGeoSearch(i){
   // Sebelumnya geoSearchMarker & pin 'other' hidup sendiri-sendiri, jadi 2 pin biru numpuk
   // dan pin merah-hijau ga hilang pas cari jalan di Cari Jalan.
   if(typeof removePickedPin==='function'){ removePickedPin('from'); removePickedPin('to'); removePickedPin('other'); }
-  geoSearchMarker=L.marker([it.lat,it.lon],{icon:pinIcon('#2563eb')}).addTo(map).bindPopup(_popHtml+'<br><button class="pin-del-btn" onclick="removePickedPin(\'search\',true)">\uD83D\uDDD1\uFE0F Hapus pin</button>'); // V241: pin Cari Jalan biru + tombol hapus di popup
+  geoSearchMarker=L.marker([it.lat,it.lon],{icon:pinIcon('#2563eb')}).addTo(map).bindPopup(_popHtml+'<br><button class="pin-del-btn" onclick="removePickedPin(\'search\',true)"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg> Hapus pin</button>'); // V241: pin Cari Jalan biru + tombol hapus di popup
   setTimeout(()=>{ try{ if(geoSearchMarker) geoSearchMarker.openPopup(); }catch(e){} },1150);
   try{ map.invalidateSize({animate:false}); map.flyTo([it.lat,it.lon],16,{duration:1.1}); }catch(e){ try{ map.setView([it.lat,it.lon],16); }catch(_){} }
   const el=document.getElementById('geoSearch'); if(!el) return;
@@ -4251,11 +4293,11 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
 <div id="aboutModal" onclick="if(event.target===this) closeAbout()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9000;align-items:center;justify-content:center;padding:16px">
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
-    <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V355</span></p>
+    <h2 style="margin:0 0 2px;color:#00609C"><img class="logo-tj" style="height:54px;width:auto;vertical-align:-17px;margin-right:4px" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAADeCAYAAADb2n73AAAdFklEQVR42u2df4hVxfvH3/ezsbKxoaysKMqKoigbG4qhGIaxsWFsKIZiGIqhFEZhGIpSKEpRtBiJkSSJoiiKi6IoiaIkhqIoiaIoK4mSJEqSfMXFxWW/f8ycPHvumV/nnHvOufe+X3DZvff8njPznmeeeWamgEW/gBBCAOB/TAJCCAWBEEJBIIRQEAghFARCCAWBEBKJF5gEVU8NgDr5fy+AHvmXUBBIBVELoA3ANACjAEwCMCbiuR4AuAjgBoBLAI4DuMskpiCQ/DIBwCIAS6UYJEkjgBnyE+QAgB8BnOQroA+BZEsLgF8B9AH4A8CyEoiBidkATvjuYQZfCwWBpEc7gN9kAbycswI4wSdQt6XFQigIpASskwXtMIDpZXC/TQC2yXveD2AoXyF9CCS+Ob4Lz3sBkqAHwE0AVyAcgz0AuuW2WvkZCGCcbJI0JPQcs+X/KwF08NXmkwJHO+aSZQB+iHmOvQA6AZyC6CVIgnrZLJgtmwNxxGILgI/4qikIRM0cAPsiHPdY1rqdAK6lfM/18r6XSbFwZT2AtXz1FATSn3MAJkcw/2cBOJqTZ2iWTRxXYXgMYIiv6UIygk7F7PkGwvFmKwY3AIwEUAAwwEIMBkI4IZdBOPf+kdez+fwD4KA8drpFE+EagIny3gqy2WJrZTwBcIzZgRZCtdIE0TVnSweEQ87EPAAfAmgt8f2fArARIjDJxHxpOdjyhjw/oYVQFVxwEINZsrZVicEYiK5Ir1bfk4IYQFoM+33X/RWiVyKM3fIZpkgLx8RvAP5C+kFWFAQmQapMkoVnksW+b8lCdChk22QAP8tzdUEEK2XNDIhAqT4Ix+i0kH3OAxgvPyZ/wXAATwEsZrahIFQiU6VlYOKkFILjIdtqZSE5J5sFeWUOgNPyXhsVfpAXYde78AtEUBahIFQM8wGcsdjvbQBvKradkwWsnMzoWgD3pRDWhGxfD2A0gFuG86xB/LgMQkHIBQdhdqitlVbB0RAz/BnceiHy2lR6JgWtLbDtlhSF9wznWAbgT4WwkIRgL0Np6bPYZwSK5xaoA3AdoieiErkL0T0ZFkF5X9HM8DMAIgaD0EKoGDE4L62CoBisg+iTb6rgtBkuC/6GkG1DAGw2HP8UIgiKUBAqQgwmQnTB+Zkjj1tTRem0XD7zgsDvHwMYbDj2KtTdnISCkBuuG7a/DTENmZ+ZiDaGoVLYgeK5Ex4CGGQ47jKzGwUhzxyDGDasYiyKHYcH5afa2YbinphHslkVxxojDnA+hPSaCQVmZiNTZZoUQtLuCdTzQvTJJsZDJiEthDzwt6MYzKYYGMU1OCvUi9CHPf/DZKMg5AHd9GC3QsTgG3kM0fMbRJSin/EAdjJpKAh5pQXPpwYLY3Tg+3IAq5hs1iyWaeZnoWVaEwpC6ui83CMC36cjvN+d6NkA0Quja4INgjn8mVAQSsppzba30D/gqE2awCQaB1E8enIIxGSxAyB6IwgFITOWInx4LyCi7PwjFRvBmYCSEmD/UnQPILpxGcJMQciUGQB+Umy7ARFl528m3GeSJUYXGLJMQcgZvyp+vwPhBfdbBmwmJA99BRSE3PCVZtvIwPcLTK7EGQvOzExByBFfKH5fH/j+DSp7tGJWYnCTyVBaGLpsj27GI/9UYHVgrEHSjJRNMkJByAVNEHH2YQSH6T5hciVK2AQyhE2GTFFNmb4X/QfUbGJSJcpoigEthLwxULPNPw/gNACfMLkSo8AkoIWQR7Ypfj8S+H6aSZWoZUAoCLmjBurBS+/4/p/PpEpUDBhrQEHIJT8rfg8uq7aLSUUxoA+hshkH9TJiHb7/VzCpEoFdi7QQco0q7iC4stJ3TKrYDMtADIYz2SkILjQofj/p+38qkyk2gwDcS/maqyBWlyYUBCtUjsTgjMn7mFSxfQZpz2WwByK0HOg/nJpQEJSouho/9f1fmzOzswfA5xCRk4XAZzSKHaFZMx7pOxBPAJgXsBQIBcGIKhjJP7gmT9OhzYWYOeh7hE9FfgvCEVoA8FlOLIMbKV9zB4DWwG+LmdUpCCZUZuTqwPe8RCUWAHQ67L8RwEsZ3u8QZNO1yOYBBSESqpp/cw4zV9Tw3scAXsnofh9klFZbFb/PZJanIOhQZZBHOWsujI15/BX094mUmsEZp5dKED5klqcguHI0Z7VKAclMFvJjij6DtJdZm2O5XzuzNwVBxXQL/0FbmTYTVLxe4vsdmYHP4CpEl3BwjEknszgFwQXVIKVLvv+z7KoaUIJz/l7C+x2P9CMQz+D5zMzBsPIjimNqmPUpCFHbk60ZWgbltAbBSKTftXgb/aNHJ1iK3xxmfQqCLRdzcA+lniykuwT3m7ZlsA/miW1VfpcZzOYUhCD1it8P+f6fXIFiAIioyyQtg7TZpqnlR1kcP43Zn4IQROVQ3Ov7f2oFikGSbeghGVgGXQAWabYHhSLMwcmgJQpCEaquxBsZ+Q/KbU7BEUg/6OiqRWGeF/i+mVmdgmCDzZqBrRUoBqMSOMdYpD878h+W72xS4Du7HjVwxiS3glFfgZZB3MlhX4IIhU6T+xBrZ0ZBFRPRgPSDp2gh5Jiwocxpm8Av5eS5XcQrbTHYEEMMdAxkEaCFYCJNQcjCZ9AX49gsehN+Rem6CBvBCV4pCBHNy2oXgyyWV7sOMfFtqaCFQEEwcikF/0G5icEApB8x+TeAoTGOr7W45zpmd/oQTIX9ZokFoRwtg7TF4HZMMbAt7PUsBrQQ/DVIGKWcADQLMXhWZvd7AuZwZEILIXFsvNY1ZS4GJ2I8w7AM7nc/0g0Ee8RiQAvBpbD3VmkzYRjSXzfhdgaWQQ+LAQXBo9tCKB5WoRgMRvrBOl0lEAMbMaeFwCbDf6jiDeoTrEHKzWeQxbRnF1CagUY2wVMPWQxoIZgyTEOVNhMmIv0gnb+Q7cI3j1kMaCGYGFOmYvBHjGM/Q//4izT4AdmvgkULgRaCkXFlKAZxI/o2pny/55DuxDOqYe50KlIQnC2EXth33ZVbMwEAFqZ8v11If3KSRczWbDLYENbTEDRjj1awGADAzhTv93JKYhCcR3E2szoFwYYrIb8FrYFTFSwGaTdrWlK61gGLfY4y+1MQgtiM3rthsDDKWQzS8rJfRWlHLQbxr8WgGhNxiNmfguBS2D10i5q8mME9H07wXGkIwi7YTXuWJH6rboKFaFAQiDZT+Jdue5ijZsIxJLsu4dAS3+9fUK+MlRaqyVXuMPtTEGxr/wWB79dy4jNoK6O0/RvZxBk8NrxLQkFwJpiJVuZADErFpBJZBkMzenffBr6HRZ7eYhanIKiwWbbtiPQ3VGJvwq6Ez3cd2UYgfu37v91SNCgI5D9U3U/B7sfxGdzb4RSukaT3fwXS7U0IcjzwXSUIe5ntKQgqtls2G9LmVyTrQCy1FXIMwHcZp1kwBHupYj8Oe+7XBl70C1PBXCB6kV2Yd19meSMaWUxuYnP/fQr/wWhmeVoIOh5aNBkqXQy8a7ssiDJQHpMHMTgb+L5Jsd9qZncKgolPQ35bUmVi4HFfNld0YcbDIZZj/zdH7/CjwPdP6D9gkyGpwrgEwNYqFAMVXhzGuAwtJ5fmQi2ApyH7PEY2S+flGg5/1tOZgRgcy3maNOf8/oLORJVzs4PZmxaCLd9BDJvdkvJ1zwCYyuRPzDrQWVsFJhUtBFtWVqnPoNwJxh6oZkc6xaQKh07FfEAxSIa3fP/XADio2G8hk4qCQDGobII9BqqJZo+CoxvpQ6AYVJXvQNWzQN8BLYTcsodJkBhzA9+3KfbjyEYDdCrSMih3rkF0D/tRTcTyCpOLFgLFoLJ5OfD9T8V+h8DVmSgIFIOK5r3A93YAoxT7zmJyURAoBpXL7yjuWVDNGbGeyUVByBN/MgkS5/XA902afdcyuSgIeaAGYrmyUUyKRHkj8L0V6hGNtA4oCLmhHemvXVjpbET/0OMGACdoHVAQyoFDyGYuhUplJcRy9X7+0ezPICQKQuYEmwdbkc1gqUpjLYqHLP+t2X8wk4yCkDXDIRyIwbDZDnD9wDhsCfEF7IB6vYe1UK+yRSgIqTAZYlESQMTSrwlsnwXO8BuFbhRPidYK/UzYdCRSEDJlOoBzgd/WodjzPQjhy86TcG6heBHdJuidiC8y2SgIWfOb4vdNAH4O/PYK1Os/kP5mf3CK9DkQ07yrmCItCkJByJSXNds+RHEE3QeGY5iexWb/GgD7NMesBnCeSUdByAPXZO2koh3AhZBjCgB6mHz9KKB4he0Nsgmm4l1wjUYKQs44j/5TeAWZBOCnkN8HMOn6iUGQGQCWa47ZCuAAk46CkEeOo9gj7mcpwqdZL6B4TH81cUQhBssgFopRcRIM/EoUTpCSPFsgxjD8pNjeBjHy8XWIEXsecwHUQ0zF3lIlaXUXwFgUOwLrICIQ6zTHHgKHNNNCKBM2A3jHsM9pFMcqPIbohaiGWYHfBzAiRAzaATwxiMF2igEFoRzN4DcN+6xDePjtTmlCb63AdNksn213yLb9UM9p4LEWopeGlADOupwONpOjvIXihUY85gPYVeZpoFsjswbAM4tzDAZDkmkhVITwmjkG4LJi2255jp1l+OydED0pKjHYZikGIykGFIRKE4Wzhn1apDWhWqB0oTzP6jIoHB3yXuciPNZigXzWRYbz9MjzcHEVCkLF8RqK1xAIY4UsLKpZgL6V5nNB/p+X4Kav5T0VoB7y7fWy7LA4349gnAYFocLplAVmu8W+m2ThMYXsDpDnfAPpxjMcgnCceiLwpWbfNfJZbJa7vwfRJf4ps0vaZiydilnSDOCqw/43ZQG0NZ/rIYZlz4EYkdkc8T6vQERiHoIIBrJd32AgxApVMxyu9S4YeUhBqHJM/e5BtkI4GKMua14HYAKAcbLQNsrfH8va+RaAS4g+f8M4ALMBfON43BRwgBIFgQAAZkK9fLmO89JUP57x/bfIZsGcCMd+Kf0PhD4E4muPFyAcjy5Mlu3yPvk5EbFQutImfRvedS9HuO4S+cwUg5zAsQz546wsJC1QxyXoaJWfoO/hijz3Rfld54eogZiZaJQ0/1vl36TGWMxFdQ/mYpOBRGY4gFVQd0GWC0cgJj2hj4BNBhKDuxDdbwWIAVN3y+z+V/runWJAQSAJ17IjIIKStuf4Pm8CmCiFoIOvjYJASstDiBF/BYiJSD+G6C7Mil6IiMnx8p7GQnRbEvoQSMYMhOjCbAMwDckvNHsPwjF5EmI59rtMcgoCKU+aIRaf9T4NEIvK1MrtPRATljzG856Ju+BaElUDux2ri2sontGYEPoQCCEUBEIIBYEQQkEghFAQCCEUBEIIBYEQQkEghFAQCCEUBEIIBYEQQkEghFAQCCEUBEIIBYEQQkEghFAQCCEUBEIIBYEQQkEghFAQCCEUBEIIBYEQQkEghFAQHFkDoM/3eQqxpBjJB7cD7+dcytdvk3nimfx0AZhahe/hTOA9dAGoy8ONJb2UW5/i9xcgFgQl2TEBwB/KfJAOqvzxMYDNVfQu+jJ+D5k3GRawPGbOcs22gSlcv0mz7ZMqeg9zqqXJsFiz7SLLY+bM12x7lML1l2q23aAwV5cgcPXg7KnJcc14tIreQ659Ji9Uy4NWOQ2y0LVALPXuCUQdgJUp3cMYzbZDfEXYXWmCoKKT7zpzHgJ4O6f3dhHAvSp5DzM027ZUUpNhtmbbgZSfaRyAPejfrRP2uZCAVdMGYBOA/QAOyv/nJWReXzXc/4kUrLJRALZZpOUfAKZrzrNCs21tCnniCwBPDM/wp+E+k2CZQRhtGQrgOwD/Gp7puqEpX0RS3Y5dBpOw/zXN1AGYCeF9nhZiXs4KOWY+gF0R7/8NAKcs9muWBWSy5XnfAnDcct8mADsMBUvFywCuKbZNRni8wUgAdzRCdyxiWr4D4Ejgt2caH4YpP/wfgHrFtkcABmmeYYcsPK50RGhKjQGwSH6GK95Pn+W57gEYprjGdUTzB20H8EFaFsKYhM6zWCbaE1nLTwvZ53iIeHTFEAMA+A3AV5rtk+R9XXUQA8hC1Qd9lxukZXE7ohhA3lejYttyzTFhQtwXQwwA4DCKezSiZOBx8l7qNfsM1rzPYxHFwLNoNlju61lQXdISGR6yzy24de1eVFynC9Gdw4sgAqJSsRBslW8rgCWKbRdkwbPxe/RGuHZU62W2bBKU4tzei9qWwPmPyNo5yFMAtZb3VIq0bARw3/GedceY0vNnAB+WMD94NAD4x+IcvTLPuuSj8ejfFXtdCmSpnykRC6HFcr+jCjFokRlxkuV5/GLwb8JtvGAtuyYhMQDCg29aExIDAGhX/K4SgwcWFkMcpln4l7YqmmVRxeCTBMUAmkL4q6UYAMCn8q+tb6kjIAb7EhQDzz9VUkH4QrPtIUQvw2iEe7n3AbjscK3PAyaUzgzrBPARgNelz8HGizsqYHauS/BFfBPy2wlDm2+KrC3Gy/S7a7jGZMsMjUB6rJIFUcVeAO/L2vxtAN86pKXOqRXsbpxnEKZvNWLQJJteKq7JCulN+Qyfw9y70aSwhmc4vPfNFoJw0/dsKwMVhq4AX5HP8Q6EH+xrPO9WVtFc6iZDX0TzZJs0l10YhOdRdX2a9terhjZuu+H8Uw3trRsAPkP/gJoPpblqW7P9oiksIzSFX2c+vov+vTprNKI2BcB5Q1regXA+qngC9aCcV+W7sM0f6+T9qngTwEnN9j2aQjdMU/h/gNr7P1q2/22aX7pnHKixZjfKvBSGzqGqGx+0XOMDCeaRRC2E4Zpt3xvMSVcxeID+IbYFmSje50X591XDeXSZyjv/GUPGHI/i6Lot8h5sUYlBj8ESGG9x//5CpuJ8IC396el9H2l4hvOabRehd6YeCIijTgyGGN4bALznywPB59BZAmc1224FrFlXMejwFVDTPqoKakDg4z1Xb8Q8rk3HuIFJKxzMQT+nDef9QJrMLv6Ebss24QZNrR/mRwiquS5Buy3TTdejYZPpClJQG+X+3VIMTlpe/7FFepqoh7pX5I6FmbzdwsI0OsEipn/QsjCda7rBdH8M4JWAgCBgPaq4a8jfUUYJn3GoNBIVBF2ghapff6nhnIOl7yFplknzUIXXd64z++OE+fb4/m837PsMIobhpEWB0llhUaw3GxZA9PGr+FL+bTMUhMuG9BqC0jEO6uHgwZp0v8FKmmK41lCkgyl+xFiuXkD6/KTZ9pKFUwQWiT8JoveiBSLAqd7iOM/jPVtTC/TEuC9/E2OCYd8aPHc4XoKIc+/U1EBhzIshJvBZS1Pl/TbLmtImc++0EIQLButyVkL5rVbmh0kQTtdp6O88NqVRE0QXoypPmMSgLkKlaaJBvo9mmcfbYNcT8X0pBWFFhAynG4K7JKIYjIHwki+OmXGuGdq8HZb3oqIzkOFnWt7XBPn5zudLec+ieTDfsm0cvP91hmPhICZRiSsGPxisVxu893XbUIGZOKzZ9rmDACwwWLg2fFtKQdBNarE6gnWwNWGz1QXvfhdF9Il4zLE8fhaiBwE1+qyH9VCPBWiwaLrYmpoubPa9n6g0Qx2KrSs0Fyxrf1taDRVI3HOYxi+0wK1b3oTRHxGnl6FJ004J8+oOhzpu4LzjtZ9GEINHFsqp88pfsrjGVw7XH5/AC14j/Q1BZjqI9V8RxEDXFl0v/8YJEPrCcf9zEIFCoxLKDxvlX12fvI0/qTlGGpyIIAY6C/uszQlKMYXayQgv2WU+vS64df+shPBUL4nxTLZNmRqHmuAGzN16ttdsDbGebCyxJ9B3HQcti/UyLXVdu15lECe6zqXJchpu40u2SFN/kGYfr0tUJzBHLK41yeIaYWwyWBZhAlZA+IAoFwGLLAjzIjgulkbwOQQ5Y2inP4QI8hiG533QHYbmgGdCT43pP9hkyIRh3JH3+F5MUdjk0HR55CtIdQYB+AAiSKoA0QfuNU9Mw4TrEZ8Gi31mQt+b4lU2E3354SMp8Drn6CnD9rOWz7A4QgEdBfMck6shgqa8Z/rM4r3/bnPDUSMVL0M9hkHVbxw1otFjOkQ4sSrzDjAcr7r+Wlnz7dDUrDZdobrnc+lKbZZNj9mO76RgcS8P5b3oIucuyQIU5Vm3SxHZY6g0Bshn1AlLJ4C5MdLclKd03dAF6CMnX4Xd/AV9GlEeVIJ8dFXRTNkNEXpeMgtBJQYq7/WCBJwzKjG4ayEGOrP4a4t7jBsX4XL8NYjw0oLPPL9icYzp3fgtMVWX3wMLMdDV/p9ZWJAFKeAmE3aORYGOU8H8YLBwdfnBRgyGR7A4PzGIqCkfNTtaqIkIQm0E03+VwfyJw0SLff5U/N4Ns+fVpjC3WLQ1f0L4rDamUXMXIaLg7ln6BXTdXJ7DT9XsesfiWf8yNEdqHXwxJtNb55j8KkbzU3fezy38BzYst3xfNs3O92COgdlkaAKVTBB0puxRR+UC4nfnPTAcu0GTST/y7RPHf7DUIoMtjdFW9kx5G79Nk6HA6nwwpt6eeVD3FHn+BZ3z+KOQ9r2OLyJYKqbasAnqaNQei9rd1gGus5LuOVoUlwzXatVYF05zmkYRhBUxMlRU5ZqBaLQblHqnhZofiCkINmsONCaUBjMsmhVRZ2WaCXXcv7/ptUizz27LCsQkbjURTfVp0AcaeT1R8xMQhOGO6atzauus2FHQD6NfWGpBmOTYnJgZwXRyueZhhbn2xGA+v2957TiLiNyx3O8+1N7yVdA7ml73/b/IQtgmaPY5o7AIn0FMIquzonotLBRX605lCejM+X0hAuvNK3naUNB3WjQpbNYYiTLNma7ZeT3EsmuTvqA/Dc1VpwFfrpGKppf91Pe/N8HoKosa2sRjgxXgGvXX6aut2h1NOxdl73C4p9MRMtFO9O9O0pmpWwJmsepZXNPyLJ47CBstLIiwJqOu0vjZQbz9AutqqX7s+x53jtA1hu19vgpjpKYy9QtMl+M93LX0CcWyENod9q23KDAuBTgpDqB/d1aUmApY1sqbA2qdJHcczME7Pmslyfv4GsBrvu8fRniHJtEMM99vJvgM1yBmG4JFwdxreU7bsO0mx6apLd0Q8SMotSD0Oha8oRY1lg0bE0qo8RBderYvz6aGn2+ZXu8k+MLfRXGUo64wfub7/2RC9/Aqng9zhoUv5pLi998t8lWjwrKIy3qIKdL96MLXf7Q8b5Sl3c/DLjzehDdRDNIQBNc1GnW9A65LV70cI5FuQvRN33Bo69m+nFqNGRpkRAIv/AVFbbLCwn/gESdkulumZVhffEPEc5rWrghzhMYdETkR4QPDdPENvyf0PKryNBHxYl4KDlZMIoJw1tLk9NS71aCIrqbdMLiNIT8OYKz8uNbutu3/hQ4W0F1ZoDsjpPv70E+d5dLuvSMz31nHtHxNU/tMjpGWJmvxO00BcDG1T0lLraAR/DrEx7YpFzYcebCj9XzJ90yxiTPJ6gSIrpUG6S+o82V6T6WaIbzUPYFa+VZcJYPwNLfLGrpXXvemo9lVK2vWnhBT32VWoYFSXAb6alHbZk4LxEAgbzq0Hllgz8POC+/Rp7GOxlq0ZafJe+iGcOJ6aekyKcwKRbPJ1hfTqCigFy0rotnyWWpkTXtDflxq3cUyX/f6nr1XVnJRfBeTZdN5oCwrnkV5y6JiaJB5fChEDEm37710owQktVALyZZWqPuiV8Ktt4NUMf9jElQEuq7d7UweQkGoLnRzFz5g8hAKAiHEmThzKk6GcJR0I/qKtLA8tpevKjRNJkA/yu1rJhMppSDMR7xl10m6fMkkIKUShDNIJgyZpMP3TAJSKkHoY1KVFY9gP+c/If9h41T8gclUdgxiEpBSCcIyJlNZcBFiZeoCk4KUssnwMeL1IpDSUAMRxuoa4kxILEHYzGQihE0GQggFgRBCQSCEUBCYBIQQCgIhhIJACKEgEEIoCIQQCgIhhIJACKEgEEIoCIQQCgIhpGT8PxzhrknJfVEPAAAAAElFTkSuQmCC" alt="Transjakarta"> Peta Rute Transjakarta</h2>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V399</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
-    <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>19 Des 2026</strong></p>
+    <p style="margin:0 0 14px">Mulai dikembangkan: <strong>10 Desember 2026</strong><br>Peta terakhir diperbarui: <strong>19 Des 2026</strong></p>
     <p style="margin:0 0 14px"><strong>📦 Data GTFS</strong><br>Sumber: <a href="https://gtfs.transjakarta.co.id/files/file_gtfs.zip" target="_blank" rel="noopener">gtfs.transjakarta.co.id/files/file_gtfs.zip</a><br>GTFS terupdate: <strong>20 Nov 2026</strong><br>Data di peta ini: <strong>241 rute</strong> (98 Mikrotrans + 143 rute Transjakarta lainnya) • <strong>694 shape</strong> • <strong>7.875 halte</strong><br>Mode default: <strong>Mikrotrans saja</strong> — ganti ke <strong>Semua Layanan</strong> untuk BRT & rute Transjakarta lainnya</p>
     <p style="margin:0 0 14px"><strong>🤖 Dibantu oleh</strong><br>
       <span style="display:flex;align-items:flex-start;gap:8px;margin:4px 0">
@@ -4455,36 +4497,36 @@ function closeAbout(){ var m=document.getElementById('aboutModal'); if(m) m.styl
   function onPos(pos){
     const lat=pos.coords.latitude, lon=pos.coords.longitude, acc=pos.coords.accuracy||0;
     try{
-      if(window.myLocMarkerRef) window.myLocMarkerRef.setLatLng([lat,lon]);
-      else if(typeof myLocMarker!=='undefined'&&myLocMarker){ myLocMarker.setLatLng([lat,lon]); window.myLocMarkerRef=myLocMarker; }
-      else{
-        window.myLocMarkerRef=L.marker([lat,lon],{icon:pinIcon('#2563eb')}).addTo(map)
-          .bindPopup('<b>Lokasi Saya</b>'+pinBtnsHtml(lat,lon,'Lokasi Saya'),{autoPan:false});
-        try{ myLocMarker=window.myLocMarkerRef; }catch(e){}
-      }
-      if(window.myLocMarkerRef&&window.myLocMarkerRef.getPopup())
-        window.myLocMarkerRef.setPopupContent('<b>Lokasi Saya</b><br><span style="font-size:11px;color:#666">'+lat.toFixed(6)+', '+lon.toFixed(6)+' · akurasi ±'+Math.round(acc)+' m</span>'+pinBtnsHtml(lat,lon,'Lokasi Saya'));
+      /* V356: mode continuous bentuknya bulatan biru saja */
+      if(window._gpsMarker) window._gpsMarker.setLatLng([lat,lon]);
+      else window._gpsMarker=L.circleMarker([lat,lon],{className:'dot-tegak',radius:9,color:'#00609C',fillColor:'#00609C',fillOpacity:0.9})
+        .addTo(map).bindPopup('📍 Lokasi Saya (GPS)'+pinBtnsHtml(lat,lon,'Lokasi Saya'));
+      if(window._gpsMarker.getPopup())
+        window._gpsMarker.setPopupContent('📍 <b>Lokasi Saya (continuous)</b><br><span style="font-size:11px;color:#666">'+lat.toFixed(6)+', '+lon.toFixed(6)+' · akurasi ±'+Math.round(acc)+' m</span>'+pinBtnsHtml(lat,lon,'Lokasi Saya'));
     }catch(e){}
     try{
       if(accCircle) accCircle.setLatLng([lat,lon]).setRadius(acc);
       else accCircle=L.circle([lat,lon],{radius:acc,color:'#2563eb',weight:1,fillColor:'#2563eb',fillOpacity:0.12,interactive:false}).addTo(map);
     }catch(e){}
-    try{
-      if(tripState.from&&tripState.from.label==='Lokasi Saya'){
-        tripState.from={lat:lat,lon:lon,label:'Lokasi Saya',stop:null};
-        const el=document.getElementById('fromInput');
-        if(el&&el.value.indexOf('Lokasi Saya')===0) el.value='Lokasi Saya';
-      }
-    }catch(e){}
+    /* V359: continuous cuma buat lihat pergerakan, Dari TIDAK diubah. */
     try{window.__sinkronLokasi(lat,lon,false)}catch(e){}
-    if(follow){ try{ map.panTo([lat,lon],{animate:true}); }catch(e){} }
+    if(follow){ try{ const c=map.getCenter();
+      /* V361: dulu panTo beranimasi tiap update GPS, tile fade terus.
+         Sekarang peta diam sampai titikmu >40 m dari tengah. */
+      if(haversine(c.lat,c.lng,lat,lon)>0.04) map.panTo([lat,lon],{animate:false});
+    }catch(e){} }
   }
+  window.__stopAutoLoc=function(){
+    if(watchId!==null){ try{navigator.geolocation.clearWatch(watchId);}catch(e){} watchId=null; }
+    follow=false; btn.classList.remove('on');
+    try{ if(window._gpsMarker){ map.removeLayer(window._gpsMarker); window._gpsMarker=null; } }catch(e){}
+    try{ if(accCircle){ map.removeLayer(accCircle); accCircle=null; } }catch(e){}
+  };
   btn.addEventListener('click',function(e){
     e.stopPropagation();
     if(watchId!==null){
-      navigator.geolocation.clearWatch(watchId); watchId=null; follow=false;
-      btn.classList.remove('on');
-      showStatus('Auto lokasi mati. Pin berhenti di posisi terakhir.','ok');
+      window.__stopAutoLoc();
+      showStatus('Auto lokasi mati, bulatan biru hilang. Pencet ◎ / Lokasi Saya kalau mau pin di posisimu sekarang.','ok');
       return;
     }
     if(!navigator.geolocation){ showStatus('GPS tidak didukung browser ini.','warn'); return; }
@@ -4500,46 +4542,487 @@ function closeAbout(){ var m=document.getElementById('aboutModal'); if(m) m.styl
 </script>
 
 <script>
-/* V355: pin biru (myLocMarker, dari tombol ◎) dan bulatan biru (_gpsMarker,
-   dari tombol Lokasi Saya panel / auto-lokasi awal) disinkronkan: tiap ada
-   posisi GPS baru dari jalur mana pun, dua-duanya pindah ke titik yg sama.
-   Sekalian label "dekat halte apa" dikembalikan ke kotak Dari dan pil
-   status, titiknya sendiri tetap persis koordinat GPS, tidak ditempel ke
-   halte. Saat auto lokasi jalan, kotak Dari diperbarui tiap ganti halte
-   terdekat, pil status hanya kalau haltenya berubah biar tidak spam. */
+/* V356: dua mode lokasi, bentuknya beda biar tidak ketukar.
+   - Klik Lokasi Saya / ◎ (manual): bentuknya PIN biru, diam di titik itu
+     terus, baru pindah kalau diklik lagi (refresh). Mode continuous yg
+     lagi nyala dimatikan, bulatannya hilang.
+   - Klik ⟳ (continuous): bentuknya BULATAN biru, bergerak terus mengikuti
+     GPS sampai dimatikan manual; pin manualnya hilang selama mode ini.
+   Label "dekat halte apa" tetap di kotak Dari + pil status, titiknya
+   tetap persis koordinat GPS. */
 (function(){
   let halteTerakhir=null;
-  window.__sinkronLokasi=function(lat,lon,tampilStatus){
-    try{
-      if(typeof myLocMarker!=='undefined'&&myLocMarker) myLocMarker.setLatLng([lat,lon]);
-      else{
-        myLocMarker=L.marker([lat,lon],{icon:pinIcon('#2563eb')}).addTo(map)
-          .bindPopup('<b>Lokasi Saya</b>'+pinBtnsHtml(lat,lon,'Lokasi Saya'),{autoPan:false});
-      }
-      window.myLocMarkerRef=myLocMarker;
-    }catch(e){}
-    try{
-      if(window._gpsMarker) window._gpsMarker.setLatLng([lat,lon]);
-      else window._gpsMarker=L.circleMarker([lat,lon],{className:'dot-tegak',radius:9,color:'#00609C',fillColor:'#00609C',fillOpacity:0.9})
-        .addTo(map).bindPopup('📍 Lokasi Saya (GPS)'+pinBtnsHtml(lat,lon,'Lokasi Saya'));
-    }catch(e){}
+  window.__sinkronLokasi=function(lat,lon,manual){
+    if(manual){
+      try{ if(window.__stopAutoLoc) window.__stopAutoLoc(); }catch(e){}
+      try{
+        if(typeof myLocMarker!=='undefined'&&myLocMarker){
+          if(!map.hasLayer(myLocMarker)) myLocMarker.addTo(map);
+          myLocMarker.setLatLng([lat,lon]);
+        }else{
+          myLocMarker=L.marker([lat,lon],{icon:pinIcon('#2563eb')}).addTo(map)
+            .bindPopup('<b>Lokasi Saya</b>'+pinBtnsHtml(lat,lon,'Lokasi Saya'),{autoPan:false});
+        }
+        window.myLocMarkerRef=myLocMarker;
+        if(myLocMarker.getPopup())
+          myLocMarker.setPopupContent('<b>Lokasi Saya</b>'+pinBtnsHtml(lat,lon,'Lokasi Saya'));
+      }catch(e){}
+    }else{
+      try{
+        if(typeof myLocMarker!=='undefined'&&myLocMarker&&map.hasLayer(myLocMarker))
+          map.removeLayer(myLocMarker);
+      }catch(e){}
+      try{
+        if(window._gpsMarker) window._gpsMarker.setLatLng([lat,lon]);
+        else window._gpsMarker=L.circleMarker([lat,lon],{className:'dot-tegak',radius:9,color:'#00609C',fillColor:'#00609C',fillOpacity:0.9})
+          .addTo(map).bindPopup('📍 Lokasi Saya (GPS)'+pinBtnsHtml(lat,lon,'Lokasi Saya'));
+      }catch(e){}
+    }
     let near=null;
     try{ near=nearestStops(lat,lon,1)[0]; }catch(e){}
     if(!near) return;
     const jarak=near.dist<1?Math.round(near.dist*1000)+' m':near.dist.toFixed(1).replace('.',',')+' km';
     try{
       const el=document.getElementById('fromInput');
-      if(el&&(el.value.indexOf('Lokasi Saya')===0||(tripState.from&&tripState.from.label==='Lokasi Saya')))
+      if(manual&&el&&(el.value.indexOf('Lokasi Saya')===0||(tripState.from&&tripState.from.label==='Lokasi Saya')))
         el.value='Lokasi Saya (dekat '+near.name+')';
     }catch(e){}
-    if(tampilStatus||near.name!==halteTerakhir){
-      if(!tampilStatus&&halteTerakhir!==null)
-        showStatus('Lokasi Saya sekarang dekat '+near.name+' ('+jarak+').','ok');
-      else if(tampilStatus)
-        showStatus('Lokasi ketemu: dekat '+near.name+' ('+jarak+'). Titiknya persis posisimu.','ok');
-    }
+    if(manual)
+      showStatus('Lokasi ketemu: dekat '+near.name+' ('+jarak+'). Pin diam di sini, pencet lagi buat refresh.','ok');
+    else if(halteTerakhir!==null&&near.name!==halteTerakhir)
+      showStatus('Lokasi Saya sekarang dekat '+near.name+' ('+jarak+').','ok');
     halteTerakhir=near.name;
   };
+})();
+</script>
+
+<style id="v360-fix">
+#btnHeading{margin-top:6px}
+#btnHeading.on{background:#00609C !important;color:#fff !important;border-color:#00609C !important}
+</style>
+<script>
+/* V360: kompas mengikuti arah HP (sensor DeviceOrientation).
+   Tombol 🧭 di baris bawah kompas: pencet = peta berputar mengikuti arah
+   hadap HP (arah hadap selalu di atas layar), pencet lagi = berhenti.
+   Putar manual (seret kompas / tombol ⟲⟳) juga mematikan mode ini.
+   Heading: iOS pakai webkitCompassHeading, Android pakai alpha absolut
+   (deviceorientationabsolute). Diperhalus + ambang 2 derajat biar peta
+   tidak gemetar. Layar miring (landscape) dikompensasi. */
+(function(){
+  const row=document.querySelector('.compass-turn');
+  if(!row) return;
+  const btn=document.createElement('button');
+  btn.id='btnHeading'; btn.textContent='🧭';
+  btn.title='Ikuti arah HP: peta berputar mengikuti arah hadap HP. Pencet lagi buat berhenti.';
+  row.appendChild(btn);
+  let on=false, smooth=null, gotData=false, warnTimer=null;
+  let target=null, shown=null, rafId=null, lastFrame=0;
+  /* V364: loop animasi, bearing meluncur ke target tiap frame (konstanta
+     waktu ~90ms) jadi putarannya smooth, tidak lompat 3 derajat. */
+  function loop(ts){
+    if(!on) return;
+    rafId=requestAnimationFrame(loop);
+    if(target===null) return;
+    if(shown===null) shown=window.mapBearing||0;
+    const dt=Math.min(50,ts-(lastFrame||ts)); lastFrame=ts;
+    let d=((target-shown+540)%360)-180;
+    if(Math.abs(d)<0.05) return;
+    shown=((shown+d*(1-Math.exp(-dt/90)))%360+360)%360;
+    try{ setMapBearing(shown); }catch(e){}
+  }
+  function headingDari(e){
+    let h=null;
+    if(typeof e.webkitCompassHeading==='number'&&!isNaN(e.webkitCompassHeading)) h=e.webkitCompassHeading;
+    else if(e.absolute&&typeof e.alpha==='number') h=360-e.alpha;
+    else if(typeof e.alpha==='number'&&e.type==='deviceorientationabsolute') h=360-e.alpha;
+    if(h===null) return null;
+    const layar=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+    return ((h+layar)%360+360)%360;
+  }
+  function onOrient(e){
+    const h=headingDari(e);
+    if(h===null) return;
+    gotData=true;
+    if(smooth===null) smooth=h;
+    else{
+      let d=((h-smooth+540)%360)-180;      /* selisih terpendek, anti loncat 359->0 */
+      smooth=((smooth+d*0.25)%360+360)%360; /* perhalus */
+    }
+    target=smooth; /* V364: yg memutar peta loop animasi di bawah */
+  }
+  function matikan(diam){
+    if(!on) return;
+    on=false; smooth=null; target=null; shown=null; if(rafId) cancelAnimationFrame(rafId); rafId=null; window.__headingOn=false; btn.classList.remove('on');
+    try{
+      const el=document.getElementById('map');
+      const normal=mapRotScale(window.mapBearing||0);
+      if(window.__headingScale&&Math.abs(window.__headingScale-normal)>0.001)
+        map.setZoom(map.getZoom()-Math.log2(normal/window.__headingScale),{animate:false});
+      window._rotScaleApplied=normal; window.__headingScale=null;
+      el._rotScale=null;
+      setMapBearing(window.mapBearing||0);
+    }catch(e){}
+    window.removeEventListener('deviceorientationabsolute',onOrient,true);
+    window.removeEventListener('deviceorientation',onOrient,true);
+    if(warnTimer) clearTimeout(warnTimer);
+    if(!diam) showStatus('Kompas arah HP mati. Peta diam di arah terakhir, tap kompas buat balik utara.','ok');
+  }
+  window.__matikanHeading=matikan;
+  async function nyalakan(){
+    if(window.mapRotLocked){ try{ toggleRotLock(true); }catch(e){} }
+    if(typeof DeviceOrientationEvent!=='undefined'&&
+       typeof DeviceOrientationEvent.requestPermission==='function'){
+      try{
+        const izin=await DeviceOrientationEvent.requestPermission();
+        if(izin!=='granted'){ showStatus('Izin sensor arah ditolak, kompas HP tidak bisa jalan.','warn'); return; }
+      }catch(e){ showStatus('Izin sensor arah gagal: '+e.message,'warn'); return; }
+    }
+    on=true; gotData=false; window.__headingOn=true; btn.classList.add('on');
+    try{
+      const el=document.getElementById('map');
+      const tetap=mapRotScale(45); /* skala terbesar, pas miring 45 derajat */
+      const sekarang=window._rotScaleApplied||mapRotScale(window.mapBearing||0);
+      window.__headingScale=tetap;
+      el._rotScale=tetap.toFixed(2);
+      el.style.setProperty('--map-rot-scale',tetap.toFixed(2));
+      if(Math.abs(tetap-sekarang)>0.001) map.setZoom(map.getZoom()-Math.log2(tetap/sekarang),{animate:false});
+      window._rotScaleApplied=tetap;
+    }catch(e){}
+    window.addEventListener('deviceorientationabsolute',onOrient,true);
+    window.addEventListener('deviceorientation',onOrient,true);
+    target=null; shown=window.mapBearing||0; lastFrame=0; rafId=requestAnimationFrame(loop);
+    showStatus('Kompas mengikuti arah HP: putar badan/HP-mu, petanya ikut. Pencet 🧭 lagi buat berhenti.','ok');
+    warnTimer=setTimeout(function(){
+      if(on&&!gotData) showStatus('Sensor arah HP tidak mengirim data (browser/file lokal kadang memblokir). Coba gerakkan HP bentuk angka 8 buat kalibrasi.','warn');
+    },4000);
+  }
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(on) matikan(false); else nyalakan();
+  });
+  /* putar manual = ambil alih dari sensor */
+  const compassBtn=document.getElementById('compassBtn');
+  if(compassBtn) compassBtn.addEventListener('pointerdown',function(){ matikan(true); },true);
+  row.querySelectorAll('button').forEach(function(b){
+    if(b!==btn) b.addEventListener('click',function(){ matikan(true); },true);
+  });
+})();
+</script>
+<style id="v393-fix">#map .leaflet-tile{transition:opacity .25s linear !important}</style>
+<style id="v362-fix">
+#map{background:#f2efe9}
+#map.map-rotated .leaflet-pane{will-change:transform;backface-visibility:hidden}
+#map .leaflet-tile{backface-visibility:hidden}
+</style>
+<style id="v365-fix">
+/* V365: Buka Panel disamakan bahasa bentuknya dgn tombol peta lain:
+   kotak sudut 8px, tinggi 38px, bayangan sama. Birunya tetap, itu
+   penanda tombol utama, yg dibuang cuma bentuk pil-nya. */
+#expandBtn{border-radius:8px !important;height:38px !important;min-height:38px !important;
+  padding:0 14px !important;font-size:14px !important;line-height:38px !important;
+  box-shadow:0 1px 6px rgba(0,0,0,.25) !important}
+#expandBtn:active{background:#8ec9ef !important}
+</style>
+
+<style id="v366-fix">
+/* V366: semua ikon tombol peta satu gaya: garis 2px, warna ikut tombol */
+.map-ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;flex:0 0 auto}
+#btnMapSettings,#btnFloatClear,#btnTripMap,#btnMyLocMap,#btnAutoLoc,#btnHeading,#rotLockBtn,
+.compass-turn button,.leaflet-control-zoom a{display:flex !important;align-items:center;justify-content:center}
+#btnMapSettings,#btnFloatClear,#btnTripMap{color:#00609C}
+.compass-turn button{color:#00609C}
+.compass-turn button.locked,#btnHeading.on,#btnAutoLoc.on{color:#fff !important}
+#btnMyLocMap{color:#00609C}
+</style>
+<script>
+/* V366: ganti emoji berwarna di tombol peta jadi ikon garis satu gaya.
+   Fungsi & posisi tidak berubah, cuma gambar ikonnya. */
+(function(){
+  const I={
+    gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+    trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+    bus:'<rect x="4" y="3.5" width="16" height="13" rx="2.5"/><path d="M4 10.5h16M8 20l1.2-3.5M16 20l-1.2-3.5"/><circle cx="8" cy="13.8" r="0.6" fill="currentColor"/><circle cx="16" cy="13.8" r="0.6" fill="currentColor"/>',
+    compass:'<circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.2 13.2 8.5 15.5 10.8 10.8"/>',
+    lock:'<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.1" fill="currentColor" stroke="none"/>',
+    unlock:'<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.8-1.2"/><circle cx="12" cy="15.5" r="1.1" fill="currentColor" stroke="none"/>',
+    target:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>',
+    radar:'<circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/>',
+    ccw:'<path d="M4.5 9a8 8 0 1 1-1 6"/><polyline points="4 4 4.5 9 9.5 8.5"/>',
+    cw:'<path d="M19.5 9a8 8 0 1 0 1 6"/><polyline points="20 4 19.5 9 14.5 8.5"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    minus:'<path d="M5 12h14"/>'
+  };
+  function pasang(id,nama){
+    const b=document.getElementById(id);
+    if(b) b.innerHTML='<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true">'+I[nama]+'</svg>';
+    return b;
+  }
+  pasang('btnMapSettings','gear');
+  pasang('btnFloatClear','trash');
+  pasang('btnTripMap','bus');
+  pasang('btnHeading','compass');
+  pasang('btnMyLocMap','target');
+  pasang('btnAutoLoc','radar');
+  const putar=document.querySelectorAll('.compass-turn button');
+  if(putar[0]) putar[0].innerHTML='<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true">'+I.ccw+'</svg>';
+  if(putar[1]) putar[1].innerHTML='<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true">'+I.cw+'</svg>';
+  document.querySelectorAll('.leaflet-control-zoom-in').forEach(function(a){
+    a.innerHTML='<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true">'+I.plus+'</svg>';});
+  document.querySelectorAll('.leaflet-control-zoom-out').forEach(function(a){
+    a.innerHTML='<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true">'+I.minus+'</svg>';});
+  /* gembok: ikonnya diganti kode lama tiap diklik, jadi diawasi kelasnya */
+  const kunci=document.getElementById('rotLockBtn');
+  function gambarKunci(){
+    if(kunci) kunci.innerHTML='<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true">'+
+      (kunci.classList.contains('locked')?I.lock:I.unlock)+'</svg>';
+  }
+  gambarKunci();
+  if(kunci&&window.MutationObserver)
+    new MutationObserver(gambarKunci).observe(kunci,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
+<style id="v367-fix">
+.leaflet-control-zoom a{color:#00609C !important}
+.header button{color:#fff;display:flex;align-items:center;justify-content:center}
+.header h1 .map-ico,.trip-head .map-ico{vertical-align:-3px;margin-right:2px}
+</style>
+<script>
+/* V367: ikon panel biru diseragamkan juga, gerigi diganti gerigi beneran
+   (yg kemarin mirip matahari), zoom +- jadi biru senada tombol lain. */
+(function(){
+  const gear='<circle cx="12" cy="12" r="3"/><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7V20a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/>';
+  const bus='<rect x="4" y="3.5" width="16" height="13" rx="2.5"/><path d="M4 10.5h16M8 20l1.2-3.5M16 20l-1.2-3.5"/><circle cx="8" cy="13.8" r="0.6" fill="currentColor"/><circle cx="16" cy="13.8" r="0.6" fill="currentColor"/>';
+  const info='<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.8" fill="currentColor" stroke="none"/>';
+  const minus='<path d="M5 12h14"/>';
+  const svg=function(isi){return '<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true">'+isi+'</svg>';};
+  ['btnMapSettings','btnPanelSettings'].forEach(function(id){
+    const b=document.getElementById(id); if(b) b.innerHTML=svg(gear);
+  });
+  const tombolHeader=document.querySelectorAll('#mainHeader > button');
+  if(tombolHeader[1]) tombolHeader[1].innerHTML=svg(info);
+  if(tombolHeader[2]) tombolHeader[2].innerHTML=svg(minus);
+  /* emoji bus di judul + kepala Cari Rute jadi ikon bus garis */
+  document.querySelectorAll('#mainHeader h1,.trip-head h3').forEach(function(h){
+    if(h.innerHTML.indexOf('🚌')>=0) h.innerHTML=h.innerHTML.replace('🚌',svg(bus));
+  });
+})();
+</script>
+
+<style id="v368-fix">
+#btnLocate,#btnSwap,#btnFind,#expandBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#pickFromBtn,#pickToBtn,.saved-drop-btn{display:flex;align-items:center;justify-content:center;color:#00609C}
+#pickFromBtn{color:#16a34a} #pickToBtn{color:#dc2626}
+.trip-head h3 .map-ico{width:19px;height:19px;vertical-align:-4px;margin-right:3px;color:#00609C}
+#btnFind .map-ico{width:17px;height:17px}
+#btnLocate .map-ico,#btnSwap .map-ico{width:17px;height:17px}
+</style>
+<script>
+/* V368: isi panel diseragamkan ikon garisnya. Cari Rute = ikon jalur
+   (titik awal -> garis putus -> pin tujuan), Daftar Rute = ikon daftar,
+   jadi tidak sama lagi. Emoji di pilihan dropdown dibuang. */
+(function(){
+  const I={
+    star:'<polygon points="12 3.5 14.6 9 20.5 9.7 16.1 13.7 17.4 19.5 12 16.4 6.6 19.5 7.9 13.7 3.5 9.7 9.4 9"/>',
+    pin:'<path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/>',
+    search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    swap:'<path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>',
+    menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+    route:'<circle cx="5.5" cy="18.5" r="2.3"/><path d="M7.5 17C11 13.5 9 10 12.5 7.5" stroke-dasharray="3 2.6"/><path d="M17.5 3.8a3.4 3.4 0 0 1 3.4 3.4c0 2.6-3.4 5.3-3.4 5.3s-3.4-2.7-3.4-5.3a3.4 3.4 0 0 1 3.4-3.4z"/><circle cx="17.5" cy="7.2" r="1.2"/>',
+    list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.8" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4.8" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.8" cy="18" r="1" fill="currentColor" stroke="none"/>'
+  };
+  const svg=function(n){return '<svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true">'+I[n]+'</svg>';};
+  /* kepala kotak: bintang / jalur / daftar */
+  document.querySelectorAll('.trip-head h3,.saved-box h3').forEach(function(h){
+    const teks=h.textContent;
+    if(teks.indexOf('Tempat Tersimpan')>=0) h.innerHTML=svg('star')+' Tempat Tersimpan';
+    else if(teks.indexOf('Cari Rute')>=0) h.innerHTML=svg('route')+' Cari Rute';
+    else if(teks.indexOf('Daftar Rute')>=0) h.innerHTML=svg('list')+' Daftar Rute';
+  });
+  const tripMap=document.getElementById('btnTripMap');
+  if(tripMap) tripMap.innerHTML=svg('route');
+  ['pickFromBtn','pickToBtn'].forEach(function(id){
+    const b=document.getElementById(id); if(b) b.innerHTML=svg('pin');
+  });
+  document.querySelectorAll('.saved-drop-btn').forEach(function(b){ b.innerHTML=svg('star'); });
+  const loc=document.getElementById('btnLocate');
+  window.__gambarBtnLocate=function(){ if(loc) loc.innerHTML=svg('pin')+' Lokasi Saya'; };
+  window.__gambarBtnLocate();
+  const swap=document.getElementById('btnSwap');
+  if(swap) swap.innerHTML=svg('swap')+' Tukar';
+  const find=document.getElementById('btnFind');
+  if(find) find.innerHTML=svg('search')+' Cari Rute';
+  const exp=document.getElementById('expandBtn');
+  if(exp) exp.innerHTML=svg('menu')+' Buka Panel';
+  /* emoji di pilihan dropdown + petunjuk kecil dibuang, teksnya tetap */
+  /* V369: emoji dropdown/filter dibiarkan, biar cantik */
+  document.querySelectorAll('.pin-hint').forEach(function(el){
+    el.textContent=el.textContent.replace(/💡\s*/,'').replace(/📍\s*/g,'pin ');
+  });
+})();
+</script>
+
+<style id="v369-fix">
+.saved-map-btn,.saved-rename-btn{display:flex;align-items:center;justify-content:center;color:#00609C}
+.saved-map-btn .map-ico,.saved-rename-btn .map-ico{width:19px;height:19px}
+</style>
+
+<style id="v370-fix">
+/* V370: tombol Buka Panel cuma muncul pas panel lagi ditutup.
+   Kemarin aturan inline-flex buat ikonnya nimpa display:none, jadi
+   tombolnya nongol terus di depan judul walau panel lagi kebuka. */
+#expandBtn{display:none}
+#expandBtn.show{display:inline-flex !important;align-items:center;justify-content:center;gap:6px}
+</style>
+
+<style id="v371-fix">
+/* V371: ikon legenda jadi palet garis biru senada tombol lain */
+.legend-ico{color:#00609C;display:inline-flex;align-items:center;vertical-align:-4px}
+.legend-ico .map-ico{width:19px;height:19px}
+/* Tombol Lokasi Saya + continuous disatuin kayak zoom +/-:
+   lebar sama persis 38, sudut tengahnya rata, cuma garis pemisah tipis.
+   Kemarin yg atas lebarnya 36 dan sudutnya melengkung semua, jadi
+   kelihatan ada celah di antara keduanya. */
+#btnMyLocMap{width:38px !important;height:38px !important;border-radius:6px 6px 0 0 !important;margin:0 !important}
+#btnAutoLoc{width:38px !important;height:38px !important;border-radius:0 0 6px 6px !important;border-top:1px solid #ccc !important;margin:0 !important}
+</style>
+<style id="v373-fix">.leaflet-popup-content .map-ico{width:15px;height:15px;vertical-align:-2px;margin-right:1px}</style>
+<style id="v374-fix">
+.saved-row .row-label .map-ico{width:16px;height:16px;vertical-align:-3px;color:#00609C}
+.geo-item .map-ico{width:15px;height:15px;vertical-align:-2px;color:#00609C}
+.saved-map-btn.armed{background:#f59e0b !important;color:#fff !important;border-color:#f59e0b !important}
+</style>
+<style id="v375-fix">.logo-tj{width:27px;height:27px;vertical-align:-7px;margin-right:3px}h2 .logo-tj{width:30px;height:30px;vertical-align:-8px}</style><style id="v376-fix">.logo-tj{width:auto;height:42px;vertical-align:-14px;margin-right:4px}h2 .logo-tj{width:auto;height:56px;vertical-align:-18px}</style><style id="v377-fix">#mainHeader h1{font-size:15px !important;white-space:nowrap}#mainHeader h1 span{margin-left:6px !important;vertical-align:3px !important}#mainHeader>div{min-width:0}</style><style id="v378-fix">#mainHeader h1{font-size:14px !important}#mainHeader h1 span{font-size:10px !important;padding:1px 6px !important;margin-left:5px !important}</style>
+<style id="v382-fix">
+/* V382: tinggi peta = sisa layar di bawah panel, bukan 100dvh penuh.
+   Kemarin titik tengah elemen peta ada di bawah tengah layar kelihatan,
+   jadi pin di tengah layar muter mengelilingi titik itu pas peta diputar. */
+#map{height:auto !important;min-height:0 !important;flex:1 1 auto !important}
+</style>
+<script>
+setTimeout(function(){ try{ map.invalidateSize(); syncMapRotationOrigin(); }catch(e){} },120);
+setTimeout(function(){ try{ map.invalidateSize(); syncMapRotationOrigin(); }catch(e){} },600);
+</script>
+
+<style id="v383-fix">
+/* V383: putaran tombol dianimasikan, tidak loncat 15 derajat sekaligus */
+#map.rot-anim .leaflet-pane{transition:transform .3s ease}
+</style>
+<script>
+/* V383: nyalakan animasi cuma pas tombol putar dipencet, biar cubit
+   2 jari & kompas HP tetap langsung ngikutin tanpa lag */
+(function(){
+  const asli=window.turnMap;
+  window.turnMap=function(delta){
+    const el=document.getElementById('map');
+    if(el){ /* V391: animasi dimatikan, bikin muter jauh di batas sudut */ el.classList.remove('rot-anim'); if(false){
+      clearTimeout(el._rotAnimT);
+      el._rotAnimT=setTimeout(function(){ el.classList.remove('rot-anim'); },340); }
+    asli(delta);
+  };
+})();
+</script>
+
+<script>
+/* V392: animasi putar dihitung JS per frame, bukan transisi CSS yg
+   muter jauh di batas sudut. Sudut jalan terus dari posisi sekarang. */
+(function(){
+  let raf=0;
+  window.turnMap=function(delta){
+    if(window.mapRotLocked){ pilBukaGembok(); return; }
+    cancelAnimationFrame(raf);
+    const awal=window._bearingCont||0, tujuan=awal+delta, t0=performance.now(), dur=300;
+    const langkah=function(now){
+      const p=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-p,3);
+      setMapBearing(awal+(tujuan-awal)*e);
+      if(p<1) raf=requestAnimationFrame(langkah);
+    };
+    raf=requestAnimationFrame(langkah);
+  };
+})();
+</script>
+<script>
+/* V393: anti-blank cubit zoom. Akarnya: updateWhenIdle bikin tile baru
+   baru diminta SETELAH cubit selesai, lalu tile zoom lama dibuang
+   Leaflet sebelum tile baru datang -> background krem kosong.
+   Sekarang tile diminta selama cubit (updateWhenZooming) dan
+   pembuangan tile lama ditahan sampai layer selesai loading. */
+(function(){
+  if(!window.L || !L.GridLayer) return;
+  var origPrune = L.GridLayer.prototype._pruneTiles;
+  L.GridLayer.prototype._pruneTiles = function(){
+    var layer=this;
+    if(layer._loading && !layer._v393Wait){
+      layer._v393Wait=true;
+      var done=function(){ layer._v393Wait=false; try{origPrune.call(layer);}catch(e){} };
+      layer.once('load', done);
+      setTimeout(function(){ if(layer._v393Wait) done(); }, 2500);
+      return;
+    }
+    if(layer._v393Wait) return;
+    return origPrune.apply(this, arguments);
+  };
+})();
+</script>
+
+<script>
+/* V398: anti-blank cubit TANPA menyentuh mesin tile Leaflet.
+   Pas 2 jari nempel, pane tile yang lagi tampil di-clone jadi lapisan
+   beku di atas tile asli (di bawah garis rute). Lapisan itu digeser/
+   diputar/diskala persis ngikutin gerakan jari (transformasi similaritas
+   terhadap titik tengah cubit), jadi selama cubit gambar peta selalu ada.
+   Tile asli di bawahnya bebas loading seperti biasa. Pas jari lepas,
+   lapisan beku ditahan sampai tile asli selesai loading, baru dibuang. */
+(function(){
+  var el=document.getElementById('map'); if(!el) return;
+  var snap=null, m0=null, ang0=0, dist0=0, init=null;
+  function matMul(a,b){return [a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];}
+  function tengah(t){var r=el.getBoundingClientRect();return {x:(t[0].clientX+t[1].clientX)/2-r.left,y:(t[0].clientY+t[1].clientY)/2-r.top};}
+  function sudut(t){return Math.atan2(t[1].clientY-t[0].clientY,t[1].clientX-t[0].clientX);}
+  function jarak(t){return Math.hypot(t[1].clientX-t[0].clientX,t[1].clientY-t[0].clientY);}
+  function buang(){ if(snap){snap.remove();snap=null;} }
+  el.addEventListener('touchstart',function(e){
+    if(e.touches.length!==2) return;
+    buang();
+    var pane=el.querySelector('.leaflet-tile-pane');
+    if(!pane || !pane.querySelector('img')) return;
+    snap=pane.cloneNode(true);
+    snap.removeAttribute('id');
+    snap.style.cssText='position:absolute;left:0;top:0;z-index:250;pointer-events:none;transform-origin:0 0;will-change:transform;';
+    /* transform awal pane asli: putar+skala rotasi terhadap tengah layar */
+    var deg=-(window._bearingCont||0)*Math.PI/180;
+    var sc=parseFloat(getComputedStyle(el).getPropertyValue('--map-rot-scale'))||1;
+    if(!el.classList.contains('map-rotated')){deg=0;sc=1;}
+    var cx=el.clientWidth/2, cy=el.clientHeight/2;
+    var cos=Math.cos(deg)*sc, sin=Math.sin(deg)*sc;
+    init=[cos,sin,-sin,cos,cx-cos*cx+sin*cy,cy-sin*cx-cos*cy];
+    snap.style.transform='matrix('+init.join(',')+')';
+    el.appendChild(snap);
+    m0=tengah(e.touches); ang0=sudut(e.touches); dist0=jarak(e.touches);
+  },{passive:true});
+  el.addEventListener('touchmove',function(e){
+    if(!snap || e.touches.length!==2 || !dist0) return;
+    var m=tengah(e.touches), d=sudut(e.touches)-ang0, k=jarak(e.touches)/dist0;
+    var cos=Math.cos(d)*k, sin=Math.sin(d)*k;
+    /* F(x) = m + R(d)*k*(x-m0) : persis gerakan jari */
+    var F=[cos,sin,-sin,cos,m.x-cos*m0.x+sin*m0.y,m.y-sin*m0.x-cos*m0.y];
+    var total=matMul(F,init);
+    snap.style.transform='matrix('+total.join(',')+')';
+  },{passive:true});
+  function selesai(){
+    if(!snap) return;
+    var s=snap, mulai=Date.now();
+    (function cek(){
+      if(snap!==s) return;
+      var tiles=el.querySelectorAll('.leaflet-tile-pane .leaflet-tile');
+      var beres=tiles.length>0;
+      tiles.forEach(function(im){ if(!im.classList.contains('leaflet-tile-loaded')) beres=false; });
+      if(beres || Date.now()-mulai>4000){ buang(); return; }
+      setTimeout(cek,120);
+    })();
+  }
+  el.addEventListener('touchend',function(e){ if(e.touches.length<2) selesai(); },{passive:true});
+  el.addEventListener('touchcancel',selesai,{passive:true});
 })();
 </script>
 </body>
