@@ -252,7 +252,10 @@
 .leaflet-bottom.leaflet-right{position:fixed !important;bottom:82px !important;right:10px !important;z-index:1000 !important}
 .leaflet-control-zoom a{width:38px !important;height:38px !important;line-height:38px !important;font-size:22px !important}
 #btnMyLocMap{position:fixed !important;right:10px !important;bottom:38px !important;left:auto !important;top:auto !important;z-index:2000 !important}
-  /* V346: tombol pengaturan, legenda, kompas, putar, gembok, dan bus di peta biru muda pas dipencet kayak zoom. Badge V345 -> V346.
+  /* V349: popup halte/pin bisa di-scroll lagi, penahan scroll sentuh dilepas. Badge V348 -> V349.
+   V348: popup pin Dari/Ke/Tersimpan/Lokasi Saya tidak autopan biar tidak menjauh dari pin, pin lokasi saya pakai pin biru yg sama, efek biru tombol dipertegas. Badge V347 -> V348.
+   V347: putar peta diimbangi zoom otomatis biar tampilan tidak ikut membesar. Badge V346 -> V347.
+   V346: tombol pengaturan, legenda, kompas, putar, gembok, dan bus di peta biru muda pas dipencet kayak zoom. Badge V345 -> V346.
    V345: label Mode/Filter/Urutkan 64px jadi 62px sama kayak Dari/Ke dan Tempat Tersimpan, droplistnya melebar 2px sejajar kotak alamat. Badge V344 -> V345.
    V344: di kotak kuning Urutkan di atas kotak cari halte. Badge V343 -> V344.
    V343: label Dari/Ke selebar label Tempat Tersimpan biar kotak alamatnya sama panjang. Badge V342 -> V343.
@@ -792,13 +795,15 @@ html, body{ overflow-x:hidden !important; }
 <style id="v342-fix">/* V342: label baris biar ketahuan mana Rumah/Kantor/Fav dan Dari/Ke */ .row-label{flex:0 0 auto;width:62px;font-size:11px;font-weight:700;color:#00609C;white-space:nowrap;align-self:center} .row-label.short{width:62px}</style>
 <style id="v345-fix">/* V345: label Mode/Filter 62px sama kayak Dari/Ke */ .trip-select-row span{width:62px !important}</style>
 <style id="v346-fix">/* V346: tombol peta biru muda pas dipencet kayak zoom */ #btnMapSettings:active,#btnTripMap:active,.compass-turn button:active:not(.locked),#compassBtn:active{background:#e1f0fa !important} .legend-dir.collapsed:active{background:#e1f0fa !important} .legend-head:active .legend-ico{background:#e1f0fa !important}</style>
+<style id="v348-fix">/* V348: efek pencet lebih kelihatan */ #btnMapSettings:active,#btnTripMap:active,.compass-turn button:active:not(.locked),#compassBtn:active,#btnFloatClear:active{background:#8ec9ef !important} .legend-dir.collapsed:active{background:#8ec9ef !important} .legend-head:active .legend-ico{background:#8ec9ef !important}</style>
+<style id="v349-fix">/* V349: isi popup bisa di-scroll jari */ .leaflet-popup-content,.leaflet-popup-content .stop-dir{touch-action:pan-y !important;overscroll-behavior:contain !important;-webkit-overflow-scrolling:touch} .leaflet-popup-content{max-height:min(62vh,420px) !important;overflow-y:auto !important}</style>
 </head>
 <body style="padding-bottom:28px">
 <button id="expandBtn" onclick="expandSidebar()">☰ Buka Panel</button>
 
 <div id="sidebar">
   <div class="header" id="mainHeader">
-    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V346</span></h1>
+    <div><h1>🚌 Peta Rute Transjakarta <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V353</span></h1>
     <p id="statsText">Memuat data GTFS...</p>
     <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span></p></div>
     <button id="btnPanelSettings" onclick="event.stopPropagation();togglePanelSettings()" title="Pengaturan peta: jenis peta, mode, rute, halte">⚙️</button><button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS"><span style="display:flex;align-items:center;justify-content:center;width:18px;height:18px;border:2px solid #fff;border-radius:50%;font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:12px;line-height:1;color:#fff">i</span></button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega">—</button>
@@ -935,6 +940,7 @@ function syncMapRotationOrigin(){
 function setMapBearing(deg){
   if(window.mapRotLocked) return; // V268: terkunci, semua jalur putar ditolak (seret kompas, 2 jari, tombol putar, tap kompas)
   deg=((deg%360)+360)%360; if(deg>180) deg-=360;
+  try{ const _ps=mapRotScale(window.mapBearing||0), _ns=mapRotScale(deg); if(Math.abs(_ns-_ps)>0.001) map.setZoom(map.getZoom()-Math.log2(_ns/_ps),{animate:false}); }catch(e){}
   window.mapBearing=deg;
   const el=document.getElementById('map');
   el.classList.toggle('map-rotated',Math.abs(deg)>0.01);
@@ -2395,7 +2401,7 @@ function goToMyLocation(){
     try{ map.flyTo([lat,lon], 17, {duration:1.2}); }catch(e){ try{ map.setView([lat,lon],17); }catch(_){} }
     try{
       if(myLocMarker) myLocMarker.setLatLng([lat,lon]);
-      else myLocMarker=L.marker([lat,lon]).addTo(map).bindPopup('<b>Lokasi Saya</b>'+pinBtnsHtml(lat,lon,'Lokasi Saya')); // V281
+      else myLocMarker=L.marker([lat,lon],{icon:pinIcon('#2563eb')}).addTo(map).bindPopup('<b>Lokasi Saya</b>'+pinBtnsHtml(lat,lon,'Lokasi Saya'),{autoPan:false}); // V281
       setTimeout(()=>{ try{ myLocMarker.openPopup(); }catch(e){} },1300); // V312: popup nunggu terbang selesai, biar autopan-nya tidak motong animasi
     }catch(e){}
     try{
@@ -3633,7 +3639,7 @@ map.on('popupopen', function(e){
       // Cukup disableClickPropagation bawaan Leaflet (bubble, setelah tombol jalan).
       if(window.L && L.DomEvent){
         L.DomEvent.disableClickPropagation(popupEl);
-        L.DomEvent.disableScrollPropagation(popupEl);
+        L.DomEvent.on(popupEl,'wheel',L.DomEvent.stopPropagation); // V349: jangan disableScrollPropagation, itu nahan scroll sentuh di popup
       }
     }
   }, 50);
@@ -3849,7 +3855,7 @@ function showPickedOnMap(lat,lon,label,slot,noFly){
     if(oldMk){ try{ map.removeLayer(oldMk); }catch(e){} }
     const _pinColor = key==='from' ? '#16a34a' : key==='to' ? '#dc2626' : '#2563eb'; // V241: Dari hijau, Ke merah, sisanya biru
     const _popHtml = '<b>'+String(label||'Lokasi').replace(/</g,'&lt;')+'</b>'+pinBtnsHtml(lat,lon,label||'Lokasi')+'<br><button class="pin-del-btn" onclick="removePickedPin(\''+key+'\',true)">\uD83D\uDDD1\uFE0F Hapus pin</button>'; // V241: tombol hapus pin di popup
-    const mk=L.marker([lat,lon],{icon:pinIcon(_pinColor)}).addTo(map).bindPopup(_popHtml);
+    const mk=L.marker([lat,lon],{icon:pinIcon(_pinColor)}).addTo(map).bindPopup(_popHtml,{autoPan:false});
     window._geoPickMarkers[key]=mk;
     window._geoPickSeq=(window._geoPickSeq||0)+1; // V240: cap waktu pin, buat ngenalin panggilan basi
     geoPickMarker=mk; // kompat: kode lama yg baca variabel ini tetap nemu pin terakhir
@@ -4249,7 +4255,7 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
     <h2 style="margin:0 0 2px;color:#00609C">🚌 Peta Rute Transjakarta</h2>
-    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V346</span></p>
+    <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan. <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800">V353</span></p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
     <p style="margin:0 0 14px">Peta terakhir diperbarui: <strong>19 Des 2026</strong></p>
@@ -4290,6 +4296,142 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
 <script>
 function openAbout(){ var m=document.getElementById('aboutModal'); if(m) m.style.display='flex'; }
 function closeAbout(){ var m=document.getElementById('aboutModal'); if(m) m.style.display='none'; }
+</script>
+
+<style id="v350-fix">
+/* V350: titik putar popup = titik nempelnya di peta.
+   Kotak .popup-tegak berhenti di ujung bawah tip, padahal titik nempel Leaflet
+   masih 20px di bawahnya (margin-bottom .leaflet-popup). Origin lama 50% 100%
+   bikin kotak popup bergeser dari pin tiap klik putar (makin miring makin jauh). */
+#map.map-rotated .popup-tegak{transform-origin:50% calc(100% + 20px) !important}
+</style>
+<script>
+/* V351: geser peta dari atas popup, dilonggarkan dari V350.
+   V350 masih suka macet karena: (1) sentuhan yg mulai di atas tombol/chip
+   rute di dalam popup dikecualikan, padahal isi popup halte hampir semua
+   tombol; (2) mode kekunci 'scroll' kalau awal gerakan agak miring, sesudah
+   itu geser mendatarnya mati total; (3) cuma area .leaflet-popup-content,
+   pinggiran kotak/tip popup tidak kena.
+   V351: semua area popup kena termasuk tombol (kliknya dibatalkan kalau
+   ternyata jadi geser), mode boleh pindah scroll->geser selama isi popup
+   belum benar-benar ke-scroll, ambang lebih kecil dan gerakan awal tidak
+   hilang. Scroll tegak yg benar-benar menggeser isi tetap dikunci scroll. */
+(function(){
+  let st=null, panned=false;
+  function panDelta(dx,dy){
+    const deg=(window.mapBearing||0)*Math.PI/180;
+    let scale=1; try{ scale=(typeof mapRotScale==='function')?mapRotScale(window.mapBearing||0):1; }catch(e){}
+    const x=(-dx*Math.cos(deg)+dy*Math.sin(deg))/scale;
+    const y=(-dx*Math.sin(deg)-dy*Math.cos(deg))/scale;
+    try{ map.panBy([x,y],{animate:false}); }catch(e){}
+  }
+  document.addEventListener('touchstart',function(e){
+    panned=false;
+    if(e.touches.length!==1){ st=null; return; }
+    const pop=e.target&&e.target.closest&&e.target.closest('.leaflet-popup');
+    if(!pop){ st=null; return; }
+    const c=pop.querySelector('.leaflet-popup-content');
+    const t=e.touches[0];
+    st={x:t.clientX,y:t.clientY,lx:t.clientX,ly:t.clientY,mode:null,c:c,
+        top0:c?c.scrollTop:0,
+        scrollable:!!(c&&c.scrollHeight>c.clientHeight+2)};
+  },{passive:true,capture:true});
+  document.addEventListener('touchmove',function(e){
+    if(!st||e.touches.length!==1) return;
+    const t=e.touches[0], dx=t.clientX-st.x, dy=t.clientY-st.y;
+    if(st.mode!=='pan'){
+      const isiKeScroll=st.c&&Math.abs(st.c.scrollTop-st.top0)>2;
+      if(isiKeScroll&&Math.abs(dy)>=Math.abs(dx)){ st.mode='scroll'; return; }
+      if(Math.max(Math.abs(dx),Math.abs(dy))<4) return;
+      const diUjung=!st.c||(dy>0&&st.c.scrollTop<=0)||(dy<0&&st.c.scrollTop+st.c.clientHeight>=st.c.scrollHeight-1);
+      if(st.scrollable&&!diUjung&&Math.abs(dy)>Math.abs(dx)*1.4&&!isiKeScroll){
+        /* masih mungkin niat scroll tegak: tunggu isi benar-benar bergerak,
+           tapi jangan kunci mati, gerakan berikutnya dinilai lagi */
+        return;
+      }
+      st.mode='pan'; panned=true;
+      e.preventDefault();
+      panDelta(dx,dy); /* gerakan dari awal tidak hilang */
+      st.lx=t.clientX; st.ly=t.clientY;
+      return;
+    }
+    e.preventDefault(); panned=true;
+    panDelta(t.clientX-st.lx,t.clientY-st.ly);
+    st.lx=t.clientX; st.ly=t.clientY;
+  },{passive:false,capture:true});
+  const selesai=function(){ st=null; };
+  document.addEventListener('touchend',selesai,{passive:true,capture:true});
+  document.addEventListener('touchcancel',selesai,{passive:true,capture:true});
+  document.addEventListener('click',function(e){
+    if(panned){ e.stopPropagation(); e.preventDefault(); panned=false; }
+  },true);
+  /* V350: sesudah putar, paksa popup nempel lagi ke titiknya. */
+  const _sb=window.setMapBearing;
+  if(typeof _sb==='function'&&!_sb._v350){
+    const f=function(deg){
+      _sb(deg);
+      requestAnimationFrame(function(){
+        try{ if(typeof syncMapRotationOrigin==='function') syncMapRotationOrigin(); }catch(e){}
+        try{ const p=map._popup; if(p&&p._updatePosition) p._updatePosition(); }catch(e){}
+      });
+    };
+    f._v350=true; window.setMapBearing=f;
+  }
+})();
+</script>
+<style id="v351-fix">.leaflet-popup,.popup-tegak,.leaflet-popup-content-wrapper{touch-action:none}.leaflet-popup-content,.leaflet-popup-content .stop-dir{touch-action:pan-y !important}</style>
+
+<script>
+/* V353: kotak popup selalu DI ATAS pin/halte di layar, walau peta diputar.
+   V352 kurang: yg dikoreksi cuma options.offset popup ([0,7]). Padahal buat
+   pin Rumah/Favorit/Dari/Ke (pinIcon), jarak nempel utamanya dari
+   popupAnchor ikon [0,-28] yg ditambahkan Leaflet sendiri lewat
+   _getAnchor(), jadi -28px itu tetap ikut berputar mengelilingi pin.
+   Popup halte lolos karena anchor-nya [0,0] dan offset-nya [0,14].
+   V353: yg diputar balik TOTALNYA (anchor + offset), lalu anchor bawaan
+   Leaflet dikurangkan lagi karena Leaflet tetap menambahkannya sendiri.
+   Offset asli disimpan saat popup dibuka, dikembalikan saat ditutup. */
+(function(){
+  const asli=new WeakMap();
+  let bearingTerakhir=null, popupTerakhir=null;
+  function anchor(p){
+    try{ const a=p._getAnchor&&p._getAnchor(); if(a) return {x:a.x||0,y:a.y||0}; }catch(e){}
+    return {x:0,y:0};
+  }
+  function simpan(p){
+    if(!p||asli.has(p)) return;
+    const o=p.options&&p.options.offset, a=anchor(p);
+    const ox=o?(o.x!==undefined?o.x:o[0]):0, oy=o?(o.y!==undefined?o.y:o[1]):0;
+    asli.set(p,{ox:ox,oy:oy,tx:a.x+ox,ty:a.y+oy});
+  }
+  function terapkan(p){
+    if(!p) return;
+    simpan(p);
+    const s=asli.get(p), a=anchor(p), deg=(window.mapBearing||0)*Math.PI/180;
+    let scale=1; try{ scale=(typeof mapRotScale==='function')?mapRotScale(window.mapBearing||0):1; }catch(e){}
+    const x=(s.tx*Math.cos(deg)-s.ty*Math.sin(deg))/scale-a.x;
+    const y=(s.tx*Math.sin(deg)+s.ty*Math.cos(deg))/scale-a.y;
+    try{
+      p.options.offset=L.point(x,y);
+      if(p._updatePosition) p._updatePosition();
+    }catch(e){}
+  }
+  map.on('popupopen',function(e){
+    bearingTerakhir=window.mapBearing||0; popupTerakhir=e.popup;
+    terapkan(e.popup);
+  });
+  map.on('popupclose',function(e){
+    const p=e.popup, s=p&&asli.get(p);
+    if(p&&s){ try{ p.options.offset=L.point(s.ox,s.oy); }catch(err){} asli.delete(p); }
+    if(popupTerakhir===p) popupTerakhir=null;
+  });
+  setInterval(function(){
+    const p=map._popup, b=window.mapBearing||0;
+    if(p&&(p!==popupTerakhir||b!==bearingTerakhir)){
+      popupTerakhir=p; bearingTerakhir=b; terapkan(p);
+    }
+  },50);
+})();
 </script>
 </body>
 </html>
