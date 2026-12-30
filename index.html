@@ -1717,7 +1717,10 @@ BW1 | Sejarah Jakarta | Arah 1: Juanda Istiqlal → Juanda Istiqlal (4 halte) ·
 BW2 | Monas Explorer | Arah 1: IRTI → IRTI (11 halte) · Setiap hari
 BW4 | Pencakar Langit | Arah 1: IRTI → IRTI (19 halte) · Setiap hari
 -->
-<style id="v763-daftar-rute-utara">/* V763: klik rute di Daftar Rute membalikkan kompas/peta ke utara (bearing 0) sebelum garis rute ditampilkan. Info 30 Des 2026. */</style><style id="v764-sapu-halte">/* V764: tombol sapu (Bersihkan Peta) membersihkan popup, pin, hasil Cari Rute, simulasi/pakai rute ini, lalu menampilkan semua rute lagi tanpa mengubah posisi/zoom. Halte mengikuti setting: kalau Ditampilkan, halte digambar ulang, tidak dikosongkan. Info 30 Des 2026. */</style><style id="v765-sapu-sembunyi-halte">/* V765: tombol sapu membersihkan peta, menampilkan semua rute lagi, dan menyembunyikan halte (setting Halte jadi Disembunyikan) biar HP tidak lag. Pas buka HTML halte memang disembunyikan: showStopsFlag=false, stopsLayer tidak ditempel, droplist Halte Disembunyikan. Info 30 Des 2026. */</style><style id="v768-eta-selebar-pil">/* V768: pil ETA selebar pil hijau/banner: kiri pil-left+44, kanan sisa 58px, teks tengah, tidak kepotong lagi (dulu max 260px). Info 30 Des 2026. */ #etaPill{transition:bottom .25s ease;left:calc(var(--pil-left,10px) + 44px) !important;width:calc(100vw - var(--pil-left,10px) - 102px) !important;max-width:none !important;transform:none !important;justify-content:center;text-align:center}</style><style id="v780-eta-laptop">/* V780: layar lebar pil ETA dinamis kayak banner biru: lebar ngikutin teks (max-content), titik tengah di tengah area peta, maks menyisakan 58px kiri-kanan buat kolom tombol. HP tetap selebar pil hijau. Info 30 Des 2026. */@media (min-width:769px){#etaPill{left:calc(var(--pil-left,370px) + (100vw - var(--pil-left,370px))/2) !important;transform:translateX(-50%) !important;width:max-content !important;max-width:calc(100vw - var(--pil-left,370px) - 116px) !important}}</style></head>
+<style id="v763-daftar-rute-utara">/* V763: klik rute di Daftar Rute membalikkan kompas/peta ke utara (bearing 0) sebelum garis rute ditampilkan. Info 30 Des 2026. */</style><style id="v764-sapu-halte">/* V764: tombol sapu (Bersihkan Peta) membersihkan popup, pin, hasil Cari Rute, simulasi/pakai rute ini, lalu menampilkan semua rute lagi tanpa mengubah posisi/zoom. Halte mengikuti setting: kalau Ditampilkan, halte digambar ulang, tidak dikosongkan. Info 30 Des 2026. */</style><style id="v765-sapu-sembunyi-halte">/* V765: tombol sapu membersihkan peta, menampilkan semua rute lagi, dan menyembunyikan halte (setting Halte jadi Disembunyikan) biar HP tidak lag. Pas buka HTML halte memang disembunyikan: showStopsFlag=false, stopsLayer tidak ditempel, droplist Halte Disembunyikan. Info 30 Des 2026. */</style><style id="v768-eta-selebar-pil">/* V768: pil ETA selebar pil hijau/banner: kiri pil-left+44, kanan sisa 58px, teks tengah, tidak kepotong lagi (dulu max 260px). Info 30 Des 2026. */ #etaPill{transition:bottom .25s ease;left:calc(var(--pil-left,10px) + 44px) !important;width:calc(100vw - var(--pil-left,10px) - 102px) !important;max-width:none !important;transform:none !important;justify-content:center;text-align:center}</style><style id="v780-eta-laptop">/* V780: layar lebar pil ETA dinamis kayak banner biru: lebar ngikutin teks (max-content), titik tengah di tengah area peta, maks menyisakan 58px kiri-kanan buat kolom tombol. HP tetap selebar pil hijau. Info 30 Des 2026. */@media (min-width:769px){#etaPill{left:calc(var(--pil-left,370px) + (100vw - var(--pil-left,370px))/2) !important;transform:translateX(-50%) !important;width:max-content !important;max-width:calc(100vw - var(--pil-left,370px) - 116px) !important}}</style><style id="v781-pil-responsif">/* V781: V782: animasi bottom tiap pil dibalikin kayak semula, responsifnya dari pengawas ukuran yg ramping. Info 30 Des 2026. */#etaPill{transition:bottom .25s ease !important}#navTurnBanner{transition:opacity .25s,transform .25s,bottom .25s !important}</style><style id="v787-rute-beda">/* V787: 3 tombol Cari Rute selalu nyari yg belum ada di hasil (duplikat dicoba lagi dgn melarang 1 nomor lain bergantian); hapus opsi mereset noMoreOptions+optionStage; penanda lama proses tetap. Info 30 Des 2026. */</style><style id="v788-label-lokasi-saya">/* V788: pesan Mau nomor lain/Jangan pakai nomor ini pakai labelDariKe(): [Lokasi Saya] alamat (dekat halte) persis dari kotak Dari/Ke (catatan V441/V615), bukan tripState.from.label yg polos "Lokasi Saya". Info 30 Des 2026. */</style><style id="v789-tombol-navigasi-simulasi">/* V789: tombol hasil Cari Rute jadi 2 kata seirama: Mulai Navigasi/Berhenti Navigasi lawan Mulai Simulasi/Berhenti Simulasi (dulu Pakai rute ini/Rute aktif lawan Simulasi/Berhenti). Barisnya flex-wrap:nowrap + tiap tombol flex:1 1 0 min-width:0, jadi TIDAK PERNAH turun ke bawah, selalu kanan-kiri sama lebar. Ukuran teks elastis ngikutin lebar barisnya (container query cqw): layar sempit teksnya ngecil sendiri sampai muat 1 baris, layar lebar mentok 13px kayak dulu. overflow hidden+ellipsis cuma pengaman terakhir. Info 30 Des 2026. */
+.trip-act-row{container-type:inline-size}
+.trip-act-row .trip-go-btn{flex:1 1 0 !important;min-width:0 !important;white-space:nowrap !important;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,4cqw,13px) !important;padding-left:4px !important;padding-right:4px !important}
+</style></head>
 <body style="padding-bottom:28px">
 <button id="expandBtn" style="display:none" onclick="expandSidebar()"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg> Buka Panel</button>
 
@@ -1725,7 +1728,7 @@ BW4 | Pencakar Langit | Arah 1: IRTI → IRTI (19 halte) · Setiap hari
   <div class="header" id="mainHeader">
     <div><h1><img class="logo-tj" style="height:34px;width:auto;vertical-align:-11px;margin-right:4px" src="data:image/png;base64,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" alt="Transjakarta"> Peta Rute Transjakarta</h1>
     <p id="statsText">Memuat data GTFS...</p>
-    <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span> <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V780</span></p></div>
+    <p style="margin:4px 0 0;font-size:11px;color:#fff"><span style="background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.5);padding:2px 8px;border-radius:999px;font-weight:700">✨ Dibuat oleh ~sKp135~</span> <span style="background:#fff;color:#00609C;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;font-weight:800">V789</span></p></div>
     <button id="btnPanelSettings" onclick="event.stopPropagation();togglePanelSettings()" title="Pengaturan peta: jenis peta, mode, rute, halte"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7V20a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/></svg></button><button onclick="openAbout()" title="Tentang peta — sumber data, kredit, file GTFS"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.8" fill="currentColor" stroke="none"/></svg></button><button onclick="minimizeSidebar()" title="Minimize panel, biar peta lega"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
   </div>
   <div class="controls"><div id="panelSettingsSlot"></div>
@@ -4359,6 +4362,47 @@ async function searchOtherOptions(from,to,best,existing,seq){
   }
   return out;
 }
+/* V787: cari rute yg BELUM ada di daftar hasil. Kalau hasil pertama sama dgn yg sudah
+   tampil, jangan langsung bilang udah ada: coba lagi melarang 1 nomor lain dari rute
+   duplikat itu bergantian (terpanjang dulu), termasuk nomor dari duplikat berikutnya,
+   sampai ketemu yg beda / percobaan habis. Syarat asal tetap dijaga validate(). */
+/* V788: label Dari/Ke buat pesan di kotak Mau nomor lain + Jangan pakai nomor ini.
+   Catatan lama di HTML ini: V441 label Lokasi Saya diseragamkan jadi
+   "[Lokasi Saya] alamat (dekat halte)"; V615 alamatnya ambil persis dari kolom
+   Dari, jangan cari nama jalan sendiri. tripState.from.label sendiri masih
+   polos "Lokasi Saya" (di-set begitu pas GPS), jadi di sini ambil format jadi
+   dari kotak Dari/Ke (atau __labelLokasiSaya), persis kayak header hasil. */
+function labelDariKe(which){
+  const p=tripState[which]; if(!p) return '';
+  const lab=String(p.label||'');
+  if(lab.indexOf('[Lokasi Saya]')===0) return lab;
+  if(lab.indexOf('Lokasi Saya')===0){
+    const inp=document.getElementById(which==='from'?'fromInput':'toInput');
+    const jadi=(inp&&inp.value&&inp.value.indexOf('[Lokasi Saya]')===0)?inp.value
+      :((window.__labelLokasiSaya&&window.__labelLokasiSaya.indexOf('[Lokasi Saya]')===0)?window.__labelLokasiSaya:'');
+    if(jadi){ p.label=jadi; return jadi; }
+  }
+  return lab;
+}
+async function cariRuteBeda(baseOpts,validate){
+  const seen=new Set((tripState.tripOptions||[]).map(o=>routeSig(o.res)));
+  const baseBanned=new Set(baseOpts.bannedRoutes||[]);
+  const must=new Set(baseOpts.mustUseRoutes||[]);
+  const tried=new Set(); const queue=[null]; let attempts=0;
+  while(queue.length && attempts<14){
+    const extra=queue.shift();
+    const banned=new Set(baseBanned); if(extra) banned.add(extra);
+    attempts++;
+    const r=await searchRoute(tripState.from,tripState.to,{...filterOpts(),...baseOpts,bannedRoutes:banned,banStrict:true});
+    if(!r) continue;
+    if(validate && !validate(r)) continue;
+    if(!seen.has(routeSig(r))) return r;
+    [...(r.legs||[])].filter(l=>l.type==='ride'&&!must.has(l.route)&&!banned.has(l.route)&&!tried.has(l.route))
+      .sort((a,b)=>(b.halteCount||0)-(a.halteCount||0))
+      .forEach(l=>{ tried.add(l.route); queue.push(l.route); });
+  }
+  return null;
+}
 function loadMoreOptions(){
   const stage=tripState.optionStage||0;
   const seq=tripSearchStartMore(); // V156: token baru + timer + Batal. Hasil yg udah tampil TIDAK ditimpa.
@@ -4371,6 +4415,8 @@ function loadMoreOptions(){
     if(stage===0){
       const rest=await searchOtherOptions(tripState.from,tripState.to,best,tripState.tripOptions,seq);
       if(tripSearchIsCancelled(seq)) return;
+      if(!rest.length){ const r787=await cariRuteBeda({}); if(r787) rest.push({res:r787,title:'🚌 Rute lain (ganti 1 '+altWord()+')',desc:'Beda dari rute-rute di atas'}); }
+      if(!rest.length) tripState.noMoreOptions=true;
       tripState.tripOptions=tripState.tripOptions.concat(rest);
       tripState.results=tripState.tripOptions.map(o=>o.res);
       tripState.optionStage=1; tripState.allOptionsLoaded=false;
@@ -4399,6 +4445,7 @@ function loadMoreOptions(){
           if(added) break;
         }
       }
+      if(!added){ const r787=await cariRuteBeda({}); if(r787) added={res:r787,title:'🚌 Rute lain lagi (ganti 1 '+altWord()+' lagi)',desc:'Beda dari rute-rute di atas'}; }
       if(added){ tripState.tripOptions.push(added); tripState.results=tripState.tripOptions.map(o=>o.res); }
       else { tripState.noMoreOptions=true; }
       tripState.optionStage=stage+1;
@@ -4441,22 +4488,15 @@ async function applyExcludeRoutes(){
   const {shorts,bad}=parseRouteShorts(raw);
   if(!shorts.length){ say('Nomor <b>'+raw+'</b> nggak ketemu di daftar rute. Coba cek lagi penulisannya, misal 5N / 2B / 3C.'); return; }
   tripState.byRouteBusy=true;
+  const _t0JanganPakai=Date.now(); /* V786 */
   if(inputEl) inputEl.disabled=true;
   try{
     say('⏳ Mencari rute tanpa nomor <b>'+shorts.join(', ')+'</b>…');
-    const r=await searchRoute(tripState.from,tripState.to,{...filterOpts(),bannedRoutes:new Set(shorts),banStrict:true});
-    if(!r){ say('Udah ga ketemu — nggak ada rute dari <b>'+tripState.from.label+'</b> ke <b>'+tripState.to.label+'</b> yang menghindari nomor <b>'+shorts.join(', ')+'</b>. Coba kurangin nomornya.'); return; }
+    const r=await cariRuteBeda({bannedRoutes:new Set(shorts)},x=>!(x.legs||[]).some(l=>l.type==='ride'&&shorts.includes(l.route))); /* V787 */
+    if(!r){ window.__lamaJanganPakaiMs=Date.now()-_t0JanganPakai; say('⏱️ Proses jangan pakai nomor ini: <b>'+fmtLamaCari(window.__lamaJanganPakaiMs)+'</b><br>Udah ga ketemu — nggak ada rute dari <b>'+labelDariKe('from')+'</b> ke <b>'+labelDariKe('to')+'</b> yang menghindari nomor <b>'+shorts.join(', ')+'</b>. Coba kurangin nomornya.'); return; }
     const usesExcluded=(r.legs||[]).some(l=>l.type==='ride'&&shorts.includes(l.route));
-    if(usesExcluded){ say('Udah ga ketemu — rutenya masih kepepet pakai nomor yang di-exclude. Coba kurangin nomornya.'); return; }
-    const sig=routeSig(r);
-    const existing=(tripState.tripOptions||[]).findIndex(o=>routeSig(o.res)===sig);
-    if(existing>=0){
-      tripState.selectedTrip=existing;
-      renderTripResultsV2(tripState.from,tripState.to,tripState.tripOptions,tripState.selectedTrip||0);
-      drawTripV2(tripState.selectedTrip||0);
-      const m2=document.getElementById('excludeMsg'); if(m2) m2.innerHTML='Rute tanpa nomor <b>'+shorts.join(', ')+'</b> udah ada di atas — dipilihkan aja.';
-      return;
-    }
+    if(usesExcluded){ window.__lamaJanganPakaiMs=Date.now()-_t0JanganPakai; say('⏱️ Proses jangan pakai nomor ini: <b>'+fmtLamaCari(window.__lamaJanganPakaiMs)+'</b><br>Udah ga ketemu — rutenya masih kepepet pakai nomor yang di-exclude. Coba kurangin nomornya.'); return; }
+    window.__lamaJanganPakaiMs=Date.now()-_t0JanganPakai; /* V787: duplikat sudah dicoba lagi di cariRuteBeda */
     tripState.tripOptions.push({res:r,title:'🚌 Jangan lewat '+shorts.join(', '),desc:'Rute yang menghindari nomor yang kamu kecualikan ('+shorts.join(', ')+')'});
     tripState.results=tripState.tripOptions.map(o=>o.res);
     tripState.selectedTrip=tripState.tripOptions.length-1;
@@ -4496,6 +4536,7 @@ async function searchTripByRoute(){
   raw.split(',').forEach(tok=>{ const s=norm(tok); if(s){ if(!shorts.includes(s)) shorts.push(s); } else if(tok.trim()) bad.push(tok.trim()); });
   if(!shorts.length){ say('Nomor <b>'+raw+'</b> nggak ketemu di daftar rute. Coba cek lagi penulisannya, misal JAK.17 / 4K / 112, 4, 6.'); return; }
   tripState.byRouteBusy=true;
+  const _t0NomorLain=Date.now(); /* V786 */
   if(inputEl) inputEl.disabled=true;
   // V231: bedain 3 hasil per nomor — baru ditambah / udah pernah ketemu (rutenya udah tampil)
   // / udah ga ketemu — biar kalau dicari lagi nggak diem-diem aja, tapi dibilangin.
@@ -4504,23 +4545,20 @@ async function searchTripByRoute(){
     for(let n=0;n<shorts.length;n++){
       const short=shorts[n];
       say('⏳ Mencari rute yang lewat <b>'+short+'</b>…'+(shorts.length>1?' ('+(n+1)+' dari '+shorts.length+')':''));
-      const r=await searchRoute(tripState.from,tripState.to,{...filterOpts(),mustUseRoutes:new Set([short])});
+      const r=await cariRuteBeda({mustUseRoutes:new Set([short])},x=>(x.legs||[]).some(l=>l.type==='ride'&&l.route===short)); /* V787 */
       if(!r){ failed.push(short); continue; }
-      const usesIt=(r.legs||[]).some(l=>l.type==='ride'&&l.route===short);
-      if(!usesIt){ failed.push(short); continue; }
-      const sig=routeSig(r);
-      const existing=(tripState.tripOptions||[]).findIndex(o=>routeSig(o.res)===sig);
-      if(existing>=0){ addedIdx.push(existing); alreadyThere.push(short); }
-      else { tripState.tripOptions.push({res:r,title:'🚌 Lewat '+short,desc:'Rute yang pakai nomor yang kamu pilih ('+short+')'}); tripState.results=tripState.tripOptions.map(o=>o.res); addedIdx.push(tripState.tripOptions.length-1); newAdded.push(short); }
+      { tripState.tripOptions.push({res:r,title:'🚌 Lewat '+short,desc:'Rute yang pakai nomor yang kamu pilih ('+short+')'}); tripState.results=tripState.tripOptions.map(o=>o.res); addedIdx.push(tripState.tripOptions.length-1); newAdded.push(short); }
     }
     if(!addedIdx.length){
       // Nggak ada yg ketemu sama sekali → bilang "udah ga ketemu", jangan diem aja.
       const parts=[];
-      if(failed.length) parts.push('Udah ga ketemu — nomor <b>'+failed.join(', ')+'</b> nggak nyambung dari <b>'+tripState.from.label+'</b> ke <b>'+tripState.to.label+'</b>. Coba nomor lain.');
+      if(failed.length) parts.push('Udah ga ketemu — nomor <b>'+failed.join(', ')+'</b> nggak nyambung dari <b>'+labelDariKe('from')+'</b> ke <b>'+labelDariKe('to')+'</b>. Coba nomor lain.');
       if(bad.length) parts.push('Nomor <b>'+bad.join(', ')+'</b> nggak ketemu di daftar rute.');
-      say(parts.join('<br>')||'Udah ga ketemu.');
+      window.__lamaNomorLainMs=Date.now()-_t0NomorLain; /* V786 */
+      say((parts.join('<br>')||'Udah ga ketemu.')+'<br>⏱️ Proses nomor lain: <b>'+fmtLamaCari(window.__lamaNomorLainMs)+'</b>');
       return;
     }
+    window.__lamaNomorLainMs=Date.now()-_t0NomorLain; /* V786 */
     tripState.selectedTrip=addedIdx[0];
     renderTripResultsV2(tripState.from,tripState.to,tripState.tripOptions,tripState.selectedTrip||0);
     drawTripV2(tripState.selectedTrip||0);
@@ -4528,7 +4566,7 @@ async function searchTripByRoute(){
     if(msgEl2){
       const parts=[];
       if(newAdded.length) parts.push('Nomor <b>'+newAdded.join(', ')+'</b> ditambahkan di atas.');
-      if(alreadyThere.length) parts.push('Nomor <b>'+alreadyThere.join(', ')+'</b> udah ketemu, udah ada di atas — nggak ada rute baru.');
+      if(alreadyThere.length) parts.push('Nomor <b>'+alreadyThere.join(', ')+'</b> udah ga ketemu rute lain lagi yang beda dari di atas.');
       if(failed.length) parts.push('Nomor <b>'+failed.join(', ')+'</b> udah ga ketemu lagi untuk perjalanan ini.');
       if(bad.length) parts.push('Nomor <b>'+bad.join(', ')+'</b> nggak ketemu di daftar rute.');
       msgEl2.innerHTML=parts.join('<br>');
@@ -4640,6 +4678,7 @@ function removeTripOption(i){
   const list=tripState.tripOptions||[];
   if(!list[i]) return;
   list.splice(i,1);
+  tripState.noMoreOptions=false; tripState.optionStage=0; tripState.allOptionsLoaded=false; /* V787: habis hapus, rute lain bisa dicari lagi */
   tripState.results=list.map(o=>o.res);
   if(!list.length){ clearTrip(); return; }
   let sel=tripState.selectedTrip||0;
@@ -4917,6 +4956,7 @@ function renderTripResultsV2(from,to,list,selectedIdx){
   if(!Array.isArray(list)) list=[{res:list,title:filterTitle(),desc:filterDesc()}]; // V159: judul ikut filter
   const sel=selectedIdx||0;
   let html='<b>'+from.label+'</b> → <b>'+to.label+'</b><br>';
+  if(window.__lamaCariRuteMs!=null) html+='<span style="display:inline-block;background:#e0f2fe;color:#075985;border:1px solid #7dd3fc;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;margin:2px 0">⏱️ Proses Cari Rute: '+fmtLamaCari(window.__lamaCariRuteMs)+'</span><br>'; /* V785 */
   html+='<span style="color:#666">'+((tripState.optionStage||0)>=2||tripState.noMoreOptions?('Ketemu '+list.length+' pilihan rute — tap salah satu, peta ikut ganti.'):'Rute terbaik sudah ketemu — tap tombol di bawah kalau mau lihat rute lain.')+'</span><hr style="border:none;border-top:1px solid #eee;margin:6px 0">';
   let lainNo=0; // V225: opsi "Rute lain" dinomori urut (Rute lain 1, 2, 3...) biar gampang dibedain kalau udah banyak.
   list.forEach((opt,i)=>{
@@ -4942,23 +4982,23 @@ function renderTripResultsV2(from,to,list,selectedIdx){
     });
     const rincian=res.legs.map((leg,legIdx)=>leg.type==='ride'?leg.route+' '+legFareLabel(fareInfo.perLeg[legIdx]):null).filter(Boolean);
     if(rincian.length>1) html+='<span style="color:#666;font-size:11px">💰 Rincian: '+rincian.join(' + ')+' = <b>Rp '+fareInfo.total.toLocaleString('id-ID')+'</b>'+(fareInfo.taps?' ('+fareInfo.taps+'x tap bayar)':'')+'</span><br>';
-    html+='<div style="margin:6px 0 2px;display:flex;gap:6px;flex-wrap:wrap">'
+    html+='<div class="trip-act-row" style="margin:6px 0 2px;display:flex;gap:6px;flex-wrap:nowrap">' /* V789 */
       +(tripState.journeyIdx===i
-        ? '<button class="trip-go-btn" onclick="event.stopPropagation();window.__akhiriPerjalanan&&window.__akhiriPerjalanan()" title="Pencet buat menonaktifkan rute perjalanan ini" style="background:#16a34a;color:#fff;border:none;border-radius:6px;flex:1 1 0;min-width:0;white-space:nowrap;padding:8px 6px;font-size:13px;font-weight:700;cursor:pointer">✓ Rute aktif ✕</button>'
-        : '<button class="trip-go-btn" onclick="event.stopPropagation();window.__pilihRutePerjalanan&&window.__pilihRutePerjalanan('+i+')" title="Pilih rute ini buat perjalanan beneran: notif belok, pindah mobil, turun dan sampai tujuan + suaranya hidup pas continuous jalan" style="background:#16a34a;color:#fff;border:none;border-radius:6px;flex:1 1 0;min-width:0;white-space:nowrap;padding:8px 6px;font-size:13px;font-weight:700;cursor:pointer">🧭 Pakai rute ini</button>')
-      +('<button id="simBtn-'+i+'" class="trip-go-btn" onclick="event.stopPropagation();window.__tesSimulasiRute&&window.__tesSimulasiRute('+i+')" title="Titik jalan sendiri ngikutin garis rute ini dari awal, banner biru + getar + suara notifnya bunyi kayak lagi jalan beneran. Pencet lagi buat berhenti" style="background:'+(window.__simJalan&&window.__simIdx===i?'#dc2626':'#00609C')+';color:#fff;border:none;border-radius:6px;flex:1 1 0;min-width:0;white-space:nowrap;padding:8px 6px;font-size:13px;font-weight:700;cursor:pointer">'+(window.__simJalan&&window.__simIdx===i?'⏹ Berhenti':'▶️ Simulasi')+'</button>')
+        ? '<button class="trip-go-btn" onclick="event.stopPropagation();window.__akhiriPerjalanan&&window.__akhiriPerjalanan()" title="Pencet buat menonaktifkan rute perjalanan ini" style="background:#dc2626;color:#fff;border:none;border-radius:6px;flex:1 1 0;min-width:0;white-space:nowrap;padding:8px 6px;font-size:13px;font-weight:700;cursor:pointer">⏹ Berhenti Navigasi</button>'
+        : '<button class="trip-go-btn" onclick="event.stopPropagation();window.__pilihRutePerjalanan&&window.__pilihRutePerjalanan('+i+')" title="Pilih rute ini buat perjalanan beneran: notif belok, pindah mobil, turun dan sampai tujuan + suaranya hidup pas continuous jalan" style="background:#16a34a;color:#fff;border:none;border-radius:6px;flex:1 1 0;min-width:0;white-space:nowrap;padding:8px 6px;font-size:13px;font-weight:700;cursor:pointer">🧭 Mulai Navigasi</button>')
+      +('<button id="simBtn-'+i+'" class="trip-go-btn" onclick="event.stopPropagation();window.__tesSimulasiRute&&window.__tesSimulasiRute('+i+')" title="Titik jalan sendiri ngikutin garis rute ini dari awal, banner biru + getar + suara notifnya bunyi kayak lagi jalan beneran. Pencet lagi buat berhenti" style="background:'+(window.__simJalan&&window.__simIdx===i?'#dc2626':'#00609C')+';color:#fff;border:none;border-radius:6px;flex:1 1 0;min-width:0;white-space:nowrap;padding:8px 6px;font-size:13px;font-weight:700;cursor:pointer">'+(window.__simJalan&&window.__simIdx===i?'⏹ Berhenti Simulasi':'▶️ Mulai Simulasi')+'</button>')
       +'</div>'; /* V539/V542/V543 */
     html+='</div>';
   });
   html+='<div style="font-size:11px;color:#888;margin:2px 0 8px">💰 <b>Tarif:</b> Mikrotrans gratis, Bis Wisata gratis. Transjakarta Rp 3.500 per tap: transit di halte yang sama tidak bayar lagi, tapi kalau keluar lalu masuk halte lain (misal BRT &rarr; NON BRT) bayar lagi. Royaltrans Rp 20.000–35.000 dihitung sendiri, SH2 (Blok M - Bandara Soekarno-Hatta) Rp 15.000.<br>⏱ <b>Waktu cuma estimasi</b>, dihitung dari kecepatan rata-rata: jalan kaki 4,5 km/jam, Mikrotrans 16 km/jam, Transjakarta NON BRT 18 km/jam, BRT 22 km/jam, ditambah waktu berhenti di halte dan nunggu transit. Belum termasuk macet/antre.</div>';
   // V701: kotak hijau sendiri buat rute lain, kayak kotak biru Mau nomor lain / kotak merah Jangan pakai nomor ini.
   // Hint + tombol + kalimat tidak ada rute lain lagi semuanya di dalam kotak ini, pisah dari hint tarif/waktu di atasnya.
-  html+='<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:8px;margin:4px 0 8px"><b>🔀 Mau rute lain?</b> <span style="color:#666;font-weight:400">Pencet tombolnya, nanti ditambahin 1 opsi baru di atas yang beda dari rute yang udah ada, dengan ganti 1 '+altWord()+'-nya. Hasil yang udah ada tetap. Kalau udah ga ketemu lagi, nanti dibilangin di kotak ini.</span>';
+  html+='<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:8px;margin:4px 0 8px"><b>🔀 Mau rute lain?</b> <span style="color:#666;font-weight:400">Pencet tombolnya, nanti ditambahin 1 opsi baru di atas yang beda dari rute yang udah ada, dengan ganti 1 '+altWord()+'-nya. Hasil yang udah ada tetap. Kalau udah ga ketemu lagi, nanti dibilangin di kotak ini.</span>'+(window.__lamaRuteLainMs!=null?'<div style="margin-top:6px"><span style="display:inline-block;background:#dcfce7;color:#166534;border:1px solid #86efac;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700">⏱️ Proses rute lain: '+fmtLamaCari(window.__lamaRuteLainMs)+'</span></div>':'')+'';
   if(!tripState.noMoreOptions){ const st=tripState.optionStage||0; html+='<div style="text-align:center;margin-top:6px"><button id="loadMoreBtn" onclick="loadMoreOptions()" style="padding:8px 14px;font-size:13px">'+(st===0?'➕ Tampilkan rute lain (ganti 1 '+altWord()+')':'➕ Tampilkan rute lain lagi (beda dari rute-rute di atas)')+'</button></div>'; }
   else { html+='<div style="text-align:center;color:#991b1b;font-size:12px;font-weight:700;margin-top:6px">Tidak ada rute lain lagi yang beda dari rute di atas.</div>'; }
   html+='</div>';
-  html+='<div style="background:#f0f7fc;border:1px solid #dceeff;border-radius:6px;padding:8px;margin:4px 0 8px"><b>🔢 Mau nomor lain?</b> <span style="color:#666;font-weight:400">Ketik 1 nomor, atau beberapa nomor pisah koma (misal 112, 4, 6) — nanti dicariin rute yang lewat tiap nomor itu. Kalau nomornya udah ada di atas / udah ga ketemu lagi, nanti dibilangin kok.</span><div class="byroute-row"><input id="byRouteInput" value="'+(tripState.byRouteInput||'').replace(/"/g,'')+'" oninput="tripState.byRouteInput=this.value" placeholder="JAK112, 112, 4, 6"><button onclick="searchTripByRoute()" title="Cari" style="width:38px;padding:0;display:flex;align-items:center;justify-content:center"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="clear-mini" onclick="clearByRouteInput()" title="Hapus isi kotak">✕</button></div><div id="byRouteMsg" style="font-size:12px;color:#991b1b;margin-top:4px"></div></div>';
-  html+='<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:8px;margin:4px 0 8px"><b>🚫 Jangan pakai nomor ini</b> <span style="color:#666;font-weight:400">Ketik nomor yang ga mau dipakai, pisah koma (misal 5N, 2B, 3C) — nanti ditambahin 1 opsi baru di atas yang menghindari nomor itu, kayak "Lewat 4" tapi "Jangan lewat 6N". Hasil yang udah ada tetap.</span><div class="byroute-row"><input id="excludeInput" value="'+(tripState.excludeInput||'').replace(/"/g,'')+'" oninput="tripState.excludeInput=this.value" placeholder="JAK24, 24, 4D, 6D"><button onclick="applyExcludeRoutes()" title="Cari" style="width:38px;padding:0;display:flex;align-items:center;justify-content:center"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="clear-mini" onclick="clearExcludeInput()" title="Hapus isi kotak">✕</button></div><div id="excludeMsg" style="font-size:12px;color:#991b1b;margin-top:4px"></div></div>';
+  html+='<div style="background:#f0f7fc;border:1px solid #dceeff;border-radius:6px;padding:8px;margin:4px 0 8px"><b>🔢 Mau nomor lain?</b> <span style="color:#666;font-weight:400">Ketik 1 nomor, atau beberapa nomor pisah koma (misal 112, 4, 6) — nanti dicariin rute yang lewat tiap nomor itu. Kalau nomornya udah ada di atas / udah ga ketemu lagi, nanti dibilangin kok.</span><div class="byroute-row"><input id="byRouteInput" value="'+(tripState.byRouteInput||'').replace(/"/g,'')+'" oninput="tripState.byRouteInput=this.value" placeholder="JAK112, 112, 4, 6"><button onclick="searchTripByRoute()" title="Cari" style="width:38px;padding:0;display:flex;align-items:center;justify-content:center"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="clear-mini" onclick="clearByRouteInput()" title="Hapus isi kotak">✕</button></div>'+(window.__lamaNomorLainMs!=null?'<div style="margin-top:6px"><span style="display:inline-block;background:#e0f2fe;color:#075985;border:1px solid #7dd3fc;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700">⏱️ Proses nomor lain: '+fmtLamaCari(window.__lamaNomorLainMs)+'</span></div>':'')+'<div id="byRouteMsg" style="font-size:12px;color:#991b1b;margin-top:4px"></div></div>';
+  html+='<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:8px;margin:4px 0 8px"><b>🚫 Jangan pakai nomor ini</b> <span style="color:#666;font-weight:400">Ketik nomor yang ga mau dipakai, pisah koma (misal 5N, 2B, 3C) — nanti ditambahin 1 opsi baru di atas yang menghindari nomor itu, kayak "Lewat 4" tapi "Jangan lewat 6N". Hasil yang udah ada tetap.</span><div class="byroute-row"><input id="excludeInput" value="'+(tripState.excludeInput||'').replace(/"/g,'')+'" oninput="tripState.excludeInput=this.value" placeholder="JAK24, 24, 4D, 6D"><button onclick="applyExcludeRoutes()" title="Cari" style="width:38px;padding:0;display:flex;align-items:center;justify-content:center"><svg class="map-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button class="clear-mini" onclick="clearExcludeInput()" title="Hapus isi kotak">✕</button></div>'+(window.__lamaJanganPakaiMs!=null?'<div style="margin-top:6px"><span style="display:inline-block;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700">⏱️ Proses jangan pakai nomor ini: '+fmtLamaCari(window.__lamaJanganPakaiMs)+'</span></div>':'')+'<div id="excludeMsg" style="font-size:12px;color:#991b1b;margin-top:4px"></div></div>';
   html+='<button class="btn-clear-mini" onclick="clearTrip()">✕ Bersihkan hasil ini</button>';
   el.innerHTML=html;
 }
@@ -5633,6 +5673,13 @@ function clearTo(){ tripState.to=null; const e=document.getElementById('toInput'
    basi & berhenti sendiri, dan hasilnya yg basi tidak pernah ditampilkan. */
 let tripSearchSeq=0, tripSearchTimer=null, tripSearchStartedAt=0;
 function fmtTripElapsed(ms){ const s=Math.floor(ms/1000); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function fmtLamaCari(ms){ /* V785: penanda lama proses Cari Rute buat banding antar versi */
+  if(ms==null||isNaN(ms)) return '';
+  const d=ms/1000;
+  if(d<60) return d.toFixed(1).replace('.',',')+' detik';
+  const m=Math.floor(d/60), s=Math.round(d-m*60);
+  return m+' menit '+s+' detik ('+d.toFixed(1).replace('.',',')+' detik)';
+}
 function tripSearchShowUI(){
   const el=document.getElementById('tripResult'); if(!el) return;
   el.style.display='block';
@@ -5643,12 +5690,14 @@ function tripSearchStart(){
   tripSearchSeq++;
   if(tripSearchTimerMore){ clearInterval(tripSearchTimerMore); tripSearchTimerMore=null; } // kalau ada ngitung rute lain yg masih jalan, ikut berhenti
   tripSearchStartedAt=Date.now();
+  window.__lamaRuteLainMs=window.__lamaNomorLainMs=window.__lamaJanganPakaiMs=null; /* V786 */
   tripSearchShowUI();
   if(tripSearchTimer) clearInterval(tripSearchTimer);
   tripSearchTimer=setInterval(()=>{ const s=document.getElementById('tripTimer'); if(s) s.textContent=fmtTripElapsed(Date.now()-tripSearchStartedAt); }, 250);
   return tripSearchSeq;
 }
 function tripSearchStop(){
+  if(tripSearchStartedAt) window.__lamaCariRuteMs=Date.now()-tripSearchStartedAt; /* V785 */
   if(tripSearchTimer){ clearInterval(tripSearchTimer); tripSearchTimer=null; }
   const btn=document.getElementById('btnFind'); if(btn){ btn.disabled=false; btn.style.opacity=''; }
 }
@@ -5672,7 +5721,7 @@ function tripSearchStartMore(){
   tripSearchTimerMore=setInterval(()=>{ const s=document.getElementById('tripTimerMore'); if(s) s.textContent=fmtTripElapsed(Date.now()-tripSearchStartedAtMore); }, 250);
   return tripSearchSeq;
 }
-function tripSearchStopMore(){ if(tripSearchTimerMore){ clearInterval(tripSearchTimerMore); tripSearchTimerMore=null; } }
+function tripSearchStopMore(){ if(tripSearchStartedAtMore) window.__lamaRuteLainMs=Date.now()-tripSearchStartedAtMore; /* V786 */ if(tripSearchTimerMore){ clearInterval(tripSearchTimerMore); tripSearchTimerMore=null; } }
 function cancelTripSearchMore(){
   tripSearchSeq++;
   tripSearchStopMore();
@@ -5683,6 +5732,14 @@ function cancelTripSearchMore(){
 }
 window.cancelTripSearchMore=cancelTripSearchMore;
 async function findTripGeo(){
+  /* V783: pencarian baru (misal ganti Ke dari B ke C) mematikan simulasi /
+     Rute aktif sebelumnya dulu, biar tombol hasil baru balik Pakai rute ini
+     dan Simulasi, bukan Rute aktif dan Berhenti. */
+  try{ if(window.__simJalan&&window.__simStop) window.__simStop(); }catch(e){}
+  try{ window.__simIdx=null; }catch(e){}
+  try{ if(tripState.journeyIdx!==null&&tripState.journeyIdx!==undefined&&window.__akhiriPerjalanan) window.__akhiriPerjalanan(); }catch(e){}
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  try{ var _nb=document.getElementById('navTurnBanner'); if(_nb) _nb.style.opacity='0'; }catch(e){}
   const seq=tripSearchStart(); // timer + Batal jalan dari detik pertama, termasuk selama geocoding
   for(const field of ['from','to']){
     const input=document.getElementById(field==='from'?'fromInput':'toInput');
@@ -5869,11 +5926,11 @@ setTimeout(()=>{ try{ autoLocateSilent(); }catch(e){} }, 800);
 <div id="aboutModal" onclick="if(event.target===this) closeAbout()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9000;align-items:center;justify-content:center;padding:16px">
   <div style="background:#fff;max-width:540px;width:100%;max-height:88vh;overflow-y:auto;border-radius:14px;padding:22px 20px;position:relative;font-size:13px;line-height:1.55;color:#222">
     <button onclick="closeAbout()" style="position:absolute;right:12px;top:10px;border:none;background:none;font-size:20px;cursor:pointer" title="Tutup">✕</button>
-    <h2 style="margin:0 0 2px;color:#00609C"><img class="logo-tj" style="height:54px;width:auto;vertical-align:-17px;margin-right:4px" src="data:image/png;base64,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" alt="Transjakarta"> Peta Rute Transjakarta <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800;vertical-align:middle">V780</span></h2>
+    <h2 style="margin:0 0 2px;color:#00609C"><img class="logo-tj" style="height:54px;width:auto;vertical-align:-17px;margin-right:4px" src="data:image/png;base64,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" alt="Transjakarta"> Peta Rute Transjakarta <span style="background:#00609C;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:800;vertical-align:middle">V789</span></h2>
     <p style="margin:0 0 14px;color:#666">Peta rute Transjakarta + Cari Rute + Tempat Tersimpan.</p>
     <p style="margin:0 0 14px"><strong>Dibuat oleh</strong><br><span style="font-size:16px;font-weight:800">✨ ~sKp135~</span></p>
     <p style="margin:0 0 14px"><strong>📞 Kontak</strong><br><a href="https://www.instagram.com/skp135?knvt=dDNjNnJtanlzdW9q" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;margin-top:2px;text-decoration:none;color:#00609C;font-weight:700"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;font-size:13px">📷</span>@skp135</a></p>
-    <p style="margin:0 0 14px">Mulai dikembangkan: <strong>10 Desember 2026</strong><br>Peta terakhir diperbarui: <strong>30 Des 2026</strong></p>
+    <p style="margin:0 0 14px">Mulai dikembangkan: <strong>10 Desember 2026</strong><br>Peta terakhir diperbarui: <strong>30 Des 2026</strong></p><p style="margin:0 0 14px"><strong>V789:</strong> tombol hasil Cari Rute jadi Mulai Navigasi/Berhenti Navigasi dan Mulai Simulasi/Berhenti Simulasi, teksnya elastis ngikutin lebar tombol dan barisnya dikunci kanan-kiri tidak turun ke bawah. <strong>V788:</strong> pesan di kotak Mau nomor lain dan Jangan pakai nomor ini sekarang pakai format [Lokasi Saya] nama jalan (dekat halte) persis kayak kotak Dari, sesuai catatan V441/V615 di HTML. <strong>V787:</strong> Mau rute lain / Mau nomor lain / Jangan pakai nomor ini sekarang selalu nyari rute yang belum ada di daftar hasil; kalau hasil pertama sama dengan yang sudah tampil, dicoba lagi dengan melarang 1 nomor lain dari rute duplikat itu bergantian. Hapus opsi hasil mereset status tidak ada rute lain lagi dan tahap pencarian rute lain. Penanda lama proses di tiga kotak tetap.</p>
     <p style="margin:0 0 6px"><strong>📅 Jadwal layanan</strong></p>
     <ul style="margin:0 0 14px;padding-left:18px">
       <li><strong>SH — Setiap Hari</strong> (berlaku s.d. 31 Des 2027)</li>
@@ -6118,19 +6175,24 @@ function closeAbout(){ var m=document.getElementById('aboutModal'); if(m) m.styl
     try{
       const banner=document.getElementById('navTurnBanner'); if(!banner) return;
       /* V769: banner di atas pil ETA (pil ETA di atas pil hijau) */
+      try{ if(window.__pasangPengawasPil) window.__pasangPengawasPil(); }catch(e){} /* V781 */
       try{ if(window.__syncEta) window.__syncEta(); }catch(e){}
       const eta=document.getElementById('etaPill');
-      if(eta&&eta.style.display!=='none'&&eta.style.display!==''){
+      if(eta&&eta.style.display!=='none'&&eta.style.display!==''&&eta.offsetHeight>0){
+        /* V784: bottom tujuan ETA + tingginya, bukan rect.top di tengah
+           animasi meluncur, itu yg bikin banner bertumpuk sama ETA */
+        const etaBottom=parseFloat(eta.style.bottom);
+        if(!isNaN(etaBottom)){ banner.style.bottom=Math.round(etaBottom+eta.offsetHeight+10)+'px'; return; }
         const re2=eta.getBoundingClientRect();
-        if(re2.height>0&&re2.width>0){ banner.style.bottom=Math.round(window.innerHeight-re2.top+10)+'px'; return; }
+        if(re2.height>0){ banner.style.bottom=Math.round(window.innerHeight-re2.top+10)+'px'; return; }
       }
       const pil=document.getElementById('mapStatus');
       /* V562: pil itu position:fixed, offsetParent-nya selalu null, syarat
          lama selalu gagal dan banner balik ke 122px terus. Cek tampilnya
          dari computed style + ukuran aslinya saja. */
-      if(pil&&getComputedStyle(pil).display!=='none'){
-        const r=pil.getBoundingClientRect();
-        if(r.height>0&&r.width>0){ banner.style.bottom=Math.round(window.innerHeight-r.top+10)+'px'; return; }
+      if(pil&&getComputedStyle(pil).display!=='none'&&pil.offsetHeight>0){
+        const bawahPil=window.innerHeight-pil.getBoundingClientRect().bottom;
+        banner.style.bottom=Math.round(bawahPil+pil.offsetHeight+10)+'px'; return; /* V784 */
       }
       /* V564: tidak ada pil hijau, tepi bawah banner rata persis tepi bawah sapu & minus.
          Diukur langsung, bukan angka tetap, jadi beda HP/laptop tetap rata. */
@@ -6301,18 +6363,50 @@ function closeAbout(){ var m=document.getElementById('aboutModal'); if(m) m.styl
      pilnya tetap 10px di atasnya. Banner mati: pil turun ke atas pil hijau,
      pil hijau juga mati: rata bawah sapu. */
   function etaSync(){
+    try{ if(window.__pasangPengawasPil) window.__pasangPengawasPil(); }catch(e){}
     try{
       const el=document.getElementById('etaPill'); if(!el||el.style.display==='none') return;
       const pil=document.getElementById('mapStatus');
-      if(pil&&getComputedStyle(pil).display!=='none'){
-        const r=pil.getBoundingClientRect();
-        if(r.height>0&&r.width>0){ el.style.bottom=Math.round(window.innerHeight-r.top+10)+'px'; return; }
+      if(pil&&getComputedStyle(pil).display!=='none'&&pil.offsetHeight>0){
+        /* V784: dari tinggi + tepi bawah pil hijau, bukan rect.top yg lagi
+           bergerak kena animasi, biar posisi akhir langsung benar */
+        const bawahPil=window.innerHeight-pil.getBoundingClientRect().bottom;
+        el.style.bottom=Math.round(bawahPil+pil.offsetHeight+10)+'px'; return;
       }
       const sapu=document.getElementById('btnFloatClear');
       if(sapu){ const r=sapu.getBoundingClientRect(); if(r.height>0){ el.style.bottom=Math.round(window.innerHeight-r.bottom)+'px'; return; } }
     }catch(e){}
   }
   window.__syncEta=etaSync;
+  /* V781: awasi ukuran pil hijau & pil ETA terus-menerus. Begitu tingginya
+     berubah (kata banyak, hilang, muncul lagi), pil di atasnya langsung
+     dihitung ulang di frame yg sama, tidak nunggu kejadian berikutnya. */
+  window.__pasangPengawasPil=function(){
+    try{
+      if(window.__pengawasPilLengkap) return; /* V782: sudah terpasang, jangan kerja lagi */
+      if(!window.__pengawasPil){
+        let terjadwal=false;
+        const jadwalkan=function(){
+          if(terjadwal) return; terjadwal=true;
+          requestAnimationFrame(function(){
+            terjadwal=false;
+            /* syncBanner sekalian manggil etaSync di dalamnya, cukup sekali */
+            try{ if(window.__syncBannerDiAtasPil) window.__syncBannerDiAtasPil(); else etaSync(); }catch(e){}
+          });
+        };
+        window.__pengawasPil=('ResizeObserver' in window)?new ResizeObserver(jadwalkan):null;
+        window.__pengawasPilJadwal=jadwalkan; /* V783: pengawas teks dibalikin */
+      }
+      let lengkap=true;
+      ['mapStatus','etaPill'].forEach(function(id){
+        const el=document.getElementById(id);
+        if(!el){ lengkap=false; return; }
+        if(el._diawasiPil) return; el._diawasiPil=true;
+        if(window.__pengawasPil) window.__pengawasPil.observe(el);
+      });
+      if(lengkap) window.__pengawasPilLengkap=true;
+    }catch(e){}
+  };
   /* V776: pil ETA 3 baris. Baris 1 tujuan akhir (besar, bold), baris 2 per halte, baris 3 info leg */
   function etaTampil(el,baris1,baris2,info){
     const esc=function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
@@ -6863,7 +6957,7 @@ function closeAbout(){ var m=document.getElementById('aboutModal'); if(m) m.styl
   function updateLabelSimulasi(){ /* V547 */
     document.querySelectorAll('[id^="simBtn-"]').forEach(function(b){
       const aktif=window.__simJalan&&b.id==='simBtn-'+window.__simIdx;
-      b.textContent=aktif?'⏹ Berhenti':'▶️ Simulasi';
+      b.textContent=aktif?'⏹ Berhenti Simulasi':'▶️ Mulai Simulasi';
       b.style.background=aktif?'#dc2626':'#00609C';
     });
   }
@@ -8600,6 +8694,10 @@ document.addEventListener('click',function(e){
   var el=document.getElementById('tripResult'); if(!el) return;
   var b=el.querySelector('b'); if(!b||b.textContent.trim()!=='Lokasi Saya') return;
   var from=(typeof tripState!=='undefined'&&tripState.from)||null; if(!from) return; var inp=document.getElementById('fromInput'); if(inp&&inp.value&&inp.value.indexOf('Lokasi Saya')<0) return; /* V762: sudah set jalan/pin, jangan bilang Lokasi Saya */
+  /* V786: format lama [Lokasi Saya] nama jalan (dekat halte ...) biasanya sudah
+     jadi di kotak Dari, pakai itu langsung, jangan nunggu Photon */
+  var jadi=(inp&&inp.value&&inp.value.indexOf('[Lokasi Saya]')===0)?inp.value:((window.__labelLokasiSaya&&window.__labelLokasiSaya.indexOf('[Lokasi Saya]')===0)?window.__labelLokasiSaya:'');
+  if(jadi){ b.textContent=jadi; return; }
   var k=from.lat.toFixed(5)+','+from.lon.toFixed(5);
   function pasang(nama){ if(nama&&b.textContent.trim()==='Lokasi Saya'){ var dekat=''; try{ var best=null,bd=1e9; Object.values(DATA.stops).forEach(function(st){ var d=haversine(from.lat,from.lon,st.lat,st.lon); if(d<bd){bd=d;best=st;} }); if(best) dekat=' (dekat '+best.name+')'; }catch(e){} b.textContent='[Lokasi Saya] '+nama+dekat; } } /* V762 */
   if(cache[k]){pasang(cache[k]);return;}
